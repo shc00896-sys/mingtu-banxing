@@ -1,0 +1,125 @@
+{
+    "run": {
+        "cpu_info": {
+            "num": 40,
+            "name": "Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz"
+        },
+        "mem_info": {
+            "ram": "251G"
+        },
+        "gpu_info": {
+            "driver_version": "455.32.00",
+            "num": 4,
+            "name": [
+                "GeForce RTX 3090",
+                "GeForce RTX 3090",
+                "GeForce RTX 3090",
+                "GeForce RTX 3090"
+            ],
+            "mem": [
+                "24268 MiB",
+                "24268 MiB",
+                "24268 MiB",
+                "24268 MiB"
+            ]
+        },
+        "args": {
+            "output_dir": "outputs",
+            "dataset_path": "filelists",
+            "log_file": "nvlog.json",
+            "latest_checkpoint_file": "checkpoint_latest.pt",
+            "phrase_path": null,
+            "tacotron2_checkpoint": null,
+            "epochs": 500,
+            "epochs_per_alignment": 1,
+            "epochs_per_checkpoint": 50,
+            "seed": 1234,
+            "dynamic_loss_scaling": true,
+            "amp_run": true,
+            "cudnn_enabled": true,
+            "cudnn_benchmark": true,
+            "disable_uniform_initialize_bn_weight": false,
+            "use_saved_learning_rate": false,
+            "init_lr": 0.001,
+            "final_lr": 1e-05,
+            "weight_decay": 1e-06,
+            "grad_clip_thresh": 1.0,
+            "batch_size": 32,
+            "load_mel_from_disk": false,
+            "training_anchor_dirs": [
+                "ljs_mel_text_train_filelist.txt"
+            ],
+            "validation_anchor_dirs": [
+                "ljs_mel_text_val_filelist.txt"
+            ],
+            "text_cleaners": [
+                "basic_cleaners"
+            ],
+            "max_wav_value": 32768.0,
+            "sampling_rate": 22050,
+            "filter_length": 1024,
+            "hop_length": 256,
+            "win_length": 1024,
+            "mel_fmin": 50.0,
+            "mel_fmax": 7600.0,
+            "distributed_run": false,
+            "rank": 0,
+            "world_size": 1,
+            "dist_url": "tcp://localhost:23456",
+            "group_name": "group_name",
+            "dist_backend": "nccl",
+            "input_file": "text.txt",
+            "checkpoint": "logs/checkpoint_latest.pt",
+            "speaker_id": 0,
+            "speaker_num": 1,
+            "include_warmup": false,
+            "mask_padding": false,
+            "n_mel_channels": 80,
+            "mel_pad_val": -4,
+            "n_symbols": 75,
+            "symbols_embedding_dim": 512,
+            "encoder_kernel_size": 5,
+            "encoder_n_convolutions": 3,
+            "encoder_embedding_dim": 512,
+            "n_frames_per_step": 3,
+            "decoder_rnn_dim": 1024,
+            "decoder_n_lstms": 2,
+            "prenet_dim": 256,
+            "max_decoder_steps": 1000,
+            "gate_threshold": 0.5,
+            "p_decoder_dropout": 0.1,
+            "attention_dim": 128,
+            "attention_location_n_filters": 32,
+            "attention_location_kernel_size": 31,
+            "postnet_embedding_dim": 512,
+            "postnet_kernel_size": 5,
+            "postnet_n_convolutions": 5
+        }
+    },
+    "epoch": {
+        "x": []
+    },
+    "iter": {
+        "x": [
+            [
+                0
+            ]
+        ],
+        "tacotron2_frames_per_sec": [
+            [
+                317.44041132276107
+            ]
+        ],
+        "tacotron2_latency": [
+            [
+                28.38012955710292
+            ]
+        ],
+        "latency": [
+            [
+                28.38012955710292
+            ]
+        ]
+    },
+    "event": {}
+}

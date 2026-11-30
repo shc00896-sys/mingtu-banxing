@@ -1,0 +1,502 @@
+# compute-fbank-feats --write-utt2dur=ark,t:fbank/test/log/utt2dur.2 --verbose=2 --config=conf/fbank.conf scp,p:fbank/test/log/wav.2.scp ark:- | copy-feats --compress=true --write-num-frames=ark,t:fbank/test/log/utt2num_frames.2 ark:- ark,scp:/Work20/2020/xuqiang/wenet/examples/aishell/s1/fbank/test/data/raw_fbank_test.2.ark,/Work20/2020/xuqiang/wenet/examples/aishell/s1/fbank/test/data/raw_fbank_test.2.scp 
+# Started at Thu Oct 14 10:19:25 CST 2021
+#
+copy-feats --compress=true --write-num-frames=ark,t:fbank/test/log/utt2num_frames.2 ark:- ark,scp:/Work20/2020/xuqiang/wenet/examples/aishell/s1/fbank/test/data/raw_fbank_test.2.ark,/Work20/2020/xuqiang/wenet/examples/aishell/s1/fbank/test/data/raw_fbank_test.2.scp 
+compute-fbank-feats --write-utt2dur=ark,t:fbank/test/log/utt2dur.2 --verbose=2 --config=conf/fbank.conf scp,p:fbank/test/log/wav.2.scp ark:- 
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0200
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0201
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0202
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0203
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0204
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0205
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0206
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0207
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0208
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 10 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0209
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0210
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0211
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0212
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0213
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0214
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0215
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0216
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0217
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0218
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 20 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0219
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0220
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0221
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0222
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0223
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0224
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0225
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0226
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0227
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0228
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 30 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0229
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0230
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0231
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0232
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0233
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0234
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0235
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0236
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0237
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0238
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 40 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0239
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0240
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0241
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0242
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0243
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0244
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0245
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0246
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0247
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0248
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 50 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0249
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0250
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0251
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0252
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0253
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0254
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0255
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0256
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0257
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0258
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 60 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0260
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0261
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0262
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0265
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0266
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0267
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0268
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0269
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0270
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0272
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 70 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0273
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0274
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0275
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0277
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0278
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0279
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0280
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0281
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0282
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0283
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 80 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0284
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0285
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0286
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0287
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0288
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0289
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0290
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0291
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0292
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0293
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 90 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0294
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0295
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0296
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0297
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0298
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0299
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0300
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0301
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0303
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0304
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 100 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0305
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0306
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0307
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0308
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0309
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0310
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0311
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0312
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0313
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0314
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 110 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0315
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0317
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0321
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0323
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0325
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0326
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0327
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0328
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0329
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0330
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 120 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0331
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0332
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0333
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0334
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0335
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0337
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0338
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0339
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0340
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0341
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 130 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0342
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0343
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0344
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0345
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0346
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0347
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0348
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0349
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0350
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0351
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 140 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0352
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0353
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0354
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0355
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0356
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0357
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0358
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0359
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0360
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0361
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 150 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0362
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0363
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0364
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0365
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0366
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0367
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0368
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0369
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0370
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0371
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 160 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0372
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0373
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0374
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0375
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0376
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0377
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0378
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0379
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0380
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0381
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 170 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0382
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0383
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0384
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0385
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0386
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0387
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0388
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0389
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0390
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0391
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 180 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0392
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0393
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0394
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0395
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0396
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0397
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0398
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0399
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0401
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0402
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 190 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0403
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0404
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0405
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0406
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0407
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0408
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0409
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0410
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0411
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0412
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 200 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0413
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0414
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0415
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0416
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0417
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0418
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0419
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0420
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0421
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0422
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 210 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0423
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0424
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0425
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0426
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0427
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0428
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0429
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0430
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0431
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0432
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 220 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0433
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0434
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0435
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0436
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0437
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0438
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0439
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0440
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0441
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0442
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 230 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0443
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0444
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0445
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0446
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0447
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0448
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0449
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0450
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0451
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0452
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 240 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0453
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0454
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0455
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0456
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0457
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0458
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0459
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0460
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0461
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0462
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 250 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0463
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0464
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0465
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0466
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0467
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0468
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0469
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0470
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0471
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0472
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 260 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0473
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0474
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0475
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0476
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0477
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0478
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0479
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0480
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0481
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0482
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 270 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0483
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0484
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0485
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0486
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0487
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0488
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0489
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0490
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0491
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0492
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 280 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0493
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0494
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0765W0495
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0121
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0122
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0123
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0124
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0125
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0126
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0127
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 290 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0128
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0129
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0130
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0131
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0132
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0133
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0134
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0135
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0136
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0137
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 300 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0138
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0139
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0140
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0141
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0142
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0143
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0144
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0145
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0146
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0147
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 310 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0148
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0149
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0150
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0151
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0152
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0153
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0154
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0155
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0156
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0157
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 320 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0158
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0159
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0160
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0161
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0162
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0163
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0164
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0165
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0166
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0167
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 330 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0168
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0169
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0170
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0171
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0172
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0173
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0174
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0175
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0176
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0177
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 340 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0178
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0179
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0180
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0181
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0182
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0183
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0184
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0185
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0186
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0187
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 350 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0188
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0189
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0190
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0191
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0192
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0193
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0194
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0195
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0196
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0197
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 360 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0198
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0199
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0200
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0201
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0202
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0203
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0204
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0205
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0206
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0207
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 370 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0208
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0209
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0210
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0211
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0212
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0213
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0214
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0215
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0216
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0217
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 380 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0218
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0219
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0220
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0221
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0222
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0223
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0224
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0225
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0226
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0227
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 390 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0228
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0229
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0230
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0231
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0232
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0233
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0234
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0235
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0236
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0237
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 400 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0238
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0239
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0240
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0241
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0242
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0243
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0244
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0245
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0246
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0247
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 410 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0248
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0249
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0250
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0251
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0252
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0253
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0257
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0260
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0262
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0263
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 420 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0268
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0269
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0270
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0271
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0273
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0285
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0287
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0288
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0293
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0294
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 430 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0296
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0299
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0303
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0304
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0305
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0306
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0307
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0308
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0309
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0310
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:181) Processed 440 utterances
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0311
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0312
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0313
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0314
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0315
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0316
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0317
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0318
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0319
+VLOG[2] (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:182) Processed features for key BAC009S0766W0320
+LOG (compute-fbank-feats[5.5.836~1-f37b36]:main():compute-fbank-feats.cc:185)  Done 449 out of 449 utterances.
+LOG (copy-feats[5.5.836~1-f37b36]:main():copy-feats.cc:143) Copied 449 feature matrices.
+# Accounting: time=11 threads=1
+# Ended (code 0) at Thu Oct 14 10:19:37 CST 2021, elapsed time 11 seconds

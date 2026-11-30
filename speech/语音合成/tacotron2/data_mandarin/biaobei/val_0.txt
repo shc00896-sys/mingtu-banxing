@@ -1,0 +1,200 @@
+data/chinese/biaobei/wavs/005001.wav|qing1 jie2 gong1 #1 a1 yi2 #1 yi4 bian1 #1 da3 zhe5 #1 zi4 ji3 de5 tou2 #1 , yi4 bian1 shuo1 #3 " wo2 #1 hao3 ben4 #3 " wo2 #1 hao3 ben4 #3 .|0
+data/chinese/biaobei/wavs/005002.wav|mu3 xiong2 #1 zhi2 li4 zhe5 #3 , yi2 fu4 #1 sui2 shi2 #1 yao4 #1 pu1 guo4 lai2 de5 #1 yang4 zi5 #3 .|0
+data/chinese/biaobei/wavs/005003.wav|ru2 guo3 shuo1 #1 yi2 qie4 #1 dou1 shi4 #1 qian2 nao4 de5 #3 , wei4 mian2 #1 you2 dian3 #1 chi4 luo2 luo3 #3 .|0
+data/chinese/biaobei/wavs/005004.wav|sa1 huang3 de5 #1 hai2 zi5 #1 bu4 neng2 #1 dang1 an2 #1 ou3 xiang4 #3 , qi4 zhi1 #3 .|0
+data/chinese/biaobei/wavs/005005.wav|zhou1 fei4 #1 te4 bie2 #1 xi3 huan1 #1 ya3 ge2 #1 jiao4 che1 #3 , dan4 #1 zong2 #1 she3 bu5 de5 mai3 #3 .|0
+data/chinese/biaobei/wavs/005006.wav|zuo4 wei2 #1 yi2 ge5 #1 bei3 ou1 #1 guo2 jia1 #3 , qi4 hou4 #1 bian4 nuan3 #3 dui4 #1 nuo2 wei1 #1 ju4 you2 #1 hen3 da4 de5 #1 ying2 xiang3 #3 .|0
+data/chinese/biaobei/wavs/005007.wav|zou3 jin4 #1 cai2 fa1 xian4 #3 , da4 qiao2 #1 yi2 kua3 ta1 #3 .|0
+data/chinese/biaobei/wavs/005008.wav|ni3 #1 zhao2 wo3 #1 tan2 xin1 #3 . jiu4 shi4 #1 tan2 zhe4 ge5 #3 ?|0
+data/chinese/biaobei/wavs/005009.wav|di4 er4 ge5 #1 wen4 ti2 #3 , shuo1 shuo1 #1 wen2 hua4 #1 si1 kao3 #3 .|0
+data/chinese/biaobei/wavs/005010.wav|ben3 zhou1 si4 #1 he2 #1 zhou1 wu3 #1 ping2 jun1 #1 yong1 du2 #1 zhi3 shu4 #1 fen1 bie2 wei2 #1 ba1 #1 he2 #1 ba1 dian2 wu3 #3 .|0
+data/chinese/biaobei/wavs/005011.wav|zhe4 xie1 #1 ji1 gou4 #1 you4 #1 qi3 hui4 #1 fang4 guo4 #1 zhe4 yi2 #1 ru4 huo4 de5 #1 liang2 ji1 #3 ?|0
+data/chinese/biaobei/wavs/005012.wav|liao2 ning2 dui4 #3 ze2 #1 bao1 lan3 le5 #1 jian4 qiu2 #1 bi3 sai4 #1 nan2 #1 , nv3 tuan2 ti2 #1 liang3 ge5 #1 yi1 deng2 jiang3 #3 .|0
+data/chinese/biaobei/wavs/005013.wav|ke4 la1 la1 #3 , ni3 #1 wei4 shen2 me5 #1 zai4 #1 da4 ting2 #1 guang3 zhong4 #1 zhi1 xia4 #1 xiang4 #1 na4 ge5 #1 mo4 sheng1 #1 qing1 nian2 #1 diu1 fei1 wen3 #3 ?|0
+data/chinese/biaobei/wavs/005014.wav|ta1 hai2 #1 biao3 shi4 #3 , bei4 lu2 #1 si1 ke1 ni2 #1 zhe4 ge5 #1 " kui2 lei3 #1 bi4 xu1 #1 gun3 dan4 #3 .|0
+data/chinese/biaobei/wavs/005015.wav|liu2 xiang1 ji4 #3 shi4 #1 hu2 nan2 sheng3 #1 you1 xian4 #3 da4 tong2 #1 qiao2 zhen4 #1 da4 ban3 #1 mi2 chang3 #1 lao2 ban3 #3 .|0
+data/chinese/biaobei/wavs/005016.wav|li3 ke4 qin2 #1 da4 ge1 #3 ze2 zai4 #1 wei1 bo2 shang4 #1 da4 shai4 #1 mei3 shi2 #1 sheng1 hao2 #3 , wang2 you3 #1 da4 hu1 #1 wei4 kou2 hao3 #3 .|0
+data/chinese/biaobei/wavs/005017.wav|ye2 qing2 #1 guang3 da4 #1 wang2 you3 #1 wei4 #1 guang3 dong1 #1 wen2 hua4 #1 jian4 she4 #1 dang1 hao3 #1 can1 mou2 #3 , duo1 chu1 #1 liang2 ce4 #3 .|0
+data/chinese/biaobei/wavs/005018.wav|shi4 fou2 #1 zhun3 ci2 #3 jiang1 dai4 #1 diao4 cha2 #1 jie2 guo3 #1 zai4 shuo1 #3 .|0
+data/chinese/biaobei/wavs/005019.wav|dui4 ci3 #1 xiao1 xi5 #3 ji2 bu4 sen1 #1 fang1 mian4 #1 duan4 ran2 #1 yu2 yi2 #1 fou3 ren4 #3 , cheng1 qi2 #1 chun2 shu3 #1 " huang1 miu4 #1 du4 zhuan4 #3 .|0
+data/chinese/biaobei/wavs/005020.wav|ta1 he2 #1 tai4 le4 #1 yu4 you2 #1 liang3 ge5 #1 er2 zi5 #3 .|0
+data/chinese/biaobei/wavs/005021.wav|zai4 #1 he2 nan2 #3 , wei4 le5 #1 xi1 yin2 #1 kao3 sheng1 #3 , you3 de5 #1 pei2 xun4 ban1 #1 da3 chu1 le5 #3 " wan4 yuan2 #1 bao1 guo4 " de5 #1 zhao1 pai2 #3 .|0
+data/chinese/biaobei/wavs/005022.wav|jing1 li4 #1 ai4 de5 #1 shang1 tong4 #3 , zhong1 yu2 #1 jing1 shen2 #1 beng1 kui4 #3 .|0
+data/chinese/biaobei/wavs/005023.wav|yi4 #1 kai1 shi2 #1 hen3 man2 heng4 #3 bing4 qie3 #1 bu4 gei2 wo3 #1 tui4 #3 .|0
+data/chinese/biaobei/wavs/005024.wav|qi3 neng2 #1 zuo4 shi4 #1 a1 bian3 #1 you3 #1 ren4 he2 #1 pian4 mian4 #1 gai3 bian4 #1 xian4 zhuang4 de5 #1 xing2 wei2 #3 ?|0
+data/chinese/biaobei/wavs/005025.wav|you3 yi2 ci4 #3 , wo3 ma1 #1 na2 sao4 zhou5 #1 ba2 #1 wo3 de5 #1 pi4 gu5 #1 dan4 zi5 #1 da3 de5 #1 hong2 hong2 de5 #3 .|0
+data/chinese/biaobei/wavs/005026.wav|di4 yi1 zhi1 #1 chun1 gao1 de5 #1 di4 yi1 sheng1 #1 mie1 jiao4 #3 , wan3 ru2 #1 cao3 yuan2 #1 lang4 man4 qu3 de5 #1 jie2 zou4 #3 .|0
+data/chinese/biaobei/wavs/005027.wav|jiu4 #1 chao3 cai4 #1 shao3 fang4 #1 dian3 you2 ba5 #3 , fan3 zheng4 #1 gao1 you2 #1 shi2 pin3 #3 ben3 lai2 #1 jiu4 bu2 #1 jian4 kang1 #3 .|0
+data/chinese/biaobei/wavs/005028.wav|ben3 dian4 #1 suo2 you3 #1 shang1 pin3 #3 yi2 lv4 #1 mian3 fei4 #1 song4 ni3 yo5 #3 !|0
+data/chinese/biaobei/wavs/005029.wav|chuai1 shang4 #1 cai3 piao4 #3 , xiao2 yu3 #1 jiu4 #1 wang4 le5 #1 ci3 shi4 #3 .|0
+data/chinese/biaobei/wavs/005030.wav|sheng1 huo2 zhong1 #1 bu2 yao4 #1 luan4 yong4 #1 yao4 a5 #3 , yi2 ding4 yao4 #1 ai4 xi1 #1 zi4 ji3 de5 #1 shen1 ti3 #3 .|0
+data/chinese/biaobei/wavs/005031.wav|ni3 shi4 #1 qin1 yan2 #1 suo3 jian4 #3 dong3 cun2 rui4 #1 la1 kai1 le5 #1 dao2 huo2 suo3 ma5 #3 ?|0
+data/chinese/biaobei/wavs/005032.wav|zuo2 ri4 #3 , zhuang1 nu2 #1 you4 bei4 #1 shou4 yu3 le5 #1 " chong2 qing4 #1 rong2 yu4 #1 shi4 min2 #1 " cheng1 hao4 #3 .|0
+data/chinese/biaobei/wavs/005033.wav|ren4 he2 #1 jing1 ying2 #1 chang2 suo3 #3 bu4 de2 #1 xiang4 #1 wei4 cheng2 nian2 ren2 #1 chu1 shou4 #1 yan1 jiu3 #3 .|0
+data/chinese/biaobei/wavs/005034.wav|di4 san1 tiao2 #3 , dun1 shui4 #1 she4 zhi4 #1 you1 hui4 #1 shui4 lv4 #3 he2 #1 pu3 tong1 #1 shui4 lv4 #3 .|0
+data/chinese/biaobei/wavs/005035.wav|lu1 xiu4 zi5 #1 nv3 sheng1 #1 gei3 le5 ta1 #1 yi4 zhang3 hou4 #3 , hong2 wai4 tao4 #1 nv3 sheng1 #1 yi4 jiao2 #1 ba3 ta1 #1 chuai4 fei1 #3 .|0
+data/chinese/biaobei/wavs/005036.wav|gong1 si1 #1 wei4 #1 yuan2 gong1 #1 gou4 mai3 le5 #1 hui2 xiang1 de5 #1 che1 piao4 #3 , fa1 fang4 le5 #1 ji2 bai3 yuan2 #1 lu4 tu2 #1 pan2 chan5 #1 fei4 yong4 #3 .|0
+data/chinese/biaobei/wavs/005037.wav|zai4 #1 ta1 jia1 de5 #1 liang3 ceng2 #1 xiao3 lou2 #1 zhou1 wei2 #3 , jin4 shi4 #1 di1 ai3 de5 #1 ni2 wa3 fang2 #3 .|0
+data/chinese/biaobei/wavs/005038.wav|yao1 he5 sheng1 #3 , he4 chi4 sheng1 #3 , bao4 yuan4 sheng1 #3 ci2 qi2 #1 bi3 fu2 #3 .|0
+data/chinese/biaobei/wavs/005039.wav|xiao3 yi2 #1 sui1 zuo4 le5 #1 shou3 shu4 #3 , dan4 #1 fei4 shang4 #1 reng2 you3 #1 wen4 ti2 #3 .|0
+data/chinese/biaobei/wavs/005040.wav|wo3 zhu4 #1 jiang1 jun1 ao4 #3 , na4 zhang1 #1 shi4 #1 jiang1 jun1 ao4 #1 zhu4 hu4 zheng4 #3 .|0
+data/chinese/biaobei/wavs/005041.wav|bu4 nan2 #1 tui1 ce4 #3 , ying4 dui4 #1 zhe4 yi4 #1 feng1 chao2 #1 you3 #1 liang2 zhong2 #1 jiong3 yi4 #1 tai4 du4 #3 .|0
+data/chinese/biaobei/wavs/005042.wav|ruo4 zu3 li4 #3 zai4 #1 jin4 qi1 #1 gao1 dian3 #1 yi1 dian3 #1 san1 ling2 #1 er4 qi1 #3 .|0
+data/chinese/biaobei/wavs/005043.wav|en1 ge2 er3 #1 xi4 shu4 #1 shi4 #1 shi2 pin3 #1 zhi1 chu1 #1 zong3 e2 #1 zhan4 #1 ge4 ren2 #1 xiao1 fei4 #1 zhi1 chu1 #1 zong3 e2 de5 #1 bi3 zhong4 #3 .|0
+data/chinese/biaobei/wavs/005044.wav|ta1 #1 mo1 dao4 #1 yi2 ge5 #1 ping2 zi5 #3 , ye3 mei2 #1 zheng1 kai1 yan3 #1 chou2 chou3 #3 , jiu4 wang3 #1 zui2 li3 song4 #3 .|0
+data/chinese/biaobei/wavs/005045.wav|ru2 guo3 #1 zui4 ming2 #1 cheng2 li4 #3 , ta1 men5 #1 jiang1 bei4 #1 chu2 yi2 #1 si3 xing2 #3 , dan4 #1 yu4 ji4 #1 an4 jian4 #1 shen2 li3 #1 guo4 cheng2 #1 rong3 chang2 #3 .|0
+data/chinese/biaobei/wavs/005046.wav|zui4 jin4 #3 , zhe4 zuo4 #1 hao2 zhai2 #1 zheng4 zai4 #1 " jing1 diao1 #1 xi4 zhuo2 #3 .|0
+data/chinese/biaobei/wavs/005047.wav|qi2 #1 qian2 yue4 fu4 #1 jian4 zhuang4 #1 shang4 qian2 #1 qiang3 duo2 #1 da2 huo3 ji1 #3 .|0
+data/chinese/biaobei/wavs/005048.wav|zhe4 #1 tong2 yang4 #1 ye3 shi4 #1 tai4 miao4 #1 suo3 #1 bu4 neng2 #1 dai4 ti4 de5 #3 .|0
+data/chinese/biaobei/wavs/005049.wav|yan3 jing1 #1 wang3 xia4 kan4 #3 , zha2 yan3 #1 dong4 zuo4 #1 zeng1 jia1 #1 shi4 ni3 de5 #1 sa1 huang3 #1 xi2 guan4 #3 .|0
+data/chinese/biaobei/wavs/005050.wav|gang3 wei4 #1 sui1 shao3 #3 , dan4 #1 zhi3 yao4 neng2 #1 ceng4 jin4 lai5 #3 bian4 neng2 #1 de2 dao4 #1 yi2 fen4 #1 gao1 xin1 #3 .|0
+data/chinese/biaobei/wavs/005051.wav|jia1 li3 de5 #1 xi3 yi1 ji1 #1 ke2 yi3 #1 dai4 lao2 ya5 #3 !|0
+data/chinese/biaobei/wavs/005052.wav|yi3 hou4 #3 hui4 #1 ou2 er2 #1 you3 #1 zhei4 yang4 de5 #1 ri4 zi5 de5 #3 .|0
+data/chinese/biaobei/wavs/005053.wav|yi4 zhi2 mo1 #1 yi4 zhi2 mo1 #3 , zhe4 xia4 #1 hao3 le5 #3 .|0
+data/chinese/biaobei/wavs/005054.wav|hao2 bi3 #1 zui4 yi3 #1 fan4 xia4 #3 , yao4 sha1 #1 yao4 gua3 #1 bian4 shi4 #1 fa3 guan1 de5 #1 shi4 #3 , ta1 de5 #1 shi3 ming4 #1 zhi4 ci3 #1 er2 zhong1 #3 .|0
+data/chinese/biaobei/wavs/005055.wav|ran2 er2 #3 bao3 ji1 #1 chen2 cang1 qu1 #1 yang2 ping2 zhen4 de5 #1 niu1 niu5 #3 zai4 #1 sheng1 yi4 #1 qian2 xi1 #3 , que4 #1 zao1 yu4 le5 #1 bu2 xing4 #3 .|0
+data/chinese/biaobei/wavs/005056.wav|ta1 men5 #1 jiang1 dui4 #1 liu2 yang4 #1 , zhao4 hui2 de5 #1 chan2 pin3 #1 , bao1 zhuang1 dai4 deng3 #1 jin4 xing2 #1 chou1 yang4 #1 jian3 ce4 #3 .|0
+data/chinese/biaobei/wavs/005057.wav|dan1 gang4 #3 cheng2 wei2 #1 ben2 chang3 #1 jiao4 liang4 de5 #1 fen1 shui2 ling3 #3 .|0
+data/chinese/biaobei/wavs/005058.wav|wo3 #1 gang1 lai2 #3 ye3 hui4 #1 zhe4 yang4 #1 mei2 wan3 #1 ban4 ye4 #1 liang3 san1 dian3 #1 cai2 hui4 #1 shui4 de5 zhao2 #3 .|0
+data/chinese/biaobei/wavs/005059.wav|tian2 ye3 #1 gong1 tu2 #3 , fei1 zhou1 #1 gu1 niang5 #1 de2 bu4 #1 jia1 da2 #3 .|0
+data/chinese/biaobei/wavs/005060.wav|na4 cui4 #1 de2 guo2 #1 zhan4 ling3 #1 nuo2 wei1 hou4 #3 , cheng1 #1 meng2 ke4 de5 hua4 #1 " duo4 luo4 #3 .|0
+data/chinese/biaobei/wavs/005061.wav|fang4 xia4 #1 dian4 hua4 #1 cai2 #1 shu4 fen1 zhong1 #3 , mu3 qin1 #1 ya3 zhe5 #1 sang3 zi5 de5 #1 ku1 hou3 sheng1 #1 yi3 jing1 #1 xiang2 qi3 #3 .|0
+data/chinese/biaobei/wavs/005062.wav|lin2 mu3 #1 cong2 #1 she4 hui4 #1 xing2 shi4 #1 fen1 xi1 dao4 #1 ben3 hang2 #1 gong1 zuo4 #3 , zhen3 mi4 de5 #1 wu2 xie4 #1 ke3 ji1 #3 .|0
+data/chinese/biaobei/wavs/005063.wav|wei4 #1 pa2 shan1 #1 hao3 de5 #1 dui4 you3 #1 fu2 wu4 #3 .|0
+data/chinese/biaobei/wavs/005064.wav|zai4 ba2 #1 lao3 zhang1 #1 bao4 da3 #1 yi2 dun4 hou4 #3 , san1 ren2 #1 hai2 bu4 #1 jie3 hen4 #3 you4 chuai4 le5 #1 lao3 zhang1 de5 che1 #1 ji2 jiao3 #3 .|0
+data/chinese/biaobei/wavs/005065.wav|e2 luo2 si1 #1 xin1 xiu4 #1 ke1 mo4 wa2 #3 , yi3 #1 shi2 wu2 dian3 #1 qi1 san1 san1 fen1 #1 gao1 ju1 #1 di4 yi1 #3 .|0
+data/chinese/biaobei/wavs/005066.wav|jie2 guo3 #1 ji1 qi4 #1 chu1 le5 #1 gu4 zhang4 #3 , qian2 #1 bei4 tun1 le5 #1 que4 mei2 #1 da3 yin4 #1 cun2 dan1 #3 .|0
+data/chinese/biaobei/wavs/005067.wav|shuo1 shuo1 #1 dai4 biao3 de5 #1 na4 xie1 #1 shir4 ba5|0
+data/chinese/biaobei/wavs/005068.wav|xiao3 tu4 zai3 zi5 #3 , ni3 #1 yao4 shi4 #1 gan2 wang3 #1 xia4 bian1 #1 la1 shi3 #3 , ni3 jiu4 #1 si3 ding4 le5 #3 !|0
+data/chinese/biaobei/wavs/005069.wav|wo3 #1 sui2 zhi1 #1 zhui1 chu1 qu4 #1 ge4 zhong3 #1 dao4 qian4 #3 , ge4 zhong3 #1 cheng2 nuo4 #3 , ge4 zhong2 hong3 #3 , xi2 fu4 #1 cai2 #1 hui2 xin1 #1 zhuan3 yi4 #3 .|0
+data/chinese/biaobei/wavs/005070.wav|jin1 nian2 chu1 #3 , yin4 ni2 #1 yi4 ming2 #1 qiu2 fan4 #1 shou4 nve4 #1 can2 si3 de5 #1 xin1 wen2 #3 ceng2 #1 yin3 fa1 #1 hong1 dong4 #3 .|0
+data/chinese/biaobei/wavs/005071.wav|ji4 zhe3 #1 xiang4 #1 yi2 wei4 #1 fan4 zi5 #1 xun2 wen4 #3 , shi4 fou3 #1 neng2 #1 mai3 dao4 #1 mei2 xun1 guo4 #1 liu2 huang2 de5 #1 yao4 cai2 #3 .|0
+data/chinese/biaobei/wavs/005072.wav|lao2 ban3 cheng1 #3 , chu1 shou4 de5 #1 tian1 e2 #1 shi4 #1 yu2 min2 #1 yong4 wang2 #1 bu3 sha1 hou4 #1 song4 lai2 de5 #3 , jue2 dui4 #1 an1 quan2 #3 .|0
+data/chinese/biaobei/wavs/005073.wav|da4 jia1 #1 yao4 #1 zhu4 yi5 #1 shi4 nei4 #1 tong1 feng1 #3 , yin3 shi2 #1 zui4 hao2 #1 yi3 #1 qing1 dan4 #1 shuang2 kou3 #1 wei2 zhu3 #3 .|0
+data/chinese/biaobei/wavs/005074.wav|yang2 bing1 #1 bei4 #1 ji1 shang1 hou4 #3 , bei4 #1 jing3 cha2 #1 fan2 ning3 zhe5 #1 shuang1 bi4 #3 , jiu1 zhu4 #1 yi1 ling3 #3 , ya1 xia4 #1 che1 lai2 #3 .|0
+data/chinese/biaobei/wavs/005075.wav|ao4 lin2 #1 pi3 ya4 #3 , wo3 #1 qiang2 li4 #1 tui1 jian4 #3 .|0
+data/chinese/biaobei/wavs/005076.wav|yang2 nv3 shi4 de5 #1 gong1 gong5 #1 zheng4 shi2 #3 , er2 xi2 #1 wan3 shang4 #1 yi3 jing1 #1 mei2 le5 #3 " ting3 #1 tu1 ran2 de5 #3 .|0
+data/chinese/biaobei/wavs/005077.wav|liao4 mou2 mou3 #1 mei3 tian1 #1 zhe2 mo2 ta1 #1 , nve4 dai4 ta1 #3 , ta1 cheng2 le5 #1 liao4 mou2 mou3 de5 #1 " xing4 nu2 #3 .|0
+data/chinese/biaobei/wavs/005078.wav|yan2 jiu1 #1 dang2 shi3 #3 , jiu4 shi4 #1 xiang3 cong2 #1 zou3 guo4 de5 lu4 #3 zong3 jie2 #1 jing1 yan4 #1 jiao4 xun4 #3 .|0
+data/chinese/biaobei/wavs/005079.wav|li3 xian1 sheng5 #1 wei4 ci3 #1 fei1 chang2 #1 ku2 nao3 #3 .|0
+data/chinese/biaobei/wavs/005080.wav|zai4 jia1 #1 fu4 jin4 #3 , you3 #1 yi2 duan4 #1 dou3 po1 #3 .|0
+data/chinese/biaobei/wavs/005081.wav|da4 ye5 shuo1 #3 , zhe4 shi4 #1 shui3 ni2 lu4 a5 #3 .|0
+data/chinese/biaobei/wavs/005082.wav|mei3 #1 tu2 wan2 #1 yi4 ceng2 #3 , ta1 #1 zong3 yao4 #1 xiu1 xi5 shang4 #1 yi1 liang3 #1 fen1 zhong1 #3 , chuan2 kou3 qi4 #3 .|0
+data/chinese/biaobei/wavs/005083.wav|guan1 yuan2 #1 zai4 #1 shi4 gu4 #1 xian4 chang2 #1 " sha3 xiao4 #3 .|0
+data/chinese/biaobei/wavs/005084.wav|gai1 an4 #1 zai4 #1 fa3 lv4 shang4 de5 #1 shou3 duan4 #1 yi3 jing1 #1 qiong2 jin4 #3 , zan4 #1 wu2 fa3 #1 zhi2 xing2 #3 .|0
+data/chinese/biaobei/wavs/005085.wav|ta1 #1 xin1 cun2 #1 yi2 huo4 #3 , zhe4 me5 #1 yan2 su4 de5 shu1 #1 ye3 neng2 #1 dou4 ren2 xiao4 #3 ?|0
+data/chinese/biaobei/wavs/005086.wav|wang2 jian4 lin2 #3 guo3 ran2 #1 wei4 kou3 #1 jing1 ren2 #3 .|0
+data/chinese/biaobei/wavs/005087.wav|han2 guo2 #1 fang2 nu2 #1 ren2 shu4 #3 shang4 wu2 #1 zhun3 que4 #1 tong3 ji4 #3 .|0
+data/chinese/biaobei/wavs/005088.wav|lao3 po5 #1 tai2 shou2 #1 gei3 le5 wo3 #1 yi4 er3 guang1 #3 , ping2 sha2 #1 ba3 #1 pian2 yi5 de5 #1 zhe4 bei1 #1 gei2 wo3 #3 ?|0
+data/chinese/biaobei/wavs/005089.wav|zheng4 quan4 #1 jian3 cheng1 wei2 #1 " hang2 chi3 #1 qian2 jin4 #3 , zheng4 quan4 #1 dai4 ma3 wei2 #3 " liu4 ling2 #1 yao1 yao1 #1 qi1 qi1 #3 .|0
+data/chinese/biaobei/wavs/005090.wav|zhang1 lei2 lei3 #1 xian4 zai4 xiang3 #1 xian1 ba3 #1 zi4 ji3 #1 gai1 de2 de5 #1 gong1 zi1 #1 yao4 dao4 shou3 #3 .|0
+data/chinese/biaobei/wavs/005091.wav|mei2 you3 ren2 #1 zhi1 dao4 #3 bai2 er4 shao2 #1 qi3 le5 #1 duo1 shao3 #1 zuo4 yong4 #3 .|0
+data/chinese/biaobei/wavs/005092.wav|fa3 guo2 de5 #1 jiu3 wen2 hua4 #3 li4 yong4 #1 pu2 tao5 #1 mei2 jiu3 #1 zuo4 #1 zai4 ti3 #3 , yi3 jing1 #1 re4 xiao1 #1 shi4 jie4 #3 .|0
+data/chinese/biaobei/wavs/005093.wav|cao2 ya3 qi2 #1 hui2 dao4 #1 jiao4 shi4 shi2 #3 , li3 mian4 #1 kong1 wu2 #1 yi4 ren2 #3 , dou1 qu4 shang4 #1 ti3 yu4 ke4 le5 #3 .|0
+data/chinese/biaobei/wavs/005094.wav|xun4 lian4 de5 #1 zui4 hou4 #3 , suo2 you3 #1 min2 bing1 #3 yi4 qi3 #1 kang2 zhe5 #1 bu4 qiang1 #1 qu4 #1 lian4 xi2 #1 she4 ji1 #3 .|0
+data/chinese/biaobei/wavs/005095.wav|ruo4 yao4 #1 gou4 fang2 #3 , zhi3 neng2 zai4 #1 qi2 zhong1 de5 #1 wu3 zhuang4 #1 lou2 fang2 #1 jin4 xing2 #1 tiao1 xuan3 #3 .|0
+data/chinese/biaobei/wavs/005096.wav|si4 nian2 qian2 #3 cheng2 nan2 #1 na4 pian4 #1 ao1 tu1 #1 bu4 ping2 #3 , za2 cao3 #1 cong2 sheng1 de5 #1 huang1 shan1 po1 #1 bu2 jian4 le5 #3 .|0
+data/chinese/biaobei/wavs/005097.wav|kan4 lai2 #1 shi4 #1 jiao1 qing2 #1 wei4 zhi4 #3 , yuan2 fen4 #1 wei4 dao4 #3 , zai4 #1 chu2 chu3 #1 kan4 ba5 #3 .|0
+data/chinese/biaobei/wavs/005098.wav|dan4 #1 bu4 fen5 #1 " kui1 kong1 #1 " cong2 he2 #1 bu3 chong1 #3 , shi4 #1 wo3 men5 #1 yao4 #1 kao3 lv4 de5 #3 .|0
+data/chinese/biaobei/wavs/005099.wav|shang1 yuan2 #1 mu4 qian2 #1 zai4 #1 kong1 jun1 #1 si4 wu3 si4 #1 yi1 yuan4 #1 jin3 ji2 #1 jiu4 zhi4 #3 .|0
+data/chinese/biaobei/wavs/005100.wav|che2 qi3 #1 yu2 wang3 hou4 #3 gai1 nan2 zi2 #1 ye3 gen1 zhe5 #1 piao1 fu2 #1 shang4 lai2 #3 .|0
+data/chinese/biaobei/wavs/005101.wav|er4 zhan4 #1 qi1 jian1 #3 , ri4 jun1 #1 jiu4 shi4 #1 da3 zhe5 #1 yu4 ren2 #1 tian1 huang2 de5 #1 ming2 yi4 #1 qin1 lve4 #1 ya4 zhou1 #3 .|0
+data/chinese/biaobei/wavs/005102.wav|wo3 de5 #1 ping2 heng2 gan3 #1 bu2 tai4 #1 hao3 yo5 #3 .|0
+data/chinese/biaobei/wavs/005103.wav|dai3 #1 dao4 dian3 #1 guan1 chang3 #1 chou4 shi4 #3 , jiu4 lai2 #1 da4 jin4 #3 .|0
+data/chinese/biaobei/wavs/005104.wav|yuan3 chu4 #1 wang4 qu4 #3 , ge4 lei4 #1 zhao1 pai2 #1 lin2 lang2 #1 man3 mu4 #3 .|0
+data/chinese/biaobei/wavs/005105.wav|teng2 xun4 #1 wei1 bo2 #1 chu1 le5 #1 yi2 ge5 #1 gong1 neng2 #1 chui1 yi4 chui1 #3 .|0
+data/chinese/biaobei/wavs/005106.wav|shui2 ye3 #1 mei2 rang4 #1 ni3 hua1 #3 , hai2 zi5 #1 fei1 #1 yao4 hua1 #3 , jia1 zhang3 #1 niu4 bu2 guo4 #3 , hua1 bei5 #3 !|0
+data/chinese/biaobei/wavs/005107.wav|qian2 rong2 #1 ye3 #1 chui2 tou2 #1 sang4 qi4 #1 jin4 lai2 #3 , jian4 le5 ta1 #1 ye3 #1 bu2 ji4 #1 ng1 yuan4 le5 #3 , dao4 #3 " wo3 he2 #1 na4 ge5 #1 xing4 yao2 de5 #1 chui1 la5 #3 !|0
+data/chinese/biaobei/wavs/005108.wav|dui4 ci3 #3 , liu2 luan2 xiong2 #1 ceng2 #1 qing3 qiu2 #1 ao4 men2 #1 fa3 yuan4 #1 bo2 hui2 #1 zhi3 kong4 #3 , dan4 #1 zao1 dao4 #1 ju4 jue2 #3 .|0
+data/chinese/biaobei/wavs/005109.wav|fei3 tu2 #1 jiao2 cai3 #1 ping2 di3 xie2 #3 , mei2 you3 #1 chuan1 wa4 #3 .|0
+data/chinese/biaobei/wavs/005110.wav|du2 chang3 #1 liu2 dong4 #1 " lun2 liu2 #1 zuo4 zhuang1 #3 , bi4 mian3 #1 bei4 #1 jing3 fang1 #1 cha2 chao1 #3 .|0
+data/chinese/biaobei/wavs/005111.wav|lao3 ma1 #1 tou2 ye3 #1 bu4 tai2 #3 , ni2 #1 xiao3 shi2 hou4 #1 xie2 gei2 #1 wo3 de5 #3 .|0
+data/chinese/biaobei/wavs/005112.wav|zhuang1 yan2 de5 #1 shan1 dong1 #1 hui4 tang2 nei4 #3 hua2 deng1 #1 cui3 can4 #3 , hua1 tuan2 #1 jin3 cu4 #3 , qi4 fen1 #1 re4 lie4 #3 .|0
+data/chinese/biaobei/wavs/005113.wav|yuan2 yin1 #1 jiu4 shi4 #1 yan1 hua1 #1 bao4 zhu2 #1 yin2 qi3 #3 .|0
+data/chinese/biaobei/wavs/005114.wav|di4 er4 jian4 #1 shi4 qing5 #3 , yi4 zhong3 #1 yan2 se4 #3 .|0
+data/chinese/biaobei/wavs/005115.wav|ci3 ci4 #1 mi2 fen3 #1 ti2 jia4 #3 shi4 chang2 #1 fan3 ying4 #1 bu4 yi1 #3 .|0
+data/chinese/biaobei/wavs/005116.wav|wang2 song4 tao1 #1 xiang3 #3 zhe4 bei4 zi5 #3 suan4 shi4 #1 he2 #1 lu4 deng1 #1 jie2 xia4 #1 bu4 jie3 #1 zhi1 yuan2 le5 #3 .|0
+data/chinese/biaobei/wavs/005117.wav|cheng4 pan2 #1 ji1 hu1 #1 tuo1 bu2 zhu4 #1 ta1 #1 fei2 da4 de5 #1 shen1 zi5 #3 .|0
+data/chinese/biaobei/wavs/005118.wav|zhi2 dao4 #1 min2 jing2 #1 gan3 dao4 #1 quan4 shuo1 hou4 #3 , na4 wei4 #1 hou4 niao2 #1 lao3 ren2 #3 cai2 bu4 #1 qing2 yuan4 de5 #1 zou3 kai1 #3 .|0
+data/chinese/biaobei/wavs/005119.wav|li2 ba1 nen4 #1 jian3 fang1 #1 yi2 #1 zhan3 kai1 #1 diao4 cha2 #3 .|0
+data/chinese/biaobei/wavs/005120.wav|li3 zhen4 bo1 de5 #1 qi1 zi3 #1 sheng4 ya4 ling2 #3 , zai4 #1 guan1 kan4 #1 " xiang4 si3 #1 er2 sheng1 #1 " shi2 #3 xin1 qing2 #1 jiu2 jiu3 #1 bu4 neng2 #1 ping2 jing4 #3 .|0
+data/chinese/biaobei/wavs/005121.wav|xian4 zai4 #1 ming2 yue4 #1 dao3 shang4 de5 #1 jiang1 jun5 fu3 #3 .|0
+data/chinese/biaobei/wavs/005122.wav|zai4 #1 lu4 shang4 #3 , ta1 #1 jian4 dao4 #1 kuang4 quan2 shui3 #1 kong1 ping2 zi5 shi2 #3 , ye3 #1 jian2 qi3 #1 en4 jin4 #1 bei1 bao1 li3 #3 .|0
+data/chinese/biaobei/wavs/005123.wav|san1 shi4 #3 zhuo2 li4 #1 cha2 chu2 #1 sun3 hai4 #1 qun2 zhong4 #1 qie4 shen1 #1 li4 yi4 de5 #1 an4 jian4 #3 .|0
+data/chinese/biaobei/wavs/005124.wav|sheng1 ming4 #1 zai4 yu2 #1 yun4 dong4 #3 , wo3 jue2 de5 #3 ni3 #1 hai2 shi4 #1 duo1 #1 yun4 dong4 #1 yun4 dong4 ba5 #3 .|0
+data/chinese/biaobei/wavs/005125.wav|gan3 #1 sao1 rao3 #1 gu1 nai3 nai5 #3 , huo2 ni4 le5 #1 ni3 #3 .|0
+data/chinese/biaobei/wavs/005126.wav|ling4 yi2 ge5 #1 re2 yan3 de5 #1 ming2 xing1 #3 dang1 shu3 #1 weng1 hong2 #3 .|0
+data/chinese/biaobei/wavs/005127.wav|wang3 xi1 #1 dui4 bi3 #3 , ge2 qi3 yi4 #1 gan2 kai3 #1 liang2 duo1 #3 .|0
+data/chinese/biaobei/wavs/005128.wav|qu4 #1 cun1 li2 zhao3 #3 , shuo1 shi4 #1 shui3 beng4 #1 huai4 le5 #3 .|0
+data/chinese/biaobei/wavs/005129.wav|si2 zhe3 #1 guan1 cai5 #3 ye3 bei4 #1 tai2 ru4 #1 chang3 qu1 nei4 #3 .|0
+data/chinese/biaobei/wavs/005130.wav|dan4 #1 ou1 meng2 #1 ke3 neng2 #1 yi3 jing1 #1 pao1 qi4 le5 #1 ying1 guo2 #3 .|0
+data/chinese/biaobei/wavs/005131.wav|fang2 wu1 #1 zeng4 yu3 #3 guang1 you2 #1 biao3 shi4 #1 shi4 #1 bu2 gou4 de5 #3 .|0
+data/chinese/biaobei/wavs/005132.wav|ta1 men5 #1 mie4 shi4 #1 fa3 lv4 #3 , jian4 ta4 #1 fa3 lv4 #3 .|0
+data/chinese/biaobei/wavs/005133.wav|lao3 po5 #1 hui2 dao4 #1 bing4 fang2 li3 #3 , yi4 lian3 #1 wu2 nai4 #3 .|0
+data/chinese/biaobei/wavs/005134.wav|wo3 de5 #1 xing4 ge2 #1 ye3 shi4 #1 ni4 lai2 #1 shun4 shou4 #3 , cong2 xiao3 #1 dan2 xiao3 #1 pa4 shi4 #3 , fan2 shi4 #1 dou1 ren3 rang4 #3 .|0
+data/chinese/biaobei/wavs/005135.wav|zhe4 #1 shi4 ge5 #1 yu2 chun3 de5 #1 sheng1 ming2 #3 , yuan2 yin1 #1 you3 san1 #3 .|0
+data/chinese/biaobei/wavs/005136.wav|nan2 zi3 #1 zui2 li3 #1 yi4 bian1 #1 du1 nang5 zhe5 #3 , yi4 bian1 #1 cong2 #1 shen1 shang4 #1 mo1 chu1 #1 chao1 piao4 #3 wang3 #1 tian1 shang4 sa3 #3 .|0
+data/chinese/biaobei/wavs/005137.wav|da4 bu4 fen5 #1 gua1 nong2 cheng1 #3 , dou1 mei2 you2 #1 wang3 nian2 #1 mai4 de5 hao3 #3 .|0
+data/chinese/biaobei/wavs/005138.wav|zhi3 yao4 #1 ke2 sou5 #1 jiu4 #1 dei3 qu4 #1 yi1 yuan4 #3 , mei3 tian1 #1 dou1 zai4 #1 chi1 yao4 #3 .|0
+data/chinese/biaobei/wavs/005139.wav|ni3 men5 #1 tai4 mei2 #1 xin4 yu4 le5 #3 ! zhe4 dou1 #1 wu3 tian1 le5 #1 hai2 bu4 #1 fa1 huo4 #3 ! wo3 yao4 #1 tou2 su4 ni3 #3 !|0
+data/chinese/biaobei/wavs/005140.wav|geng4 #1 zhong4 yao4 de5 shi4 #3 " tie2 lao3 da4 " de5 #1 di4 wei4 #3 yi1 ran2 #1 fei1 chang2 #1 wen3 gu4 #3 .|0
+data/chinese/biaobei/wavs/005141.wav|de2 zhi1 #1 yan3 qian2 #1 zhe4 ge5 #1 xing2 mao4 #1 chou3 lou4 de5 #1 jiao4 hua1 zi5 #3 , jing4 shi4 #1 zi4 ji3 de5 #1 sheng1 fu4 #1 duan4 yan2 qing4 #3 .|0
+data/chinese/biaobei/wavs/005142.wav|qi2 ci4 #3 , yu4 mi3 #1 shi2 yong4 you2 #1 you2 qi2 shi4 #1 yu4 mi3 #1 pei1 ya2 you2 #3 zheng4 #1 yue4 lai2 #1 yue4 duo1 de5 #1 tui1 xiang4 #1 shi4 chang3 #3 .|0
+data/chinese/biaobei/wavs/005143.wav|gai1 #1 liang3 ming2 #1 lv3 ke4 #3 bu4 xiang3 #1 chu1 qu4 #1 ban4 li3 #1 tuo1 yun4 #3 you4 #1 bu2 yuan4 #1 zi4 qi4 #3 .|0
+data/chinese/biaobei/wavs/005144.wav|hai2 you3 #1 geng4 duo1 de5 #1 zong1 he2 #1 wu4 liu2 #1 , xiang4 mu4 #1 wu4 liu2 #1 qi3 ye4 #1 chun2 chun3 yu4 dong4 #3 .|0
+data/chinese/biaobei/wavs/005145.wav|zui4 jin4 #1 ji3 ge5 yue4 #1 zhong1 #3 , ta1 #1 you3 shi2 #1 yi4 tian1 #1 ye3 zuo4 #1 bu5 cheng2 #1 yi4 zhuang1 #1 mai3 mai5 #3 .|0
+data/chinese/biaobei/wavs/005146.wav|ta1 ge4 ren2 #1 hen3 xin1 shang2 #1 you3 ge4 xing4 #3 , you3 #1 wen2 hua4 #1 di3 yun4 de5 #1 lu4 qu3 #1 tong1 zhi1 shu1 #3 .|0
+data/chinese/biaobei/wavs/005147.wav|yao4 #1 duo1 gei3 #1 shi4 min2 #1 ti2 gong1 #1 yun4 dong4 de5 #1 chang2 suo3 #3 .|0
+data/chinese/biaobei/wavs/005148.wav|wo3 #1 jiu4 shi4 #1 yi2 ge5 #1 shan1 dong1 #1 xiang1 xia4 #1 hai2 zi5 #3 .|0
+data/chinese/biaobei/wavs/005149.wav|zhe4 yu3 #1 qian2 #1 ji3 dai4 ren2 #1 you3 #1 tian1 rang3 #1 zhi1 bie2 #3 .|0
+data/chinese/biaobei/wavs/005150.wav|dian3 ping2 #1 " xin1 la4 #1 " jian2 duan3 #3 , ji2 jin4 #1 chao2 feng3 #1 wa1 ku3 #1 zhi1 neng2 shi4 #3 .|0
+data/chinese/biaobei/wavs/005151.wav|zhe4 ji3 nian2 #1 xing2 dong4 #1 bu2 bian4 #3 , ye2 ye5 #1 na2 zhe5 ta1 #1 dang1 #1 guai3 zhang4 yong4 #3 .|0
+data/chinese/biaobei/wavs/005152.wav|zhua1 zhu4 #1 da4 shu4 shao1 #3 an2 lia3 #1 jiu4 #1 pa2 shang4 #1 qu4 le5 #3 .|0
+data/chinese/biaobei/wavs/005153.wav|qun2 shan1 #1 zu3 ge2 #3 zui4 yi4 #1 rang4 ren2 #1 qi4 nei3 #1 que4 bu4 #3 .|0
+data/chinese/biaobei/wavs/005154.wav|gu4 ke4 #3 " wo2 li3 #1 yi2 ci4 fa4 #3 , ni3 jing4 #1 shou1 wo2 #1 wu3 yuan2 qian2 #3 , wo3 tou2 shang4 #1 ji1 hu1 #1 mei2 you3 #1 tou2 fa4 ya5 #3 !|0
+data/chinese/biaobei/wavs/005155.wav|nao2 zhe5 #1 nao2 zhe5 #3 , sun1 mou3 de5 #1 zuo2 shou3 #1 qiao1 qiao1 #1 hua2 dao4 #1 bo2 zi5 de5 #1 dao1 ren4 chu4 #3 .|0
+data/chinese/biaobei/wavs/005156.wav|xi3 huan5 ya5 #3 , ni3 yao4 #1 he2 wo3 #1 yi4 qi3 ma5 #3 ?|0
+data/chinese/biaobei/wavs/005157.wav|yin1 wei4 #1 wu4 jia4 #1 reng2 zai4 #1 huan3 man4 #1 shang4 sheng1 #3 , er2 qie3 #1 hai2 #1 mei2 you3 #1 chu1 xian4 #1 guai2 dian3 #3 .|0
+data/chinese/biaobei/wavs/005158.wav|huo3 zai1 zhong1 #3 , yi4 nv2 zi3 #1 zang4 shen1 #1 huo2 chang3 #3 .|0
+data/chinese/biaobei/wavs/005159.wav|wei4 le5 #1 wen3 zhu4 #1 zhe4 ming2 #1 nan2 zi3 #3 , wei4 xian1 sheng5 #1 yun2 xu3 #1 qi2 #1 jin4 lai2 #3 .|0
+data/chinese/biaobei/wavs/005160.wav|ke2 yi2 #1 jian3 dan1 #1 li2 jie3 cheng2 #3 chang2 #1 kuan1 #1 gao1 la5 #3 ha1 ha1 #3 .|0
+data/chinese/biaobei/wavs/005161.wav|ni3 zai4 #1 xiong1 wo3 #3 ? zai4 xiong1 wo3 #3 wo3 jiu4 #1 gen1 ni3 #1 li2 hun1 #3 !|0
+data/chinese/biaobei/wavs/005162.wav|ta1 de5 #1 xi3 nu4 #1 ai1 le4 #3 tong1 chang2 #1 dou1 shi4 #1 gen1 #1 zuo4 xue2 wen4 #1 lian2 xi4 #1 zai4 #1 yi4 qi3 de5 #3 .|0
+data/chinese/biaobei/wavs/005163.wav|mu4 qian2 #3 yang2 xiao3 xia2 de5 #1 bing4 qing2 #1 yi3 #1 ming2 xian3 #1 hao2 zhuan3 #3 , gan2 ran3 #1 de2 dao4 #1 kong4 zhi4 #3 .|0
+data/chinese/biaobei/wavs/005164.wav|da2 xiao3 #1 jiu4 #1 que1 shao3 #1 fu4 ai4 de5 ta1 #3 , xing4 ge2 #1 jue2 jiang4 #3 , chou2 hen4 xin1 #1 ji2 qiang2 #3 .|0
+data/chinese/biaobei/wavs/005165.wav|kou2 ke3 de5 #1 shi2 zai4 #1 shou4 bu5 liao3 #3 , jiu4 yong4 #1 shou3 jin1 #1 zhan1 dian2 shui3 #3 ba2 #1 zui3 chun2 #1 nong4 shi1 #3 .|0
+data/chinese/biaobei/wavs/005166.wav|jin4 sheng1 #1 shang4 jiang4 #1 jun1 xian2 de5 #1 wei4 feng4 he2 #1 jun1 rong2 #1 yan2 zheng3 #1 , jing1 shen2 #1 dou2 sou3 de5 #1 zhan4 zai4 #1 zhu3 xi2 #1 tai2 qian2 #3 .|0
+data/chinese/biaobei/wavs/005167.wav|tong2 shi2 #3 yang3 qi4 #1 ye3 #1 cu4 jin4 le5 #1 mian4 jin1 de5 #1 xing2 cheng2 #3 , rang4 #1 mian4 dian3 #1 kou2 gan3 #1 geng4 hao3 #3 .|0
+data/chinese/biaobei/wavs/005168.wav|yi1 lang2 #1 shi3 zhong1 #1 fou3 ren4 #3 mi4 mi4 #1 yan2 zhi4 #1 he2 wu3 qi4 de5 #1 zhi3 kong4 #3 .|0
+data/chinese/biaobei/wavs/005169.wav|de2 lei5 #3 , wo3 men5 #1 suan4 #1 ti3 yan4 #1 hong2 jun1 #1 guo4 #1 cao3 di4 le5 #3 .|0
+data/chinese/biaobei/wavs/005170.wav|gai1 che1 #1 wu2 xian4 #1 lu4 pai2 #3 , xi4 #1 fei1 fa3 #1 yun4 ying2 #1 che1 liang4 #3 .|0
+data/chinese/biaobei/wavs/005171.wav|ke3 gang1 #1 zha3 le5 #1 yi4 yan3 #3 , na4 jiu4 #1 cheng2 le5 #1 yi4 chang3 meng4 #3 .|0
+data/chinese/biaobei/wavs/005172.wav|bu2 guo4 #3 , bu2 yao4 #1 ba3 #1 zhe4 ge5 #1 fu2 hao4 #1 wang3 #1 wai1 li2 xiang3 #3 .|0
+data/chinese/biaobei/wavs/005173.wav|pin2 qiong2 #1 yi4 wei4 zhe5 #1 wu2 neng2 #1 , lan3 duo4 #1 , chi2 ru3 #1 he2 shi1 bai4 #3 .|0
+data/chinese/biaobei/wavs/005174.wav|zhong1 shen3 #1 cai2 ding4 hou4 #3 , liang3 xiong1 di4 #3 bei4 #1 zhi2 xing2 #1 qiang1 jue2 #3 .|0
+data/chinese/biaobei/wavs/005175.wav|jin1 ba1 #1 bu4 wei2 #1 yang1 hang2 #1 shao1 zao3 #1 fa1 xing2 de5 #1 da4 mian4 e2 #1 chao1 piao4 #3 , liu2 tong1 dao4 #1 nian2 di3 #3 .|0
+data/chinese/biaobei/wavs/005176.wav|wei4 le5 #1 ti2 gao1 #1 " zhan4 dou4 li4 #3 , tuan2 huo3 #1 cheng2 yuan2 #1 hai2 #1 jing1 chang2 #1 " yan3 xi2 #3 .|0
+data/chinese/biaobei/wavs/005177.wav|zhe4 ge5 #1 zai4 #1 shui3 zhong1 #1 ni4 si3 de5 #1 xiao3 tou1 #3 ben3 lai2 #1 hui4 #1 you2 yong3 #3 , er2 #1 na4 ge5 #1 shui3 tang2 #1 ye3 bu2 da4 #3 .|0
+data/chinese/biaobei/wavs/005178.wav|xia4 ge5 #1 li3 bai4 #1 wo3 bu4 #1 pao3 le5 #3 .|0
+data/chinese/biaobei/wavs/005179.wav|jiu4 suan4 #1 mei2 ren2 #1 he1 duo1 #3 , dang4 #1 yi4 ban1 de5 #1 tang1 #1 he1 he5 #1 ye3 bu2 #1 cuo4 o5 #3 .|0
+data/chinese/biaobei/wavs/005180.wav|wo3 #1 zuo2 wan2 #1 ye3 #1 shi1 mian2 le5 #3 ! xian4 zai4 #1 hao3 kun4 #1 que4 #1 bu4 xiang3 shui4 #3 .|0
+data/chinese/biaobei/wavs/005181.wav|jia1 zhong1 #1 xiong1 di4 #1 jie3 mei4 #1 ba1 ge5 #3 , ta1 shi4 #1 lao3 yao1 #3 .|0
+data/chinese/biaobei/wavs/005182.wav|ci3 qian2 de5 #1 nv3 pai2 #1 da4 jiang3 sai4 #3 , zhong1 guo2 dui4 #1 yi2 sheng4 #1 si4 fu4 #1 jin3 huo4 #1 di4 si4 #3 .|0
+data/chinese/biaobei/wavs/005183.wav|xi4 zhi4 #1 dao4 #1 wu3 guan1 #1 shen4 zhi4 #1 mei2 mao5 #3 .|0
+data/chinese/biaobei/wavs/005184.wav|zhong1 hua2 #1 gu2 sui3 ku4 #3 bu4 liu2 #1 fen1 wen2 #3 .|0
+data/chinese/biaobei/wavs/005185.wav|zhi1 hou4 #1 zhang1 jia1 ren2 #1 cong2 #1 xiao3 qu1 #1 wu4 ye4 #1 de2 zhi1 #3 , si1 ji1 #1 duo3 zai4 #1 dan1 yuan2 #1 men2 li3 #1 guo4 le5 #1 ban4 xiu3 #3 .|0
+data/chinese/biaobei/wavs/005186.wav|cong2 qian2 #1 you3 ge5 #1 zhuo1 mi2 cang2 #1 she4 tuan2 #3 , ta1 men5 #1 tuan2 zhang3 #1 dao4 #1 xian4 zai4 #1 hai2 #1 mei2 bei4 #1 zhao3 dao4 ne5 #3 .|0
+data/chinese/biaobei/wavs/005187.wav|shi4 hou4 #1 jing3 fang1 #1 zheng4 shi2 #3 , gai1 an4 #1 xi4 #1 zong4 huo3 an4 #3 .|0
+data/chinese/biaobei/wavs/005188.wav|dang4 tian1 #3 ge3 ze2 ning2 #1 bei4 #1 gong1 an1 #1 ji1 guan1 #1 zhua1 huo4 #3 .|0
+data/chinese/biaobei/wavs/005189.wav|si4 shi4 #3 lv2 guan3 ye4 #1 shang4 chuan2 #1 xin4 xi1 #1 bu4 gui1 fan4 #3 .|0
+data/chinese/biaobei/wavs/005190.wav|su2 hua4 #1 shuo1 de5 hao3 #3 , shang4 liang2 #1 bu2 zheng4 #1 xia4 liang2 wai1 #3 .|0
+data/chinese/biaobei/wavs/005191.wav|bing4 qie3 #3 , yong4 ka2 #1 bi3 yong4 #1 xian4 jin1 #1 fang1 bian4 #1 duo1 le5 #3 .|0
+data/chinese/biaobei/wavs/005192.wav|bu4 yi1 #1 hu2 lu5 #1 hua4 piao2 #1 jiu4 shi4 #1 hao3 gan4 bu5 ma5 #3 ?|0
+data/chinese/biaobei/wavs/005193.wav|kong2 zi3 #1 xue2 yuan4 #1 zong3 bu4 #1 she4 zai4 #1 guo2 jia1 #1 han4 ban4 #3 .|0
+data/chinese/biaobei/wavs/005194.wav|suo2 yi3 #3 , yi4 hai1 #1 hai2 shi4 #1 jue2 ding4 #1 mei3 nian2 #1 an4 zhao4 #1 zi4 ji3 #1 yu4 ce4 de5 #1 su4 du4 #1 lai2 #1 kuo4 zhang1 #3 .|0
+data/chinese/biaobei/wavs/005195.wav|jing3 fang1 #1 chu1 bu4 #1 diao4 cha2 #3 , fu1 qi1 lia2 #1 si3 yu2 #1 yi1 yang3 #1 hua4 tan4 #1 zhong4 du2 #3 .|0
+data/chinese/biaobei/wavs/005196.wav|a1 luo2 yue1 #1 zhi2 zheng4 #1 qi1 jian1 #3 , yi4 zhi2 #1 mei2 neng2 #1 tong2 #1 ge4 zhong2 #1 fu3 bai4 #1 xian2 yi2 #1 pie3 qing1 #1 guan1 xi4 #3 .|0
+data/chinese/biaobei/wavs/005197.wav|bu4 jiu3 #1 han2 han2 #1 ye3 gei2 wo2 #1 da3 lai2 #1 dian4 hua4 #3 , gao4 su4 wo3 #1 ta1 #1 xiu1 xue2 de5 #1 shi4 #3 .|0
+data/chinese/biaobei/wavs/005198.wav|lao3 zhang4 ren2 #1 xiao4 le5 xiao4 #1 shuo1 #3 , zheng4 hao2 #1 wo3 men5 #1 si4 ge5 #1 da3 pu1 ke4 #3 , ni3 qu4 #1 pei2 #1 ta1 men5 #1 bao1 jiao3 zi5 ba5 #3 .|0
+data/chinese/biaobei/wavs/005199.wav|you3 ren2 #1 wen4 hua4 shi2 #3 , ta1 #1 zong3 shi4 #1 xian1 #1 lie3 kai1 zui3 #1 le4 #3 , lou4 chu1 #1 ke3 ai4 de5 #1 huo1 ya2 zi5 #3 .|0
+data/chinese/biaobei/wavs/005200.wav|jiu4 jiang1 #1 jun1 jun1 #1 dai4 zhi4 #1 feng1 yu4 kou3 #1 yi4 #1 nong2 jia1 le4 #3 , tu2 zhong1 #1 qiang2 qiang5 #1 cheng2 ji1 #1 tao2 tuo1 #3 .|0

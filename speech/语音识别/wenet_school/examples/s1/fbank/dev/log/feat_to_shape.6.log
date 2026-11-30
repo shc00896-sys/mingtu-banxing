@@ -1,0 +1,6 @@
+# feat-to-len --verbose=0 scp:fbank/dev/log/feats.6.scp ark,t:fbank/dev/log/shape.6.scp 
+# Started at Thu Oct 14 10:20:23 CST 2021
+#
+feat-to-len --verbose=0 scp:fbank/dev/log/feats.6.scp ark,t:fbank/dev/log/shape.6.scp 
+# Accounting: time=0 threads=1
+# Ended (code 0) at Thu Oct 14 10:20:23 CST 2021, elapsed time 0 seconds

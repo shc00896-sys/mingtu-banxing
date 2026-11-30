@@ -1,0 +1,73 @@
+accum_grad: 1
+cmvn_file: pkd/global_cmvn
+collate_conf:
+  feature_dither: 0.0
+  spec_aug: true
+  spec_aug_conf:
+    max_f: 10
+    max_t: 50
+    max_w: 80
+    num_f_mask: 2
+    num_t_mask: 2
+    warp_for_time: false
+dataset_conf:
+  batch_size: 20
+  batch_type: dynamic
+  max_frames_in_batch: 18000
+  max_length: 10240
+  min_length: 0
+  sort: true
+decoder: transformer
+decoder_conf:
+  attention_heads: 4
+  dropout_rate: 0.1
+  linear_units: 1024
+  num_blocks: 2
+  positional_dropout_rate: 0.1
+  self_attention_dropout_rate: 0.0
+  src_attention_dropout_rate: 0.0
+encoder: conformer
+encoder_conf:
+  activation_type: swish
+  attention_dropout_rate: 0.0
+  attention_heads: 4
+  causal: true
+  cnn_module_kernel: 15
+  cnn_module_norm: layer_norm
+  dropout_rate: 0.1
+  input_layer: conv2d
+  linear_units: 1024
+  normalize_before: true
+  num_blocks: 4
+  output_size: 256
+  pos_enc_layer_type: rel_pos
+  positional_dropout_rate: 0.1
+  selfattention_layer_type: rel_selfattn
+  use_cnn_module: true
+  use_dynamic_chunk: true
+grad_clip: 5
+input_dim: 80
+is_json_cmvn: false
+kd_conf:
+  decoder:
+    kd: false
+    task_driven_loss: false
+  encoder:
+    kd: true
+    task_driven_loss: false
+  method: PKD
+  teacher: kd/teacher/conformer_base
+log_interval: 100
+max_epoch: 80
+model_conf:
+  ctc_weight: 0.3
+  length_normalized_loss: false
+  lsm_weight: 0.1
+optim: adam
+optim_conf:
+  lr: 0.001
+output_dim: 4233
+raw_wav: false
+scheduler: warmuplr
+scheduler_conf:
+  warmup_steps: 25000

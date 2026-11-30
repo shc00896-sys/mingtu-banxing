@@ -1,0 +1,99 @@
+000001.npy|53504|209|ka2 er2 pu3 #1 pei2 wai4 sun1 #1 wan2 hua2 ti1 #3 .
+000002.npy|59392|232|jia2 yu3 cun1 yan2 #1 bie2 zai4 #1 yong1 bao4 wo3 #3 .
+000003.npy|94464|369|bao2 ma3 #1 pei4 gua4 #1 bo3 luo2 an1 #3 , diao1 chan2 #1 yuan4 zhen3 #1 dong3 weng1 ta4 #3 .
+000004.npy|54272|212|deng4 xiao3 ping2 #1 yu3 #1 sa4 qie4 er3 #1 hui4 wu4 #3 .
+000005.npy|64256|251|lao2 hu3 #1 you4 zai3 #1 yu2 #1 chong3 wu4 quan3 #1 wan2 shua3 #3 .
+000006.npy|75520|295|shen1 chang2 #1 yue1 #1 wu2 chi3 #1 er4 cun4 #1 wu3 fen1 #1 huo4 #1 yi3 shang4 #3 .
+000007.npy|63232|247|zhao4 di2 #1 yue1 #1 cao2 yun2 teng2 #1 qu4 #1 gui3 wu1 #3 .
+000008.npy|65536|256|zhan2 pin3 #1 sui1 you3 #1 , zhan3 yuan2 #1 que4 tui2 #3 .
+000009.npy|70144|274|yi2 #1 san3 ju1 #1 er2 tong2 #1 he2 #1 you4 tuo1 #1 er2 tong2 #1 wei2 zhu3 #3 .
+000010.npy|58368|228|ke1 te4 ni1 #1 shen1 chuan1 #1 bao4 wen2 #1 da4 yi1 #3 .
+000011.npy|64000|250|yin3 cai2 #1 yao4 shai1 #1 , yong4 cai2 #1 ye3 #1 yao4 shai1 #3 .
+000012.npy|61952|242|nan2 yue4 #1 kun1 lun2 shan1 #1 yu3 #1 xi1 zang4 #1 jie1 rang3 #3 .
+000013.npy|60160|235|weng1 kai3 lan2 #3 fang2 #1 ru3 xian4 ai2 #1 xuan1 chuan2 zhao4 #3 .
+000014.npy|58112|227|wo3 hui2 #1 you4 heng1 heng5 #1 zuo3 heng1 heng5 #3 .
+000015.npy|53760|210|wu2 yun2 bao2 #1 nai3 nai5 #1 tiao1 xuan3 #1 pi2 pa2 #3 .
+000016.npy|76032|297|ci3 wai4 #1 guang2 ben3 #1 ye3 jiang1 you2 #1 shao4 zhuang4 pai4 #1 zhang2 guan3 #3 .
+000017.npy|76544|299|you4 man2 #1 wu3 #1 niao2 niao3 #3 , zuo3 qiong2 #1 ge1 #1 xi1 xi1 #3 .
+000018.npy|79104|309|yan3 kuang4 #1 kuan1 kuo4 #1 er2 #1 di1 ai3 #3 , bi2 duan3 #1 er2 kuan1 #3 .
+000019.npy|98816|386|xia2 pu3 #1 xian4 ya2 #1 cheng2 zhen4 #1 wu1 qi2 #3 , wa3 yao2 cun1 #1 shui3 wei4 #1 meng2 zhang3 #3 .
+000020.npy|75008|293|huo4 si1 yan4 #1 lu4 bei4 #1 xiu4 ru3 gou1 #1 xing4 gan3 #1 re2 huo3 #3 .
+000021.npy|55552|217|ye3 #1 ke2 yi3 #1 gei3 #1 ben2 wei3 yuan2 #1 fan3 ying4 you5 #3 .
+000022.npy|74496|291|yao2 lan2 pai2 #1 gai4 wei2 jian4 #1 ying1 er2 #1 pei4 fang1 #1 nai2 fen3 #3 .
+000023.npy|64000|250|e4 yu4 #1 lu2 wan3 su1 #1 ju2 di4 #1 da4 bao4 yu3 #3 .
+000024.npy|58880|230|yi3 xia4 #1 wei2 #1 xue1 man2 zi5 #1 guan1 dian3 #1 zhai1 yao4 #3 .
+000025.npy|53760|210|chen2 yu2 #1 luo4 yan4 #3 , bi4 yue4 #1 xiu1 hua1 #3 .
+000026.npy|67840|265|er2 #1 xu3 guan4 ying1 #3 yi4 #1 jiang1 yu2 #1 ming2 ri4 #1 chu1 bin4 #3 .
+000027.npy|59904|234|a1 jiao1 #1 yu2 #1 bai3 wei4 #1 " gui2 fen3 si1 #1 " kuang2 huan1 #3 .
+000028.npy|57856|226|fang2 wu1 #1 mai3 mai4 #1 qi4 yue1 #1 he2 #1 shou1 tiao2 #3 .
+000029.npy|44288|173|liu4 wanr1 dou1 #1 dei3 duo2 #1 yuan2 dian3
+000030.npy|70144|274|hei1 xiong2 #1 chuang3 jin4 #1 wang2 ming2 hui1 jia1 #1 hou4 yuan4 #1 mi4 shi2 #3 .
+000031.npy|52736|206|wu2 ya4 jun1 #1 yu3 zhang4 fu5 #1 cai4 kui2 #3 .
+000032.npy|68096|266|ya4 #1 xiao1 suan1 yan2 #1 wei4 wei1 xian2 #3 , yi4 rong2 yu2 shui3 #3 .
+000033.npy|58368|228|yuan4 qiang2 #1 bei4 #1 shi2 mian2 wa3 #1 zhe1 yan3 shang4 le5 #3 .
+000034.npy|59136|231|cheng2 yin1 #1 tiao1 xuan2 #1 wo2 yan3 #1 zhao4 yu4 min3 #3 .
+000035.npy|73728|288|yin2 chi1 #1 mao3 liang2 #3 , wu2 yi4 yu2 #1 yin3 zhen4 #1 zhi2 ke3 #3 .
+000036.npy|70912|277|lv2 zi5 #1 yue4 pao3 #1 yue4 kuai4 #3 , yue4 pao3 #1 yue4 feng1 kuang2 #3 .
+000037.npy|60160|235|ye2 yu2 de5 #1 sun1 yao2 #1 cha4 dian3 #1 bei4 guo4 #1 qir4
+000038.npy|54016|211|guang1 gun4 jie2 #1 ying2 xiao1 #1 ying4 yun4 #1 er2 sheng1 #3 .
+000039.npy|56576|221|gao1 ya1 #1 tie2 ta3 xia4 de5 #1 di1 ai3 #1 peng2 wu1 #3 .
+000040.npy|66560|260|dian4 ying2 #1 hai3 bao4 #3 " pin2 min2 ku1 #1 bai3 wan4 #1 fu4 weng1 #3 .
+000041.npy|49920|195|diao1 wei2 lie4 #1 yi3 bei4 #1 ling4 an4 #1 chu2 li3 #3 .
+000042.npy|141312|552|yun2 wu4 #1 you3 shi2 #1 wan3 ru2 #1 yu4 dai4 #1 ping2 wo4 #1 feng1 luan2 #1 shan1 jian1 #3 , you3 shi2 #1 chui1 yan1 #1 niao3 rao4 #1 , bo2 wu4 #1 qing1 xuan2 #3 .
+000043.npy|48384|189|zui3 ba5 #1 zhou1 wei2 #1 lve4 wei1 #1 zhong2 qi3 #3 .
+000044.npy|50688|198|huan1 sheng1 #1 xiao4 yu3 #1 sa2 man3 #1 cun1 zhuang1 #3 .
+000045.npy|71936|281|sha1 chang3 #1 jing4 yun3 ming4 #3 , zhuang4 zhi4 #1 ye3 #1 wu2 wei2 #3 .
+000046.npy|126464|494|you2 zha2 #1 dou4 fu5 #1 pen1 pen1 xiang1 #3 , san3 zi5 #1 ma2 hua1 #1 beng1 beng1 cui4 #3 , zi3 mei4 #1 tuan2 zi5 #1 shu3 er4 jiang1 #3 .
+000047.npy|49408|193|ben3 shan1 #1 ye3 zhen1 #1 tai4 #1 kou1 menr2 le5
+000048.npy|43776|171|lin4 dong1 ying1 de5 #1 zhu4 yuan4 #1 bing4 an4 #3 .
+000049.npy|52736|206|quan3 #1 bi4 xu1 #1 shuan1 yang3 #1 huo4 #1 juan4 yang3 #3 .
+000050.npy|84480|330|he4 li4 #1 he2 #1 yin4 du4 #1 da4 heng1 #1 a1 lang2 #1 nai4 er3 #1 yi3 jing1 #1 fen1 ju1 #1 shu4 yue4 #3 .
+000051.npy|66816|261|nan4 xiong1 #1 nan4 di4 #1 yao4 #1 hao2 hao3 #1 qie1 cuo1 #1 qie1 cuo1 #3 .
+000052.npy|50176|196|xiao3 jun1 #1 da4 tui3 #1 nei4 ce4 #1 yu1 qing1 #3 .
+000053.npy|65280|255|yi3 ji2 #1 " ci2 xiong2 #1 kong2 zi2 niao3 #1 " fu4 yuan2 tu2 #3 .
+000054.npy|101120|395|yu3 #1 nv2 yan3 yuan2 #1 pai1 wen3 xi4 #3 , chen2 xiao3 chun1 #1 bu2 pa4 #1 ying4 cai3 er2 #1 chi1 cu4 #3 .
+000055.npy|81920|320|fang3 #1 zhen1 zhi1 #1 , cu1 hua1 ni2 #1 deng3 #1 yin4 hua1 #1 mian4 liao4 de5 #1 qiao3 miao4 #1 yun4 yong4 #3 .
+000056.npy|47360|185|yu3 #1 yue1 se4 fu1 #1 tie1 mian4 #1 lou3 bao4 #3 .
+000057.npy|122624|479|nu2 er3 #1 bie2 er3 de2 #1 ye1 wa2 #1 qing3 #1 zhou1 yong3 kang1 #1 zhuan3 da2 #1 dui4 #1 wu2 bang1 guo2 #1 wei3 yuan2 zhang3 de5 #1 qin1 qie4 #1 wen4 hou4 #3 .
+000058.npy|53504|209|jin1 you3 zhuang1 #1 man2 er2 #1 xia4 zhou1 #1 juan1 shen4 #3 .
+000059.npy|78080|305|wo2 wo3 #1 wo2 wo3 #1 wo2 wo3 #1 he2 #1 pang4 zi5 #1 yi4 qi3 #3 .
+000060.npy|81152|317|sao3 sao5 #1 gei3 zuo4 de5 #1 you2 mian4 #1 wo1 wo5 #3 , he2 #1 yang2 rou4 #1 dun4 shan1 yao4 #3 .
+000061.npy|52736|206|man4 sa4 #1 ni2 yue1 #1 gang2 kou3 #1 bei4 #1 guan1 bi4 #3 .
+000062.npy|67328|263|liao4 bi4 er2 #1 ma2 ya3 shu1 #1 he2 #1 lao3 gong1 #1 shai4 en1 ai4 #3 .
+000063.npy|59648|233|wa4 zi5 tan1 #1 xiao3 lao2 ban3 #1 chen2 yong3 quan2 #3 .
+000064.npy|75264|294|he2 ji4 #1 chou2 zi1 #1 yi1 dian3 #1 yi1 er4 jiu3 #1 yi1 wu2 #1 wu3 yi4 yuan2 #3 .
+000065.npy|54528|213|niao3 er2 #1 zha1 zha1 #3 , zou4 qi3 #1 chen2 qu3 #3 .
+000066.npy|104448|408|ti3 qiang2 zhuang4 er2 #1 hou4 #1 xue2 wen4 #3 dao4 de2 #1 zhi1 #1 jin4 xiu1 yong3 #1 er2 #1 shou1 xiao4 yuan3 #3 .
+000067.npy|117760|460|wang3 gou4 #1 huo4 #1 wang3 sou1 #1 gu3 min2 #1 xin4 xi1 #3 , yi3 #1 gao1 hui2 bao4 #1 wei2 er3 #1 " qing3 jun1 #1 ru4 weng4 #3 .
+000068.npy|61184|239|tu2 wei2 #1 kai2 mu3 bo2 yi1 #1 " xie2 xian4 #1 " chong1 ci4 #3 .
+000069.npy|144128|563|ji2 jiang1 #1 diao4 yu2 tai2 #3 , huang2 wei2 yu3 #3 , chi4 yu3 #1 san1 dao3 #3 shang2 gei3 #1 sheng4 xuan1 #1 huai2 wei2 #1 chan3 ye4 #3 , gong1 #1 cai3 yao4 #1 zhi1 yong4 #3 .
+000070.npy|48896|191|yong4 bu2 yong4 #1 wo3 #1 ti4 ni2 #1 wu3 zhe5 zui3 #3 .
+000071.npy|108800|425|er4 jing4 jia1 #1 zhu4 #1 bei2 wu3 #1 huan2 wai4 #3 , shang4 ban1 #1 yao4 qu4 #1 ya4 yun4 cun1 #1 hua2 tang2 #1 shang1 chang3 #3 .
+000072.npy|50944|199|you3 guan1 #1 neng2 fou2 #1 gai3 kong4 #1 " chuan4 mou2 #3 .
+000073.npy|87552|342|bu4 lv3 ni2 #3 ye2 yu3 #1 qian2 fu1 #1 zhe2 xue2 jia1 #1 la1 fei2 er3 #1 yu4 you3 #1 yi4 zi3 #3 .
+000074.npy|50176|196|you4 you3 #1 shui2 ken2 #1 she3 shi1 #1 gei3 ta1 ne5 #3 ?
+000075.npy|63232|247|qie4 zei2 #1 lou4 tui3 #1 zi4 cheng1 #1 huan4 #1 " ma2 feng1 bing4 #3 .
+000076.npy|57600|225|lao3 zu2 mu3 #1 yi3 #1 mou2 sha1 zui4 #1 bei4 #1 shou1 ya1 #3 .
+000077.npy|44288|173|ai3 cuo2 qiong2 #3 , bie2 xia1 kua1 #3 .
+000078.npy|59904|234|yu2 #1 zai4 shui2 li2 #1 da3 xuan2 de5 #1 wang3 wai4 #1 luan4 beng4 #3 .
+000079.npy|89600|350|zhuo2 wen2 jun1 shuo1 #3 , wan3 ru2 #1 shan1 shang4 xue3 #3 , jiao3 ruo4 #1 yun2 jian1 yue4 #3 .
+000080.npy|54016|211|yi2 lei4 miao2 #1 ke3 wei4 #1 ming4 yun4 #1 duo1 chuan3 #3 .
+000081.npy|46336|181|mou2 #1 xiao3 song2 #1 kuai4 kuai4 #1 kan4 kan5 #3 .
+000082.npy|68096|266|tie3 sha1 zhang3 #1 ai4 hao4 zhe3 #1 zhang1 hui1 #1 biao2 yan3 #1 pi1 zhuan1 #3 .
+000083.npy|61440|240|er2 #1 lv3 ye4 xin1 #3 ye3 bei4 #1 yi4 gen1 #1 lin3 zi5 #1 ya1 zhe5 #3 .
+000084.npy|74496|291|zhun1 zhun1 #1 ding1 ning2 #3 , wu4 wang4 #1 tian1 shan1 #1 bu3 yu4 qing2 #3 .
+000085.npy|83968|328|xian4 zai4 shi4 #1 daor4 yue4 #1 zou3 yue4 #1 kuan1 ren2 #3 , qi4 yue4 #1 gao3 yue4 #1 wang4
+000086.npy|68096|266|wu4 yong1 #1 hui4 yan2 #3 , ren2 you3 #1 ji4 xing4 #3 , yi4 you3 #1 wang4 xing4 #3 .
+000087.npy|108032|422|can1 hou4 #3 , yi4 xing2 ren2 #1 you4 pei2 #1 wang1 xiao3 fei1 #3 dao4 #1 ling4 yi4 zhen2 suo3 #1 kan4 #1 er3 bi2 hou2 ke1 #3 .
+000088.npy|54016|211|gan4 ma2 a5 ni3 #1 you4 lai2 #1 gou1 da5 shei2 #3 .
+000089.npy|61696|241|yue1 wan2 ka3 #1 yu2 #1 tie3 tuo1 #1 mei2 you3 #1 hai2 zi5 #3 .
+000090.npy|100096|391|shou4 sun3 #1 song4 dai4 #1 ge1 yao2 #1 qing1 you4 #1 kui2 ban4 #1 kou3 pan2 #1 zheng4 mian4 #1 sun2 hui3 hou4 #3 .
+000091.npy|66048|258|ye3 #1 huan1 ying2 #1 wei4 sheng1 mian2 #1 chang3 shang1 #3 zhao2 wo3 #1 dai4 yan2 #3 .
+000092.npy|93952|367|lou2 yi2 #1 wang3 huan2 #1 kong1 #1 long2 mu3 #3 , qi2 lin2 #1 mai2 mo4 #1 ji3 chun1 qiu1 #3 .
+000093.npy|113152|442|ru2 #1 hu4 fa4 #1 he2 #1 hu4 yan3 #1 yao4 #1 dai4 shang4 #1 gui1 jiao1 #1 yong3 mao4 #3 he2 #1 zhai1 chu2 #1 yin3 xing2 #1 yan3 jing4 #3 .
+000094.npy|65280|255|ma3 xun4 wei2 #1 yu3 #1 yang2 yi2 deng3 #1 gong4 du4 #1 sheng1 ri4 #3 .
+000095.npy|56064|219|sheng3 ji2 #1 wen2 bao3 #1 dan1 wei4 #3 man3 yuanr4 liu1 #1 da5 ji1
+000096.npy|130304|509|tu2 wei2 #1 zhong1 shan1 #1 zhan1 yuan2 #1 guang3 yao1 #1 qian1 yu2 #1 you2 ke4 #3 pin3 chang2 #1 chong2 yang2 #1 yi4 shou4 #1 qian1 sou3 yan4 #3 .
+000097.npy|60416|236|xiao3 wen2 jie2 #1 quan2 shen1 #1 ku1 shou4 #1 ru2 chai2 #3 .
+000098.npy|69120|270|qin2 mou3 #1 yong4 #1 lian3 pen2 #1 yao2 shui3 #1 jiang1 huo3 #1 pu1 mie4 #3 .
+000099.npy|58112|227|an1 quan2 tao4 #1 zuo4 cheng2 #1 wu1 du2 #1 wa2 wa5 #1 yang4 zi5 #3 .

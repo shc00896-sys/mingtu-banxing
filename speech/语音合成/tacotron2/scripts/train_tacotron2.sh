@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES=-1 python train.py -o logs --init-lr 1e-3 --final-lr 1e-5 --epochs 500 -bs 8 --weight-decay 1e-6 --log-file nvlog.json --dataset-path training_data --training-anchor-dirs biaobei --load-mel-from-disk 

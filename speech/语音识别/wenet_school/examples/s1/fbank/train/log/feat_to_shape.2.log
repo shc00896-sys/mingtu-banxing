@@ -1,0 +1,6 @@
+# feat-to-len --verbose=0 scp:fbank/train/log/feats.2.scp ark,t:fbank/train/log/shape.2.scp 
+# Started at Thu Oct 14 10:20:26 CST 2021
+#
+feat-to-len --verbose=0 scp:fbank/train/log/feats.2.scp ark,t:fbank/train/log/shape.2.scp 
+# Accounting: time=2 threads=1
+# Ended (code 0) at Thu Oct 14 10:20:28 CST 2021, elapsed time 2 seconds

@@ -1,0 +1,36 @@
+job start time: 2022年 01月 27日 星期四 15:00:51 CST
+/Work18/2020/xuqiang/Anaconda3/envs/torch17/lib/python3.8/site-packages/torchaudio/backend/utils.py:53: UserWarning: "sox" backend is being deprecated. The default backend will be changed to "sox_io" backend in 0.8.0 and "sox" backend will be removed in 0.9.0. Please migrate to "sox_io" backend. Please refer to https://github.com/pytorch/audio/issues/903 for the detail.
+  warnings.warn(
+2022-01-27 15:11:13,850 INFO Checkpoint: loading from checkpoint pkd/avg_20.pt for CPU
+2022-01-27 15:11:21,595 INFO (0/1) BAC009S0764W0121 甚至出现交易几乎停滞的情况
+2022-01-27 15:11:21,756 INFO (0/1) BAC009S0764W0121 甚至出现交易几乎停滞的情况
+2022-01-27 15:11:21,756 INFO Decoding time: 1.2293646335601807 RTF: 0.292431675624184
+
+Namespace(batch_size=1, beam_size=10, checkpoint='pkd/avg_20.pt', conf_path='kd_conf/fbank.conf', config='pkd/train.yaml', ctc_weight=0.5, decoding_chunk_size=-1, dict='data/lang_char.txt', gpu=-1, mode='attention', num_decoding_left_chunks=-1, penalty=0.0, result_file='pkd/result/test_attention/text', simulate_streaming=False, test_data='fbank/test/test.data', utt2dur='fbank/test/utt2dur', wav_path='data/BAC009S0724W0121.wav')
+speech.shape =  torch.Size([1, 418, 80])
+speech_lengths.shape =  torch.Size([1])
+job end time 2022年 01月 27日 星期四 15:11:32 CST
+job start time: 2022年 01月 27日 星期四 20:31:07 CST
+/Work18/2020/xuqiang/Anaconda3/envs/torch17/lib/python3.8/site-packages/torchaudio/backend/utils.py:53: UserWarning: "sox" backend is being deprecated. The default backend will be changed to "sox_io" backend in 0.8.0 and "sox" backend will be removed in 0.9.0. Please migrate to "sox_io" backend. Please refer to https://github.com/pytorch/audio/issues/903 for the detail.
+  warnings.warn(
+2022-01-27 20:36:17,369 INFO Checkpoint: loading from checkpoint pkd/avg_20.pt for CPU
+2022-01-27 20:36:22,828 INFO (0/1) BAC009S0764W0121 甚至出现交易几乎停滞的情况
+2022-01-27 20:36:22,829 INFO (0/1) BAC009S0764W0121 甚至出现交易几乎停滞的情况
+2022-01-27 20:36:22,829 INFO Decoding time: 2.0327579975128174 RTF: 0.4835366262568138
+
+Namespace(batch_size=1, beam_size=10, checkpoint='pkd/avg_20.pt', conf_path='kd_conf/fbank.conf', config='pkd/train.yaml', ctc_weight=0.5, decoding_chunk_size=-1, dict='data/lang_char.txt', gpu=-1, mode='attention', num_decoding_left_chunks=-1, penalty=0.0, result_file='pkd/result/test_attention/text', simulate_streaming=False, test_data='fbank/test/test.data', utt2dur='fbank/test/utt2dur', wav_path='data/BAC009S0724W0121.wav')
+speech.shape =  torch.Size([1, 418, 80])
+speech_lengths.shape =  torch.Size([1])
+job end time 2022年 01月 27日 星期四 20:36:28 CST
+job start time: 2022年 01月 28日 星期五 14:08:35 CST
+/Work18/2020/xuqiang/Anaconda3/envs/torch17/lib/python3.8/site-packages/torchaudio/backend/utils.py:53: UserWarning: "sox" backend is being deprecated. The default backend will be changed to "sox_io" backend in 0.8.0 and "sox" backend will be removed in 0.9.0. Please migrate to "sox_io" backend. Please refer to https://github.com/pytorch/audio/issues/903 for the detail.
+  warnings.warn(
+2022-01-28 14:09:54,076 INFO Checkpoint: loading from checkpoint pkd/avg_20.pt for CPU
+2022-01-28 14:09:59,221 INFO (0/1) BAC009S0764W0121 甚至出现交易几乎停滞的情况
+2022-01-28 14:09:59,223 INFO (0/1) BAC009S0764W0121 甚至出现交易几乎停滞的情况
+2022-01-28 14:09:59,223 INFO Decoding time: 0.24060273170471191 RTF: 0.05723270221985004
+
+Namespace(batch_size=1, beam_size=10, checkpoint='pkd/avg_20.pt', conf_path='kd_conf/fbank.conf', config='pkd/train.yaml', ctc_weight=0.5, decoding_chunk_size=-1, dict='data/lang_char.txt', gpu=-1, mode='attention', num_decoding_left_chunks=-1, penalty=0.0, result_file='pkd/result/test_attention/text', simulate_streaming=False, test_data='fbank/test/test.data', utt2dur='fbank/test/utt2dur', wav_path='data/BAC009S0724W0121.wav')
+speech.shape =  torch.Size([1, 418, 80])
+speech_lengths.shape =  torch.Size([1])
+job end time 2022年 01月 28日 星期五 14:09:59 CST
