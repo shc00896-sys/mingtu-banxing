@@ -100,20 +100,28 @@ class FaqIndex:
 
     def match(self, text: str) -> tuple[FaqEntry | None, float]:
         text = self._canonicalize(text)
-        query = self._vector(_term_counts(text))
-        weighted_matches = [
-            (
-                sum(weight * question.get(term, 0.0) for term, weight in query.items()),
-                entry,
-            )
+        eligible = [
+            (entry, question)
             for entry, question, required, excluded in zip(
                 self.entries, self.vectors, self.required_terms, self.excluded_terms,
             )
             if all(any(term in text for term in group) for group in required)
             and not any(term in text for term in excluded)
         ]
-        if not weighted_matches:
+        if not eligible:
             return None, 0.0
+        # Apply scope rules first. Household vocabulary in a rail question
+        # must not inflate the query norm and cause unrelated rejections.
+        vocabulary = set().union(*(question.keys() for _, question in eligible))
+        query = self._vector(Counter({term: count for term, count in _term_counts(text).items()
+                                      if term in vocabulary}))
+        weighted_matches = [
+            (
+                sum(weight * question.get(term, 0.0) for term, weight in query.items()),
+                entry,
+            )
+            for entry, question in eligible
+        ]
         weighted_matches.sort(key=lambda match: match[0], reverse=True)
         score, entry = weighted_matches[0]
         runner_up = weighted_matches[1][0] if len(weighted_matches) > 1 else 0.0

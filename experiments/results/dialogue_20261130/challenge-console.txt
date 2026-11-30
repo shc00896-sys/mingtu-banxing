@@ -1,0 +1,6 @@
+TF-IDF baseline
+  Top-1: 16/16 (100.0%)
+  Out-of-scope rejection: 10/10 (100.0%)
+TF-IDF with domain dictionary
+  Top-1: 16/16 (100.0%)
+  Out-of-scope rejection: 10/10 (100.0%)

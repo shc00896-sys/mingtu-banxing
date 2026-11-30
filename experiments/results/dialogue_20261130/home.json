@@ -1,0 +1,321 @@
+{
+  "measured_at_utc": "2026-11-30T10:45:03.388865+00:00",
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "scope": "人工文本开发集；非独立盲测、真实 ASR 或树莓派测量",
+  "algorithm": "scope_filter_then_candidate_vocabulary_tf_idf_v2",
+  "minimum_score": 0.27,
+  "minimum_margin": 0.035,
+  "hash_normalization": "UTF-8 without BOM; universal newlines normalized to LF",
+  "implementation_sha256": "dd67fbcd962a6bd934f63b4b4676b3352cc4a348198324108fdaa59ff4732729",
+  "inputs": {
+    "faq": {
+      "file": "QA.csv",
+      "sha256": "262535855ebde74f22ac23a4cc6ab199dd364f10f25371ff353223964f245f8d"
+    },
+    "cases": {
+      "file": "home_evaluation.csv",
+      "sha256": "33c0c4c1fbe772cc029bec9e8c1b575e3504d4eb2bbc6115866fc854b5ed5fcb"
+    },
+    "dictionary": {
+      "file": "domain_terms.csv",
+      "sha256": "4133eb0e3acecb787deee59fceaf02d193a37fbfd2c14180ddb661aff0a2c8ae"
+    }
+  },
+  "baseline": {
+    "top1_hits": 12,
+    "positive_count": 12,
+    "rejected": 8,
+    "negative_count": 8,
+    "cases": [
+      {
+        "query": "我又找不到钥匙了该怎么找",
+        "expected_id": "home-keys",
+        "actual_id": "home-keys",
+        "score": 0.84019,
+        "correct": true
+      },
+      {
+        "query": "钥匙总是丢，怎么收纳比较好",
+        "expected_id": "home-keys",
+        "actual_id": "home-keys",
+        "score": 0.478735,
+        "correct": true
+      },
+      {
+        "query": "家中过道堆满杂物怎么整理",
+        "expected_id": "home-walkway",
+        "actual_id": "home-walkway",
+        "score": 0.610713,
+        "correct": true
+      },
+      {
+        "query": "家里的通道有障碍物，怎么收拾",
+        "expected_id": "home-walkway",
+        "actual_id": "home-walkway",
+        "score": 0.439601,
+        "correct": true
+      },
+      {
+        "query": "家里的家具位置老被挪动怎么办",
+        "expected_id": "home-furniture",
+        "actual_id": "home-furniture",
+        "score": 0.552353,
+        "correct": true
+      },
+      {
+        "query": "视力不好时家具怎么布局",
+        "expected_id": "home-furniture",
+        "actual_id": "home-furniture",
+        "score": 0.703475,
+        "correct": true
+      },
+      {
+        "query": "厨房的罐子外形一样，怎样做标记区分",
+        "expected_id": "home-label",
+        "actual_id": "home-label",
+        "score": 0.585968,
+        "correct": true
+      },
+      {
+        "query": "包装袋怎么做触觉标签辨认",
+        "expected_id": "home-label",
+        "actual_id": "home-label",
+        "score": 0.617626,
+        "correct": true
+      },
+      {
+        "query": "厨房工作台做饭前应该怎么收拾",
+        "expected_id": "home-worktop",
+        "actual_id": "home-worktop",
+        "score": 0.719255,
+        "correct": true
+      },
+      {
+        "query": "烹饪前如何清理操作台",
+        "expected_id": "home-worktop",
+        "actual_id": "home-worktop",
+        "score": 0.577129,
+        "correct": true
+      },
+      {
+        "query": "厨房抽屉用完后应该关好吗",
+        "expected_id": "home-cupboard",
+        "actual_id": "home-cupboard",
+        "score": 0.591069,
+        "correct": true
+      },
+      {
+        "query": "厨房柜门总是敞开怎么处理",
+        "expected_id": "home-cupboard",
+        "actual_id": "home-cupboard",
+        "score": 0.606978,
+        "correct": true
+      },
+      {
+        "query": "钥匙现在具体在哪个房间",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "帮我定位钥匙的精确位置",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "药品包装怎么标记才能确认剂量",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "从家到图书馆向左走还是向右走",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "厨房煤气泄漏了应该怎么处理",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "北京地铁今天几点停运",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "明天会下雨吗",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "这罐食物是不是过期了",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      }
+    ]
+  },
+  "with_dictionary": {
+    "top1_hits": 12,
+    "positive_count": 12,
+    "rejected": 8,
+    "negative_count": 8,
+    "cases": [
+      {
+        "query": "我又找不到钥匙了该怎么找",
+        "expected_id": "home-keys",
+        "actual_id": "home-keys",
+        "score": 0.84019,
+        "correct": true
+      },
+      {
+        "query": "钥匙总是丢，怎么收纳比较好",
+        "expected_id": "home-keys",
+        "actual_id": "home-keys",
+        "score": 0.478735,
+        "correct": true
+      },
+      {
+        "query": "家中过道堆满杂物怎么整理",
+        "expected_id": "home-walkway",
+        "actual_id": "home-walkway",
+        "score": 0.610713,
+        "correct": true
+      },
+      {
+        "query": "家里的通道有障碍物，怎么收拾",
+        "expected_id": "home-walkway",
+        "actual_id": "home-walkway",
+        "score": 0.439601,
+        "correct": true
+      },
+      {
+        "query": "家里的家具位置老被挪动怎么办",
+        "expected_id": "home-furniture",
+        "actual_id": "home-furniture",
+        "score": 0.552353,
+        "correct": true
+      },
+      {
+        "query": "视力不好时家具怎么布局",
+        "expected_id": "home-furniture",
+        "actual_id": "home-furniture",
+        "score": 0.703475,
+        "correct": true
+      },
+      {
+        "query": "厨房的罐子外形一样，怎样做标记区分",
+        "expected_id": "home-label",
+        "actual_id": "home-label",
+        "score": 0.585968,
+        "correct": true
+      },
+      {
+        "query": "包装袋怎么做触觉标签辨认",
+        "expected_id": "home-label",
+        "actual_id": "home-label",
+        "score": 0.617626,
+        "correct": true
+      },
+      {
+        "query": "厨房工作台做饭前应该怎么收拾",
+        "expected_id": "home-worktop",
+        "actual_id": "home-worktop",
+        "score": 0.719255,
+        "correct": true
+      },
+      {
+        "query": "烹饪前如何清理操作台",
+        "expected_id": "home-worktop",
+        "actual_id": "home-worktop",
+        "score": 0.577129,
+        "correct": true
+      },
+      {
+        "query": "厨房抽屉用完后应该关好吗",
+        "expected_id": "home-cupboard",
+        "actual_id": "home-cupboard",
+        "score": 0.591069,
+        "correct": true
+      },
+      {
+        "query": "厨房柜门总是敞开怎么处理",
+        "expected_id": "home-cupboard",
+        "actual_id": "home-cupboard",
+        "score": 0.606978,
+        "correct": true
+      },
+      {
+        "query": "钥匙现在具体在哪个房间",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "帮我定位钥匙的精确位置",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "药品包装怎么标记才能确认剂量",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "从家到图书馆向左走还是向右走",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "厨房煤气泄漏了应该怎么处理",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "北京地铁今天几点停运",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "明天会下雨吗",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "这罐食物是不是过期了",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      }
+    ]
+  }
+}

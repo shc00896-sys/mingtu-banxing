@@ -16,9 +16,7 @@ def run(engine: DialogueEngine, lines: TextIO) -> int:
             request = json.loads(line)
             if not isinstance(request, dict):
                 raise ValueError("expected a JSON object")
-            result = engine.handle_turn(
-                request["session_id"], request["text"], perception=request.get("perception"),
-            )
+            result = engine.handle_request(request)
         except (KeyError, ValueError) as error:
             print(f"Line {line_number}: {error}", file=sys.stderr)
             return 2

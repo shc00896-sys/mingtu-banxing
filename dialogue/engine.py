@@ -1,5 +1,6 @@
 """Route one ASR text turn to checklist, playback control, or FAQ."""
 import re
+import time
 import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -18,6 +19,11 @@ _ADD = re.compile(
     r"|(?:把|将)(?P<suffix>.+?)(?:也)?(?:加上|加进去|加到(?:出门)?清单(?:里)?))"
 )
 _REPLACE = re.compile(r"(?:请|帮我)?(?:把|将)(?P<old>.+?)(?:换成|改成)(?P<new>.+)")
+_REMOVE = re.compile(
+    r"(?:(?:请|帮我)?(?:删除|移除|去掉)(?P<prefix>.+)"
+    r"|(?:把|将)(?P<suffix>.+?)(?:从(?:出门)?清单里)?(?:删除|移除|去掉))"
+)
+_COMPOUND = re.compile(r"然后|接着|并且|再把|顺便|同时|之后|以后|再添加|再删除")
 _PLAYBACK = {
     "慢一点": "slow",
     "慢点": "slow",
@@ -42,7 +48,9 @@ class Session:
     checklist: list[str] | None = None
     last_reply: str | None = None
     last_reply_style: str = "neutral"
+    last_reply_rate: str = "normal"
     speech_rate: str = "normal"
+    rate_explicit: bool = False
 
 
 class DialogueEngine:
@@ -77,7 +85,53 @@ class DialogueEngine:
         if result["status"] == "ok" and result["reply_text"] is not None:
             session.last_reply = result["reply_text"]
             session.last_reply_style = result["reply_style"]
+            session.last_reply_rate = result["speech_rate"]
         return result
+
+    def handle_request(self, request: Mapping[str, object]) -> dict:
+        """Adapt an A/B request; failed ASR must never edit a checklist."""
+        started = time.perf_counter()
+        if not isinstance(request, Mapping):
+            raise ValueError("expected a JSON object")
+        session_id = request.get("session_id")
+        text = request.get("text", "")
+        turn_id = request.get("turn_id")
+        if not isinstance(session_id, str) or not session_id.strip():
+            raise ValueError("session_id must be a non-empty string")
+        if not isinstance(text, str):
+            raise ValueError("text must be a string")
+        if turn_id is not None and (not isinstance(turn_id, str) or not turn_id.strip()):
+            raise ValueError("turn_id must be a non-empty string when provided")
+        asr_status = request.get("asr_status", request.get("status", "ok"))
+        if not isinstance(asr_status, str) or asr_status not in {
+            "ok", "empty", "no_speech", "timeout", "error", "cancelled",
+        }:
+            raise ValueError("unsupported ASR status")
+        if asr_status == "ok" and "text" not in request:
+            raise ValueError("text is required for successful ASR")
+        if "asr_status" in request and "status" in request and request["status"] != asr_status:
+            raise ValueError("status and asr_status disagree")
+        result = self.handle_turn(
+            session_id, text if asr_status == "ok" else "",
+            perception=request.get("perception") if asr_status == "ok" else None,
+        )
+        if asr_status != "ok":
+            result["reply_text"] = {
+                "empty": "这次没有听到有效语音，请再说一遍。",
+                "no_speech": "这次没有听到有效语音，请再说一遍。",
+                "timeout": "这次语音识别超时了，请再说一遍。",
+                "error": "这次语音识别没有完成，请再试一次。",
+                "cancelled": "这次录音已取消。",
+            }[asr_status]
+        return {
+            "turn_id": turn_id, "session_id": session_id, "text": text,
+            "asr_status": asr_status, **result,
+            "dialogue_ms": round((time.perf_counter() - started) * 1000, 3),
+        }
+
+    def reset_session(self, session_id: str) -> None:
+        """Release one session when A ends a user interaction."""
+        self.sessions.pop(session_id, None)
 
     def _adapt_reply(self, result: dict, perception: Mapping[str, object] | None) -> None:
         if not isinstance(perception, Mapping):
@@ -120,6 +174,10 @@ class DialogueEngine:
         playback = self._playback(session, compact)
         if playback is not None:
             return playback
+        if _COMPOUND.search(compact) and re.search(r"清单|添加|加上|删除|换成|改成", compact):
+            return self._result(
+                session, "task", "请一次说一个清单操作，我还没有修改清单。", clarify=True,
+            )
         checklist = self._checklist(session, compact)
         if checklist is not None:
             return checklist
@@ -153,6 +211,7 @@ class DialogueEngine:
             return self._repeat(session)
         if actions[0] in {"slow", "normal"} and actions[1:] in ([], ["repeat"]):
             session.speech_rate = actions[0]
+            session.rate_explicit = True
             if len(actions) == 2:
                 return self._repeat(session)
             return self._result(session, "playback", action="set_rate")
@@ -165,10 +224,13 @@ class DialogueEngine:
             return self._result(
                 session, "playback", "目前没有可以重读的回复。", clarify=True,
             )
-        return self._result(
+        result = self._result(
             session, "playback", action="repeat", repeat_text=session.last_reply,
             reply_style=session.last_reply_style,
         )
+        if not session.rate_explicit:
+            result["speech_rate"] = session.last_reply_rate
+        return result
 
     def _checklist(self, session: Session, text: str) -> dict | None:
         if _CREATE.fullmatch(text):
@@ -183,7 +245,8 @@ class DialogueEngine:
         show = _LIST.fullmatch(text)
         add = _ADD.fullmatch(text)
         replace = _REPLACE.fullmatch(text)
-        if not any((end, show, add, replace)):
+        remove = _REMOVE.fullmatch(text)
+        if not any((end, show, add, replace, remove)):
             return None
 
         items = session.checklist
@@ -198,6 +261,14 @@ class DialogueEngine:
         if show:
             reply = f"清单里有{'、'.join(items)}。" if items else "清单现在是空的。"
             return self._result(session, "task", reply)
+        if remove:
+            item = remove["prefix"] or remove["suffix"]
+            if not self._valid_item(item):
+                return self._result(session, "task", "请说出要删除的具体物品。", clarify=True)
+            if item not in items:
+                return self._result(session, "task", f"清单里没有{item}，请确认物品名称。", clarify=True)
+            items.remove(item)
+            return self._result(session, "task", f"已从清单里删除{item}。")
         if add:
             item = add["prefix"] or add["suffix"]
             if not self._valid_item(item):
@@ -222,7 +293,7 @@ class DialogueEngine:
     @staticmethod
     def _valid_item(item: str) -> bool:
         return 0 < len(item) <= 24 and item not in _AMBIGUOUS_ITEMS and not re.search(
-            r"[、,，;；:：。?!！？]|(?:和|以及).+|换成|改成", item,
+            r"[、,，;；:：。?!！？]|(?:和|以及|或者|还是).+|换成|改成|不要|别加|取消|不加", item,
         )
 
     @staticmethod
