@@ -1,0 +1,77 @@
+# C 岗 · 副语言感知
+
+负责人为 `onlysonder`。当前交付为电脑端离线情绪识别。C 从 B 的同一段录音读取情绪，A 把结果作为 `perception` 交给 D。说话人登记和访客比对待补，首版发送未知身份并使用通用称呼。[项目规划](../docs/plans/2026-11-30-mingtu-banxing.md)
+
+## 安装与复跑
+
+在仓库根目录使用 Python 3.12 或更新版本。示例把虚拟环境和权重放在仓库外，模型下载一次后即可离线推理。
+
+```bash
+runtime_dir=../mingtu-c-model
+mkdir -p "$runtime_dir"
+python3 -m venv "$runtime_dir/venv"
+source "$runtime_dir/venv/bin/activate"
+python -m pip install -r paralinguistics/requirements.txt
+
+revision=6e03d5fdfc7ff62274da9cd51f32e5d88d48a42c
+for file in emotion2vec_plus_base.onnx labels.txt SHA256SUMS; do
+  curl -fL "https://huggingface.co/PenxPen/emotion2vec-plus-base-onnx/resolve/$revision/$file" \
+    -o "$runtime_dir/$file"
+done
+(cd "$runtime_dir" && shasum -a 256 -c SHA256SUMS)
+
+sample_dir="$runtime_dir/demo"
+mkdir -p "$sample_dir"
+for emotion in neutral sad angry happy; do
+  curl -fL "https://fun-audio-llm.github.io/audios/ser/zh_$emotion.wav" \
+    -o "$sample_dir/source-$emotion.wav"
+  afconvert -f WAVE -d LEI16@16000 -c 1 \
+    "$sample_dir/source-$emotion.wav" "$sample_dir/$emotion.wav"
+done
+python -B -m paralinguistics.perceive --model-dir "$runtime_dir" \
+  "$sample_dir/neutral.wav" "$sample_dir/sad.wav" "$sample_dir/angry.wav" "$sample_dir/happy.wav"
+```
+
+样音来自公开演示中同一句中文的不同语气。上面的转换命令使用 macOS 自带的 `afconvert`。组内 WAV 已符合 16 kHz 单声道 16 位 PCM 时可直接输入。情绪模型为 emotion2vec+ base 的 FP32 ONNX 导出，模型 SHA-256 为 `218bb55eae31380df218724a27d78c94f8a91bc2bce0d530d3a6afc173f1f9ee`。[模型](https://huggingface.co/PenxPen/emotion2vec-plus-base-onnx/tree/6e03d5fdfc7ff62274da9cd51f32e5d88d48a42c) · [公开样音](https://fun-audio-llm.github.io/#SenseVoice-emotion)
+
+## 和 A、B、D 的接口
+
+```python
+from paralinguistics.perceive import Emotion2VecPerception
+
+detector = Emotion2VecPerception(model_dir)  # 主控启动时加载一次
+perception = detector.predict(asr_event["audio"]) if asr_event["status"] == "ok" else None
+reply = dialogue.handle_request({
+    **asr_event,
+    "session_id": session_id,
+    "perception": perception,
+})
+```
+
+- `predict(wav)` 接收本机路径或完整 WAV 字节。每次返回一份结果，可直接放进 D 的 `perception`。
+- `emotion` 使用英文标签，如 `neutral`、`sad`、`angry`、`fearful`。低于暂定阈值 0.75 或模型输出 `other`、`<unk>` 时，向 D 返回 `unknown`。阈值可用 `--emotion-threshold` 调整，联调时和 D 保持一致。
+- `emotion_confidence` 是模型最高类别的原始 softmax 分数，尚未在组内数据上校准。`model_emotion` 保留阈值处理前的类别供排查。空录音、数字静音、恒定音频或不足 200 ms 的录音直接返回 `unknown`，分数为 `null`。格式不符或文件损坏会报错。
+- `speaker` 为 `unknown`，`speaker_confidence` 为 `null`。`latency_ms` 包含读取 WAV 和执行推理，模型加载另计。[D 岗接口版本](https://github.com/shc00896-sys/mingtu-banxing/blob/58deb80c2de5cd03f04cee718855a7f3a252bdcc/dialogue/README.md#c-岗感知字段)
+
+## 12 月 1 日电脑端实测
+
+Mac（arm64）、Python 3.14.6、ONNX Runtime 1.32.0、CPU 单线程。FP32 模型约 355.84 MiB，本次加载 270.48 ms。每条预热一次、实测五次，取中位数。文件路径和同一份 WAV 字节的标签及分数一致。
+
+| 样音参考语气 | 模型候选与原始分数 | C 交给 D 的标签 | 中位耗时 | D 回复风格 |
+| --- | --- | --- | ---: | --- |
+| 平静 | `neutral` / 1.000 | `neutral` | 206.12 ms | 普通、正常语速 |
+| 悲伤 | `sad` / 1.000 | `sad` | 229.29 ms | 温和、慢速 |
+| 生气 | `angry` / 1.000 | `angry` | 180.44 ms | 温和、慢速 |
+| 高兴 | `neutral` / 0.474 | `unknown` | 201.94 ms | 普通、正常语速 |
+| 高兴录音加 10 dB 白噪声 | `sad` / 0.692 | `unknown` | 203.97 ms | 普通、正常语速 |
+| 1 秒数字静音 | 未调用模型 | `unknown` | 0.01 ms | 普通、正常语速 |
+
+D 使用相同的测试文本「帮我建个出门清单」，每条开独立会话，并传入 C 的实际预测。平静时回复「已创建出门清单。你想带什么？」。悲伤或生气时回复加上「我们慢慢来。」，并返回慢速。高兴样音的低分误判触发了回退。语音与 D 的测试文本分别提供，此处验证 C→D 字段交接和回复分支。公开演示样本数量有限，原始分数和检测阈值仍需用组内录音验证。
+
+旧仓库的 SenseVoiceSmall INT8 在公开演示中能区分平静与高兴，现有 Sherpa 接口只暴露离散标签。本版用 emotion2vec+ 提供 D 所需的分数，同时保留旧基线结果供模型对照。两条模型路线的最终取舍以组内样音和板端实测为准。[旧基线记录](https://github.com/YaoYang-123456/voice-interaction-pi/blob/d8b4b25/paralinguistic/README.md)
+
+## 组内采样与板端验证
+
+- **情绪。** 用同一位组员录制两条「我找不到钥匙了」，分别用平静和明显焦急的语气，记录匿名说话人代号、文件名和人工语气。C 测模型实际标签，A、D 用相同文字和两次实际 `perception` 对照回复风格。公开样音用于先验证接口。
+- **声纹。** 准备两位自愿登记组员和一位自愿作为访客的组员。登记与测试分开录制，访客只采测试片段。声纹模板留在设备本地，仓库记录匿名编号、是否匹配和耗时。
+- **部署。** 目前验证目标为电脑端。若沿用旧项目的 32 位 `armhf` 系统，已检查当前版本 ONNX Runtime 在 CPython 3.13 / ARMv7 下没有匹配的 PyPI wheel。确认新项目板端架构后再选部署路径，并在树莓派上实测加载、推理和内存。
