@@ -1,0 +1,100 @@
+# E 岗：语音合成与听觉友好播报
+
+兰书恒（@lanshuheng9-oss）认领 E，见 [Issue #6](https://github.com/shc00896-sys/mingtu-banxing/issues/6)。D 的已有交付归原负责人；本分支不继续修改 D 的模块。
+
+## 先运行桌面轻量后备
+
+Python 3.10+，Windows 安装有启用的简体中文系统语音即可，无需第三方 Python 包。从仓库根目录运行：
+
+```sh
+python -B -m tts tts/data/demo.jsonl --backend sapi --output-dir output/tts
+python -B -m unittest discover -s tests -v
+```
+
+程序只写 WAV 文件，不自动播放、不调用网络语音服务。输入和输出均为 UTF-8 JSONL；也可不指定文件，从 stdin 逐行输入。一次输入错误会返回该行错误并继续处理后面的行，存在任何失败时退出码为 2。系统语音不可用时返回错误，不把其他语言的声音当作中文后备。自动后端在 Windows 选 SAPI，在 Linux 选 eSpeak NG，具体后端会在结果里标注。
+
+当前电脑中 SAPI 已实测，中文音色为 Microsoft Huihui Desktop；运行于受限环境且无法访问系统语音时，应在具有系统语音访问权限的普通桌面终端执行。不会为此修改系统语音、注册表或音频设备。
+
+## 给 A/D 的接口
+
+```python
+from tts import SpeechSynthesizer
+
+engine = SpeechSynthesizer("output/tts", backend="auto")
+result = engine.synthesize("清单里有钥匙、水杯和雨伞。", "slow", turn_id="turn-001")
+# A 收到 status=ok 后读取 result["audio"]，负责实际播放。
+
+# 也可直接交付 D 的输出字典，A 先补上 turn_id。
+result = engine.handle_dialogue({
+    "turn_id": "turn-002", "reply_text": None, "action": "repeat",
+    "repeat_text": "清单里有雨伞。", "speech_rate": "slow",
+})
+```
+
+`synthesize()` 接收文本、`normal/slow`、可选 `turn_id`、`optimized`，默认启用文本优化。返回：
+
+| 字段 | 含义 |
+| --- | --- |
+| `status` | `ok` 合成完成；`error` 合成失败；`control` 交由 A 执行控制 |
+| `audio` | 成功时为本机 WAV 绝对路径，失败或控制时为 `null` |
+| `sample_rate/channels/sample_width` | 从成品 WAV 读取的实际格式；单声道、PCM16。不要把合成采样率默认当成 ASR 的 16 kHz |
+| `duration_s/frames/peak/rms/sha256` | 文件级核验，不能替代听测 |
+| `backend/speech_rate/optimized` | 实际使用的后端、语速和前端优化开关 |
+| `text/segments` | 原文本、处理后分段、插入的停顿及逐段耗时，便于追溯 |
+| `tts_ms` | 本次完整请求处理耗时，含子进程启动、首段模型加载、合成和文件写入；不含 A 播放或端到端语音时延 |
+
+`handle_dialogue()` 在 `action=repeat` 时合成 D 提供的 `repeat_text`；不擅自维护另一份对话历史。`stop` 和 `set_rate` 不生成音频，A 执行停止或保存语速参数。后续每次请求仍需传入有效语速。D 的澄清提示只要有 `reply_text` 同样可以合成。
+
+A 必须在后台串行调用 E，并自行安排播放期间暂停收音。Linux 设备端绝对路径不能直接给另一台笔记本使用，需要 A 提供文件访问接口或在设备播放。E 不负责浏览器播放、停止扬声器或麦克风管理。中途失败不返回半段成品，也不把旧文件当新结果；不会静默切换后端。
+
+## 文本优化
+
+- 对手机号码、常见客服电话和带电话/热线提示的短号码使用逐位中文读法；不把任意年份、价格或小数统一按号码读。
+- 数字列表序号转为“第一步”等，保护 `3.14` 这类小数。
+- 清单按顿号分段，句末或步骤之间补真实静音；长段尽量在逗号处分开，每段最多 48 字。
+- `#` 读为“井号”，不把它作为停顿控制符；课程模型的符号表会过滤 `#`。
+- SAPI 正常/慢速参数为 0/-2；eSpeak NG 为 175/125；课程模型慢速使用时间拉伸，后端之间的语速参数不可直接当作相同比例。
+
+支持的是有限格式，复杂电话号码、日期、多音字和混合英文仍须人工核对。文本最多 4000 字、128 段，音频最多 10 分钟。
+
+## 树莓派轻量后备
+
+在 Raspberry Pi OS 安装并试跑：
+
+```sh
+sudo apt-get update
+sudo apt-get install espeak-ng
+python3 -B -m tts tts/data/demo.jsonl --backend espeak-ng --output-dir output/tts
+```
+
+适配器按 UTF-8 stdin 调用 `espeak-ng -v cmn`，由程序输出 WAV，逐段设 60 秒超时。当前 Windows 设备没有 eSpeak NG，本分支还没有树莓派或该后端的真实运行证据；这套入口需在板端核验。声线自然度和实际速度不能用 SAPI 的数据代替。
+
+## 课程 Tacotron 2 CPU 兼容基线
+
+保留原 `speech/语音合成/tacotron2/`、权重和许可证，未修改课程源文件。可选后端在隔离子进程中使用原模型、75 符号表与权重；先用拼音前端，再按原参数重建波形。旧 librosa 的位置参数/STFT 接口与现代版本不兼容，波形部分使用现代 librosa 的 mel 伪逆和 Griffin–Lim，因此这是“兼容 CPU 基线”，不是未经改动的原脚本结果。
+
+安装适合目标 CPU 和 Python 版本的 PyTorch，再安装可选依赖：
+
+```sh
+python -m pip install -r tts/requirements-tacotron.txt
+python -B -m tts tts/data/demo.jsonl --backend tacotron2 --output-dir output/tacotron
+```
+
+可用 `--tacotron-python <解释器路径>` 选独立环境。Python API 还可指定 `checkpoint`、`threads`、`timeout`、`max_decoder_steps`。当前默认每段开启新进程、CPU 2 线程、最多 300 个解码步骤、45 秒子进程上限，超过上限明确失败。此模式隔离了旧模块导入和模型异常，耗时包含重复加载，不能作为常驻模型性能。未对树莓派安装 PyTorch 作成功保证。
+
+## 对照音频与听测
+
+```sh
+python -B -m tts.evaluate --backend sapi --output experiments/results/tts_run/sapi
+python -B -m tts.score_listening experiments/results/tts_run/sapi/listening_responses.csv --answer-key experiments/results/tts_run/sapi/answer_key.csv
+```
+
+5 条相同原文分别生成原始正常、优化正常、优化慢速三个条件，包含波形核验和处理耗时；不是模型训练实验。听测表初始只有表头，未填写就输出 `not_measured`、参与人数 0、指标 `null`，不生成虚构的正确率。
+
+正式听测请征得组员同意，用相同设备和音量，隐藏条件名、交错播放顺序，听完再复述；不要提前给被试看答案。`heard_items` 用竖线分隔，例如 `钥匙|水杯`，电话写完整阿拉伯数字；清晰度为 1–5。评分按目标项精确匹配，不做模糊补全。报告需要写清参与者人数、群体、试次和偏差，组内听测不能泛化为真实视障用户效果。
+
+当前记录见 [实验与交接说明](../experiments/results/tts_20261201/README.md)。
+
+固定提示可复跑 `python -B -m tts.build_prompts --backend sapi --output output/prompts`；树莓派可运行 `sh scripts/run_tts_pi.sh tts/data/demo.jsonl`。SAPI 在一次请求内复用语音对象处理各段，逐段 `synthesis_ms` 不包含共享进程的启动时间，完整请求耗时见 `tts_ms`。
+
+接口参考：[Microsoft WAV 输出文档](https://learn.microsoft.com/en-us/dotnet/api/system.speech.synthesis.speechsynthesizer.setoutputtowavefile?view=netframework-4.8.1)、[eSpeak NG 官方项目](https://github.com/espeak-ng/espeak-ng)、[pypinyin 官方实现](https://github.com/mozillazg/python-pinyin/blob/master/pypinyin/core.py)。

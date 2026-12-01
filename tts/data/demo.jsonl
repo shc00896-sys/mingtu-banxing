@@ -1,0 +1,8 @@
+{"turn_id":"tts-welcome","text":"明途伴行已准备好，请说出你的问题。"}
+{"turn_id":"tts-phone","text":"联系电话是13800138000。"}
+{"turn_id":"tts-phone-slow","text":"联系电话是13800138000。","speech_rate":"slow"}
+{"turn_id":"tts-steps","text":"1. 带上钥匙；2. 带上水杯；3. 带上雨伞。"}
+{"turn_id":"tts-list","reply_text":"清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。","speech_rate":"normal"}
+{"turn_id":"tts-repeat","reply_text":null,"action":"repeat","repeat_text":"清单里有钥匙、水杯、雨伞。","speech_rate":"slow"}
+{"turn_id":"tts-stop","reply_text":null,"action":"stop","speech_rate":"slow"}
+{"turn_id":"tts-rate","reply_text":null,"action":"set_rate","speech_rate":"normal"}

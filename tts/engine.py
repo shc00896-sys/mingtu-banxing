@@ -1,0 +1,132 @@
+"""Synthesize PCM WAV files for A to play; retain transparent preparation data."""
+import array
+import hashlib
+import math
+import os
+import subprocess
+import tempfile
+import time
+import uuid
+import wave
+from pathlib import Path
+
+from .backends import EspeakBackend, SapiBackend
+from .text import prepare
+
+
+def inspect_wav(path: Path) -> dict:
+    with wave.open(str(path), "rb") as file:
+        channels, width, rate, count = file.getnchannels(), file.getsampwidth(), file.getframerate(), file.getnframes()
+        if channels != 1 or width != 2 or rate <= 0 or count <= 0 or file.getcomptype() != "NONE":
+            raise ValueError("backend must produce nonempty mono PCM16 WAV")
+        pcm = file.readframes(count)
+    if len(pcm) != count * 2:
+        raise ValueError("WAV is truncated")
+    values = array.array("h", pcm)
+    if os.sys.byteorder != "little":
+        values.byteswap()
+    peak = max(abs(x) for x in values)
+    if peak == 0:
+        raise ValueError("backend produced silent audio")
+    return {"sample_rate": rate, "channels": channels, "sample_width": width,
+            "frames": count, "duration_s": round(count / rate, 4),
+            "peak": peak, "rms": round(math.sqrt(sum(x * x for x in values) / count), 3)}
+
+
+class SpeechSynthesizer:
+    """Reuse one instance per serial worker. No playback, network, or implicit fallback."""
+
+    def __init__(self, output_dir: str | Path = "output/tts", *, backend="auto", **backend_options):
+        self.output_dir = Path(output_dir).resolve()
+        self.backend = backend
+        self.backend_options = backend_options
+
+    def _get_backend(self):
+        if not isinstance(self.backend, str):
+            return self.backend
+        name = self.backend
+        if name == "auto":
+            name = "sapi" if os.name == "nt" else "espeak-ng"
+        if name == "sapi":
+            self.backend = SapiBackend(**self.backend_options)
+        elif name == "espeak-ng":
+            self.backend = EspeakBackend(**self.backend_options)
+        elif name == "tacotron2":
+            from .tacotron import TacotronBackend
+            self.backend = TacotronBackend(**self.backend_options)
+        else:
+            raise ValueError(f"unknown backend: {name}")
+        return self.backend
+
+    def synthesize(self, text: str, speech_rate: str = "normal", *, turn_id: str | None = None,
+                   optimized: bool = True) -> dict:
+        if not isinstance(speech_rate, str) or speech_rate not in {"normal", "slow"}:
+            raise ValueError("speech_rate must be normal or slow")
+        if turn_id is not None and (not isinstance(turn_id, str) or not turn_id.strip()):
+            raise ValueError("turn_id must be a non-empty string")
+        if not isinstance(optimized, bool):
+            raise ValueError("optimized must be a bool")
+        segments = prepare(text, optimized=optimized)
+        if len(segments) > 128:
+            raise ValueError("request has too many speech segments")
+        started = time.perf_counter()
+        result = {"turn_id": turn_id, "text": text, "speech_rate": speech_rate,
+                  "optimized": optimized, "segments": segments, "audio": None}
+        try:
+            backend = self._get_backend()
+            result["backend"] = backend.name
+            self.output_dir.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(prefix=".tts-", dir=self.output_dir) as folder:
+                folder = Path(folder)
+                joined = folder / "joined.wav"
+                batch = getattr(backend, "synthesize_batch", None)
+                batch_details = batch(segments, folder, speech_rate) if callable(batch) else None
+                sample_rate = None
+                total_frames = 0
+                with wave.open(str(joined), "wb") as output:
+                    output.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+                    for index, segment in enumerate(segments):
+                        path = folder / f"part-{index}.wav"
+                        segment_started = time.perf_counter()
+                        details = batch_details[index] if batch_details is not None else backend.synthesize(segment["text"], path, speech_rate)
+                        info = inspect_wav(path)
+                        if sample_rate is None:
+                            sample_rate = info["sample_rate"]
+                            output.setparams((1, 2, sample_rate, 0, "NONE", "not compressed"))
+                        if info["sample_rate"] != sample_rate:
+                            raise ValueError("backend sample rate changed between segments")
+                        with wave.open(str(path), "rb") as source:
+                            output.writeframes(source.readframes(source.getnframes()))
+                        silence_frames = round(sample_rate * segment["pause_ms"] / 1000)
+                        output.writeframes(b"\x00\x00" * silence_frames)
+                        total_frames += info["frames"] + silence_frames
+                        if total_frames > sample_rate * 600:
+                            raise ValueError("synthesized audio exceeds ten minutes")
+                        segment.update({"synthesis_ms": round((time.perf_counter() - segment_started) * 1000, 3),
+                                        "audio_duration_s": info["duration_s"], **(details or {})})
+                info = inspect_wav(joined)
+                destination = self.output_dir / (uuid.uuid4().hex + ".wav")
+                joined.replace(destination)
+            result.update({"status": "ok", "audio": str(destination), **info,
+                           "sha256": hashlib.sha256(destination.read_bytes()).hexdigest()})
+        except (RuntimeError, ValueError, OSError, ImportError, wave.Error, TimeoutError, subprocess.TimeoutExpired) as error:
+            result.update({"status": "error", "error": str(error)})
+        result["tts_ms"] = round((time.perf_counter() - started) * 1000, 3)
+        return result
+
+    def handle_dialogue(self, event: dict) -> dict:
+        if not isinstance(event, dict):
+            raise ValueError("dialogue event must be an object")
+        action = event.get("action")
+        rate = event.get("speech_rate", "normal")
+        if action is not None and not isinstance(action, str):
+            raise ValueError("action must be a string or null")
+        if not isinstance(rate, str) or rate not in {"normal", "slow"}:
+            raise ValueError("speech_rate must be normal or slow")
+        if action in {"stop", "set_rate"}:
+            return {"status": "control", "action": action, "audio": None,
+                    "speech_rate": rate, "turn_id": event.get("turn_id")}
+        if action not in {None, "repeat"}:
+            raise ValueError("unsupported playback action")
+        text = event.get("repeat_text") if action == "repeat" else event.get("reply_text")
+        return self.synthesize(text, rate, turn_id=event.get("turn_id"))

@@ -1,0 +1,323 @@
+{
+  "measured_at_utc": "2026-12-01T02:53:54.228624+00:00",
+  "scope": "actual D text engine to actual TTS WAV; no ASR, perception or device playback",
+  "dialogue_file_hashes_lf_normalized": {
+    "dialogue/engine.py": "c7fe966e0506a31b8981d24b51609118f74a18b42b7783a7dbacca8a3cd2c151",
+    "dialogue/faq.py": "1fbaca1544a38b630e31a7b6c7fcef00a2afef197e35cf59663b5c0bb1ddc1f8",
+    "data/faq/QA.csv": "0e994bffc94a262dc251c2285c5bfe89828488e5566e421031380ef571c09dc9"
+  },
+  "turns": [
+    {
+      "input_text": "帮我建个出门清单",
+      "dialogue": {
+        "turn_id": "d-e-01",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已创建出门清单。你想带什么？",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-01",
+        "text": "已创建出门清单。你想带什么？",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已创建出门清单。",
+            "pause_ms": 320,
+            "synthesis_ms": 24.749000000000002,
+            "audio_duration_s": 2.55,
+            "voice": "Microsoft Huihui Desktop",
+            "rate_parameter": 0
+          },
+          {
+            "text": "你想带什么?",
+            "pause_ms": 0,
+            "synthesis_ms": 6.910500000000001,
+            "audio_duration_s": 2.01,
+            "voice": "Microsoft Huihui Desktop",
+            "rate_parameter": 0
+          }
+        ],
+        "audio": "audio/d-e-01.wav",
+        "backend": "windows-sapi",
+        "status": "ok",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 78080,
+        "duration_s": 4.88,
+        "peak": 29956,
+        "rms": 1958.793,
+        "sha256": "556edba79c4adab8ada77b4c30c3cf4c8c330bc4a6d3bb9e91b483c6b4621f69",
+        "tts_ms": 679.071
+      }
+    },
+    {
+      "input_text": "把水杯也加上",
+      "dialogue": {
+        "turn_id": "d-e-02",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已把水杯加到清单里。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "水杯"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-02",
+        "text": "已把水杯加到清单里。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已把水杯加到清单里。",
+            "pause_ms": 0,
+            "synthesis_ms": 27.425,
+            "audio_duration_s": 2.78,
+            "voice": "Microsoft Huihui Desktop",
+            "rate_parameter": 0
+          }
+        ],
+        "audio": "audio/d-e-02.wav",
+        "backend": "windows-sapi",
+        "status": "ok",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 44480,
+        "duration_s": 2.78,
+        "peak": 21596,
+        "rms": 2315.236,
+        "sha256": "9233b81d144fc7d913a3eca0ac0387aa627cd630c6a1398422f57eba52c1a656",
+        "tts_ms": 679.62
+      }
+    },
+    {
+      "input_text": "把水杯换成雨伞",
+      "dialogue": {
+        "turn_id": "d-e-03",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已把水杯换成雨伞。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-03",
+        "text": "已把水杯换成雨伞。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已把水杯换成雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 25.1737,
+            "audio_duration_s": 2.67,
+            "voice": "Microsoft Huihui Desktop",
+            "rate_parameter": 0
+          }
+        ],
+        "audio": "audio/d-e-03.wav",
+        "backend": "windows-sapi",
+        "status": "ok",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 42720,
+        "duration_s": 2.67,
+        "peak": 26330,
+        "rms": 1930.828,
+        "sha256": "a225d6c584c1a5fdd89603f4e7c238b4918e6ef7186a3e52def011090df8a219",
+        "tts_ms": 665.753
+      }
+    },
+    {
+      "input_text": "清单里有什么",
+      "dialogue": {
+        "turn_id": "d-e-04",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "清单里有雨伞。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-04",
+        "text": "清单里有雨伞。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "清单里有雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 23.1335,
+            "audio_duration_s": 2.245,
+            "voice": "Microsoft Huihui Desktop",
+            "rate_parameter": 0
+          }
+        ],
+        "audio": "audio/d-e-04.wav",
+        "backend": "windows-sapi",
+        "status": "ok",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 35920,
+        "duration_s": 2.245,
+        "peak": 16146,
+        "rms": 1595.374,
+        "sha256": "a0a2f0e0fc40d4371130a046cf6d631edb511548bb81ff7fa6e72f30b112f663",
+        "tts_ms": 650.768
+      }
+    },
+    {
+      "input_text": "慢一点，再读一遍",
+      "dialogue": {
+        "turn_id": "d-e-05",
+        "route": "playback",
+        "status": "ok",
+        "reply_text": null,
+        "action": "repeat",
+        "repeat_text": "清单里有雨伞。",
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-05",
+        "text": "清单里有雨伞。",
+        "speech_rate": "slow",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "清单里有雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 23.5337,
+            "audio_duration_s": 2.789,
+            "voice": "Microsoft Huihui Desktop",
+            "rate_parameter": -2
+          }
+        ],
+        "audio": "audio/d-e-05.wav",
+        "backend": "windows-sapi",
+        "status": "ok",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 44624,
+        "duration_s": 2.789,
+        "peak": 16146,
+        "rms": 1572.047,
+        "sha256": "27f58782848c032ec9123dd01f5df7a53762c29f99cc0b43a6e42e807f5cfb87",
+        "tts_ms": 674.232
+      }
+    },
+    {
+      "input_text": "停止播报",
+      "dialogue": {
+        "turn_id": "d-e-06",
+        "route": "playback",
+        "status": "ok",
+        "reply_text": null,
+        "action": "stop",
+        "repeat_text": null,
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "status": "control",
+        "action": "stop",
+        "audio": null,
+        "speech_rate": "slow",
+        "turn_id": "d-e-06"
+      }
+    },
+    {
+      "input_text": "结束清单",
+      "dialogue": {
+        "turn_id": "d-e-07",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已结束出门清单。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": null,
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-07",
+        "text": "已结束出门清单。",
+        "speech_rate": "slow",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已结束出门清单。",
+            "pause_ms": 0,
+            "synthesis_ms": 25.2573,
+            "audio_duration_s": 3.076,
+            "voice": "Microsoft Huihui Desktop",
+            "rate_parameter": -2
+          }
+        ],
+        "audio": "audio/d-e-07.wav",
+        "backend": "windows-sapi",
+        "status": "ok",
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 49216,
+        "duration_s": 3.076,
+        "peak": 15230,
+        "rms": 1417.603,
+        "sha256": "ea22d900473d0a495be4fa8f09970b36bcdb21dddce3050f5f413977a1a7feca",
+        "tts_ms": 685.384
+      }
+    }
+  ]
+}
