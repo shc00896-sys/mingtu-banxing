@@ -60,3 +60,32 @@ python -B -m asr.evaluation.run_dialogue_probe --dialogue-root "<D 岗版本的�
 ```
 
 [30 条领域指令](evaluation/commands.txt)是后续真人采样的朗读清单。当前证据覆盖电脑端文件推理、音频帧回放和一个合成声音的联调。树莓派直接拾音、真人唤醒漏检与误触发、现场噪声下的字错率、整机播报时延尚待实测。
+
+## 连续音频接入与断句复跑
+
+主控用 `asr.wake_stream.load_config` 读取 [默认配置](wake_config.json) 或 [自适应配置](wake_config_adaptive.json)。用 `WakeAsrAdapter(config, out_dir, session=会话编号)` 创建适配器，把 16 kHz 单声道 PCM16 小端帧送入 `adapter.run(frames)`。每帧 20 ms，末帧可以更短。事件流先给出唤醒结果，随后用 `turn` 提供音频、转写、状态和是否可以执行指令。
+
+两份配置都用 `trigger_ms=60` 判断连续有声是否达到触发时长，用 `pre_roll_ms=200` 保留起点之前的音频，用 `end_silence_ms=500` 判断何时结束。能量判定在帧末进行。自适应配置额外用前 400 ms 估计底噪并调整能量阈值。默认命令解码采用 attention，待唤醒使用 CTC 贪心解码及整句匹配。候选重排另由 `asr.evaluation.run_manifest --mode rerank` 显式启用。
+
+| 同一组合成音文件回放 | 默认 | 自适应 |
+|---|---:|---:|
+| 唤醒次数和指令轮状态符合预期的场景 | 17/20 | 18/20 |
+| 正例唤醒 | 10/13 | 11/13 |
+| 近音负例误触发 | 0/5 | 0/5 |
+| 纯噪声流误触发 | 0/2 | 0/2 |
+
+默认配置漏掉两条白噪声流（20、10 dB）和一条低频嗡声流（15 dB）；自适应配置救回了嗡声流。以上为电脑文件回放，真人与树莓派麦克风效果待现场测量。
+
+在仓库根目录使用已配置好的 Python 环境。下面的 PowerShell 示例把回放文件写入临时目录。`$dialogue` 指向含 `dialogue/` 和 `data/faq/` 的 [D 岗固定版本](https://github.com/shc00896-sys/mingtu-banxing/tree/58deb80c2de5cd03f04cee718855a7f3a252bdcc) 检出目录。生成音频需要 Windows 和 Microsoft Huihui Desktop 中文声音；已有该清单及配套 WAV 时可直接运行回放。
+
+```powershell
+$work = Join-Path $env:TEMP 'mingtu-wake-replay'
+$dialogue = 'D:\path\to\dialogue-checkout'
+python -B -m asr.evaluation.check_endpoint_config
+python -B -m asr.evaluation.build_wake_replay --out "$work/input"
+foreach ($name in 'wake_config', 'wake_config_adaptive') {
+    python -B -m asr.evaluation.run_wake_replay --config "asr/$name.json" --manifest "$work/input/manifest.json" --dialogue-root $dialogue --out "$work/$name"
+}
+```
+
+每套配置单独输出 `summary.json`、`cases.jsonl`、`turns.csv`、`wake.csv` 和切出的音频。回放程序逐条核验 WAV 的 SHA-256。此次 20 条流的输入清单 SHA-256 为 `e0760bc436acd2cdb6b8dcc9bfe75908d7877e1af75b6390e3c2f03f920dbe9c`。
