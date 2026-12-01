@@ -1,6 +1,6 @@
 # D 岗认领与联调交接
 
-认领人：@lanshuheng9-oss，日期：2026-11-30。[认领 Issue #2](https://github.com/shc00896-sys/mingtu-banxing/issues/2)。
+岗位更正（2026-12-01）：D 已有 @oioioi-521 的交付。@lanshuheng9-oss 撤回重复认领，转认 E；原 [Issue #2](https://github.com/shc00896-sys/mingtu-banxing/issues/2) 作为补充贡献记录归档。本分支代码保留供 D 原负责人选用，不表示接管 D 岗。
 
 本次以 @oioioi-521 的 [PR #1](https://github.com/shc00896-sys/mingtu-banxing/pull/1) 文本基线为起点，保留其作者提交。本分支 `codex/dialogue` 将其与包含课程代码和数据的 main 整合，再补充下列内容。main 和已有 PR 不在本次自动合并范围内。
 
