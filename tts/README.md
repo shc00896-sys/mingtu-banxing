@@ -67,7 +67,15 @@ sudo apt-get install espeak-ng
 python3 -B -m tts tts/data/demo.jsonl --backend espeak-ng --output-dir output/tts
 ```
 
-适配器按 UTF-8 stdin 调用 `espeak-ng -v cmn`，由程序输出 WAV，逐段设 60 秒超时。当前 Windows 设备没有 eSpeak NG，本分支还没有树莓派或该后端的真实运行证据；这套入口需在板端核验。声线自然度和实际速度不能用 SAPI 的数据代替。
+适配器按 UTF-8 stdin 调用 `espeak-ng -v cmn`，由程序输出 WAV，逐段设 60 秒超时。现已在 Ubuntu 22.04、Python 3.10.12、x86_64 WSL2 中实际跑通 eSpeak NG 1.50，生成 22.05 kHz 单声道 PCM16 音频。两档语速、固定提示、D→E 和 Linux 启动脚本均已运行，详见 [Linux 验证记录](../experiments/results/tts_linux_20261201/README.md)。仍未在树莓派 ARM 或扬声器上验证，不能把桌面数据代替板端时延或听感。
+
+上板后先执行只写文件的诊断，再接主控：
+
+```sh
+sh scripts/run_tts_pi.sh --check --output output/pi-check-01
+```
+
+也可用 `python3 -B -m tts.doctor --backend espeak-ng --output output/pi-check-01`。诊断记录实际架构、Python、引擎版本、音频格式、正常/慢速耗时，并检查慢速音频是否更长。它不会测试麦克风、扬声器、可听性或端到端时延。输出须为新建或空目录。
 
 ## 课程 Tacotron 2 CPU 兼容基线
 
@@ -91,7 +99,18 @@ python -B -m tts.score_listening experiments/results/tts_run/sapi/listening_resp
 
 5 条相同原文分别生成原始正常、优化正常、优化慢速三个条件，包含波形核验和处理耗时；不是模型训练实验。听测表初始只有表头，未填写就输出 `not_measured`、参与人数 0、指标 `null`，不生成虚构的正确率。
 
+评估输出必须使用新的空目录，避免重跑时覆盖已填写的听测表或改变其对应音频。若目录已有文件，程序明确拒绝写入。
+
 正式听测请征得组员同意，用相同设备和音量，隐藏条件名、交错播放顺序，听完再复述；不要提前给被试看答案。`heard_items` 用竖线分隔，例如 `钥匙|水杯`，电话写完整阿拉伯数字；清晰度为 1–5。评分按目标项精确匹配，不做模糊补全。报告需要写清参与者人数、群体、试次和偏差，组内听测不能泛化为真实视障用户效果。
+
+可以把已有合成结果打成匿名音频包：
+
+```sh
+python -B -m tts.prepare_listening experiments/results/tts_20261201/sapi/results.json --output output/listening-new --forms 3
+python -B -m tts.score_listening output/listening-new/public/form-01.csv --answer-key output/listening-new/private/answer_key.csv --blind-key output/listening-new/private/clip_key.csv --participant-id P01
+```
+
+只分享 `public-listening.zip`；`private/` 的条件映射和答案由测试者保留。音频使用 C001 等匿名文件名，三份表单的播放顺序不同；表单份数不是实际参与人数。未填写行不会被计为答错或被计入人数，部分填写且缺少清晰度的行会报错。未听出目标项时可留空 `heard_items`，但仍填写清晰度。语速本身可察觉，同文重复也有学习效应，因此不能把匿名文件名当作严格双盲或无偏研究。
 
 当前记录见 [实验与交接说明](../experiments/results/tts_20261201/README.md)。
 

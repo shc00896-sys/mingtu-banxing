@@ -3,7 +3,7 @@ import re
 import unicodedata
 
 _DIGITS = "零一二三四五六七八九"
-_PHONE = re.compile(r"(?<![\d.])(?:1\d{10}|0\d{2,3}[- ]?\d{7,8}|(?:电话|热线)\s*[:：]?\s*\d{3,5})(?!\d)")
+_PHONE = re.compile(r"(?<![\d.A-Za-z])(?:1\d{10}|0\d{2,3}[- ]?\d{7,8}|(?:电话|热线)\s*[:：]?\s*\d{3,5})(?![\dA-Za-z])")
 _STEP = re.compile(r"(?m)(^|[。；;\n])\s*(\d{1,2})[.、)）](?!\d)\s*")
 
 
@@ -20,7 +20,8 @@ def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).strip()
     text = _STEP.sub(lambda m: m[1] + "第" + chinese_number(int(m[2])) + "步，", text)
     text = _PHONE.sub(lambda m: re.sub(r"\d", lambda d: _DIGITS[int(d[0])], m[0]), text)
-    text = re.sub(r"\b(?:12306|12345|110|119|120)\b", lambda m: " ".join(_DIGITS[int(x)] for x in m[0]), text)
+    text = re.sub(r"(?<![\d.A-Za-z])(?:12306|12345|110|119|120)(?![\d.A-Za-z])",
+                  lambda m: " ".join(_DIGITS[int(x)] for x in m[0]), text)
     text = re.sub(r"(?<![\d.])(\d{1,2})(?=件|个|步|分钟|秒)", lambda m: chinese_number(int(m[1])), text)
     text = text.replace("#", "井号")
     return re.sub(r"[ \t]+", " ", text)

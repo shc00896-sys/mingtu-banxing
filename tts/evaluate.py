@@ -13,6 +13,8 @@ from .engine import SpeechSynthesizer
 
 
 def evaluate(output_dir: Path, *, backend="auto", cases_path: Path | None = None) -> dict:
+    if output_dir.exists() and any(output_dir.iterdir()):
+        raise ValueError("evaluation output must be a new or empty directory; existing audio and listening responses are preserved")
     output_dir.mkdir(parents=True, exist_ok=True)
     cases_path = cases_path or Path(__file__).with_name("data") / "evaluation.json"
     cases = json.loads(cases_path.read_text(encoding="utf-8"))
@@ -60,7 +62,10 @@ def main():
     parser.add_argument("--cases", type=Path)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    report = evaluate(args.output, backend=args.backend, cases_path=args.cases)
+    try:
+        report = evaluate(args.output, backend=args.backend, cases_path=args.cases)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     return 0 if all(x["status"] == "ok" for x in report["runs"]) else 2
 
 

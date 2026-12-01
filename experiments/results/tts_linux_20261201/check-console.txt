@@ -1,0 +1,1 @@
+{"status": "ok", "actual_backend": "espeak-ng", "machine": "x86_64", "checks": {"both_rates_synthesized": true, "slow_is_longer": true}}
