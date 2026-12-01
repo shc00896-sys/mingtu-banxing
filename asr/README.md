@@ -2,6 +2,12 @@
 
 杨垚（@YaoYang-123456）负责 B 岗。当前入口使用仓库内的 WeNet 模型在 CPU 上识别已有 WAV。主控可以常驻模型、传入音频帧做断句，并把同一段原声交给 C。岗位登记见 [Issue #4](https://github.com/shc00896-sys/mingtu-banxing/issues/4)。
 
+## 12 月 1 日正式交付
+
+本轮接入冻结的“小途小途”判别器，联调基于 D 负责人 [PR #1 的固定提交](https://github.com/shc00896-sys/mingtu-banxing/tree/a650dd30f5447d862228feaa97ad4293b2ac133b)。主控对照时使用 `wake_config_adaptive.json`，试用训练方案时显式加载 `wake_config_trained.json`。两种配置共用 `WakeAsrAdapter.run(frames)`，均按唤醒、听指令、交付转写的顺序运行。
+
+[交付记录和复跑命令](evaluation/DELIVERY.md)包含真人冻结复验、历史流、正式七轮任务、六种识别方案对照、真人录音入口和树莓派预检。[逐轮证据](evaluation/results/delivery_20261201/)保留原始候选、采用文本、处理前后状态和失败归因。下方 11 月 30 日及 PR #3 的记录保留作历史基线。
+
 ## 复跑一条录音
 
 从仓库根目录运行。输入约定为 16 kHz、单声道、16 位 PCM WAV。Windows x64 的实测环境是 Python 3.12.14、PyTorch 2.11.0+cpu、torchaudio 2.11.0+cpu。新环境先安装匹配的 CPU 版本，Git LFS 只需取下这一个检查点。

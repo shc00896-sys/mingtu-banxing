@@ -4,3 +4,4 @@ numpy
 PyYAML
 six
 typeguard>=2.13,<3
+pypinyin==0.55.0

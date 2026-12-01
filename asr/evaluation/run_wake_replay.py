@@ -9,6 +9,7 @@ import time
 import wave
 from pathlib import Path
 
+from asr.dialogue_bridge import deliver
 from asr.wake_stream import WakeAsrAdapter, load_config, wav_frames
 
 ASR = Path(__file__).resolve().parents[1]
@@ -139,7 +140,7 @@ def main():
             before = list(before) if before is not None else None
             req = {"turn_id": ev["turn_id"], "session_id": cid, "text": ev["text"] if ev["deliver_to_d"] else "",
                    "status": ev["d_status"]}
-            d = engine.handle_request(req)
+            d = deliver(engine, req)
             after = engine.sessions[cid].checklist if cid in engine.sessions else None
             row.update(d_route=d.get("route"), d_reply=d.get("reply_text"), d_action=d.get("action"),
                        d_checklist=json.dumps(after, ensure_ascii=False), d_status=d.get("status"))
@@ -147,7 +148,7 @@ def main():
                 row["d_checklist_changed"] = before != after
             if ev["status"] == "timeout":
                 # 反事实：若把残句当作 ok 交给 D（错误做法），D 会做什么
-                cf = DialogueEngine().handle_request({"session_id": "cf", "text": ev.get("partial_text", ""), "status": "ok"})
+                cf = deliver(DialogueEngine(), {"session_id": "cf", "text": ev.get("partial_text", ""), "status": "ok"})
                 row["counterfactual_if_partial_sent"] = json.dumps(decision(cf), ensure_ascii=False)
                 row["partial_forwarded"] = bool(req["text"])
                 row["partial_executed"] = row["partial_forwarded"] and d.get("status") == "ok"

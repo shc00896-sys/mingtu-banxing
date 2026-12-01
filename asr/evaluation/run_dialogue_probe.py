@@ -1,4 +1,4 @@
-"""Run six B → D file-based turns using a Windows speech voice, with no playback."""
+"""Run seven B → D file-based turns using a Windows speech voice, with no playback."""
 
 import argparse
 import hashlib
@@ -11,8 +11,9 @@ import tempfile
 
 import torch
 
+from asr.dialogue_bridge import deliver
 from asr.evaluation.run_baseline import edits
-from asr.recognize import DECODERS, WenetRecognizer, matches_wake, normalize_spoken
+from asr.recognize import WenetRecognizer, matches_wake, normalize_spoken
 
 
 RENDER_WAV = r"""
@@ -48,14 +49,14 @@ def run(dialogue_root, voice):
         sys.path.remove(str(dialogue_root))
     demo = dialogue_root / "dialogue" / "demo.jsonl"
     by_id = {row["turn_id"]: row for row in map(json.loads, demo.read_text(encoding="utf-8").splitlines())}
-    cases = [by_id[f"demo-{i}"] for i in range(1, 7)]
+    cases = [by_id[f"demo-{i}"] for i in range(1, 8)]
     wake_phrase = "语音助手"
     wake_cases = [{"turn_id": f"wake-{i}", "text": text, "expected": i == 0}
                   for i, text in enumerate((wake_phrase, "不用语音助手", "语音助手怎么用", "打开清单"))]
     torch.set_num_threads(2)
     asr = WenetRecognizer()
     reference_engine = DialogueEngine()
-    audio_engines = {name: DialogueEngine() for name in DECODERS}
+    audio_engines = {name: DialogueEngine() for name in ("attention", "ctc_greedy")}
     creation_control = DialogueEngine()
     turns = []
     wake_results = []
@@ -68,21 +69,21 @@ def run(dialogue_root, voice):
         for case in cases:
             key = case["turn_id"]
             wav = work / (key + ".wav")
-            direct = decision(reference_engine.handle_request(case))
+            direct = decision(deliver(reference_engine, case))
             ref = normalize_spoken(case["text"])
             outputs = {}
             for name, engine in audio_engines.items():
                 event = asr.recognize_wav(wav, key, decoder=name)
                 if event["status"] == "error":
                     raise RuntimeError(event["error"])
-                via_asr = decision(engine.handle_request({**event, "session_id": case["session_id"]}))
+                via_asr = decision(deliver(engine, {**event, "session_id": case["session_id"]}))
                 outputs[name] = {"text": event["text"], "char_errors": edits(ref, normalize_spoken(event["text"])),
                                  "asr_status": event["status"], "asr_ms": event["asr_ms"],
                                  "decision": via_asr, "same_decision": direct == via_asr}
             # Isolate the effect of losing the checklist-creation turn. All other turns keep raw ASR.
             control = outputs["attention"]
             corrected_input = case if key == "demo-2" else {**case, "text": control["text"], "status": control["asr_status"]}
-            control_result = decision(creation_control.handle_request(corrected_input))
+            control_result = decision(deliver(creation_control, corrected_input))
             turns.append({"turn_id": key, "reference": case["text"], "ref_chars": len(ref),
                           "audio_sha256": hashlib.sha256(wav.read_bytes()).hexdigest(),
                           "text_decision": direct, "decoders": outputs,
@@ -97,7 +98,7 @@ def run(dialogue_root, voice):
                       "data/faq/QA.csv", "data/faq/domain_terms.csv")
     summary = {name: {"char_errors": sum(t["decoders"][name]["char_errors"] for t in turns),
                       "matching_decisions": sum(t["decoders"][name]["same_decision"] for t in turns)}
-               for name in DECODERS}
+               for name in ("attention", "ctc_greedy")}
     return {"source": "synthetic speech rendered directly to PCM WAV", "voice": voice,
             "d_files_sha256": {name: hashlib.sha256((dialogue_root / name).read_bytes()).hexdigest()
                                for name in relative_files},

@@ -6,10 +6,7 @@
         ▲                       │ 等待超时 / 过短 / 过长                              │
         └───────────────────────┴──────────────────────────────────────────────────┘
 
-* 唤醒：没有可用的已验证唤醒引擎（venv 只有 torch/torchaudio，speech 目录无 KWS 模型），
-  按规划用“短口令识别”后备：在 WAIT_WAKE 中用 B 的 endpoint 切出短片段，时长在
-  [wake_min_ms, wake_max_ms] 内才交 WeNet，整段归一化文字等于唤醒词或别名才算命中
-  （复用 asr.recognize.matches_wake 的规则）。
+* 唤醒：exact 为整句匹配，trained 为同一 CTC 编码的冻结分类器加整句匹配。
 * 断句：使用配置中的触发、预留和尾静音时长，在同一帧迭代器上分段调用 asr.endpoint.detect_utterance，
   并在外层记录全局采样偏移，用于核对首尾是否丢失。
 * 转写：先把片段原样写成 16 kHz PCM16 WAV，再走 B 的正常入口 WenetRecognizer.recognize_wav，
@@ -112,7 +109,8 @@ def active_ms(pcm_bytes, threshold):
 
 class WakeAsrAdapter:
     def __init__(self, config, out_dir, session="s", recognizer=None):
-        self.cfg = config
+        self.base_config = dict(config)
+        self.cfg = dict(config)
         from asr import endpoint, recognize  # 仓库内：同包导入，无需 asr_root
         self.endpoint, self.recognize = endpoint, recognize
         if recognizer is None:
@@ -130,8 +128,15 @@ class WakeAsrAdapter:
         self.wake_set = [p for p in phrases if self.recognize.normalize_spoken(p)]
         if not self.wake_set:
             raise ValueError("至少配置一个非空唤醒词")
-        if config.get("wake_match", "exact") != "exact":
-            raise ValueError("首版只支持 wake_match=exact")
+        self.wake_head = None
+        mode = config.get("wake_match", "exact")
+        if mode == "trained":
+            from asr.wake_head import WakeHead
+            if set(self.wake_set) != {"小途小途", "小图小图"} or config.get("wake_decoder") != "ctc_greedy":
+                raise ValueError("冻结分类器仅适用于小途小途及小图小图，解码须为 ctc_greedy")
+            self.wake_head = WakeHead(self.asr)
+        elif mode != "exact":
+            raise ValueError(f"未知唤醒模式 {mode}")
 
     # ------------------------------------------------------------------ helpers
     def _detect(self, tap, wait_ms, max_ms, *, record=False):
@@ -157,6 +162,20 @@ class WakeAsrAdapter:
             return False, info
         self.wake_no += 1
         path = write_wav(self.out_dir / "wake" / f"{self.session}-w{self.wake_no:03d}.wav", seg.pcm)
+        if self.wake_head is not None:
+            import time
+            started = time.perf_counter()
+            pcm = np.frombuffer(seg.pcm, dtype="<i2")
+            try:
+                text, probability = self.wake_head.predict(pcm)
+            except (RuntimeError, ValueError) as exc:
+                return False, dict(info, audio=path.as_posix(), text="", reason="wake_inference_error", error=str(exc))
+            exact = self.recognize.normalize_spoken(text) in self.wake_set
+            accepted = exact or probability >= self.wake_head.threshold
+            reason = "matched" if exact else ("trained_wake_rescue" if accepted else "text_mismatch")
+            info.update(audio=path.as_posix(), text=text, head_probability=probability, reason=reason,
+                        asr_ms=round((time.perf_counter() - started) * 1000, 2))
+            return accepted, info
         ev = self.asr.recognize_wav(path, f"{self.session}-w{self.wake_no:03d}",
                                     decoder=self.cfg.get("wake_decoder", "ctc_greedy"))
         info.update(audio=path.as_posix(), text=ev.get("text", ""), asr_ms=ev.get("asr_ms"))
@@ -239,6 +258,8 @@ class WakeAsrAdapter:
 
     def run(self, frames):
         """Consume A's frame iterator; yield wake / turn / no_wake events in stream order."""
+        self.cfg = dict(self.base_config)
+        self.threshold = 32768 * 10 ** (self.cfg['threshold_dbfs'] / 20)
         self.calibration = None
         tap = FrameTap(self._calibrate(frames))
         if self.calibration:
@@ -246,7 +267,8 @@ class WakeAsrAdapter:
         state = "WAIT_WAKE"
         woke_since_turn = False
         rejects = 0
-        while not tap.exhausted:
+        first_turn_no = self.turn_no
+        while not tap.exhausted or woke_since_turn:
             if state == "WAIT_WAKE":
                 seg, base = self._detect(tap, FOREVER_MS, self.cfg["wake_max_ms"] + 1000)
                 if seg.status != "ok":
@@ -270,6 +292,6 @@ class WakeAsrAdapter:
                 woke_since_turn = False
                 if self.cfg.get("rewake_each_turn", True) or ev["status"] != "ok":
                     state = "WAIT_WAKE"
-        if state == "WAIT_WAKE" and not woke_since_turn and self.turn_no == 0:
+        if state == "WAIT_WAKE" and not woke_since_turn and self.turn_no == first_turn_no:
             yield {"event": "no_wake", "status": "no_wake", "rejected_candidates": rejects,
                    "stream_ms": self._ms(tap.consumed)}

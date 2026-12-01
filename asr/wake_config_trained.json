@@ -1,0 +1,32 @@
+{
+  "_说明": "自适应断句 + 冻结的小途小途判别器；同一编码输出同时用于整句匹配。",
+  "threads": 2,
+  "wake_phrases": [
+    "小途小途"
+  ],
+  "_wake_aliases_说明": "课程 WeNet 对合成音“小途小途”稳定输出“小图小图”（途/图同音 tu2），别名按识别结果登记。同音别名意味着用户说“小图小图”也会唤醒，属已知限制。",
+  "wake_aliases": [
+    "小图小图"
+  ],
+  "wake_match": "trained",
+  "wake_decoder": "ctc_greedy",
+  "wake_min_ms": 300,
+  "wake_max_ms": 2500,
+  "command_decoder": "attention",
+  "threshold_dbfs": -40.0,
+  "trigger_ms": 60,
+  "pre_roll_ms": 200,
+  "end_silence_ms": 500,
+  "listen_wait_ms": 5000,
+  "min_speech_ms": 300,
+  "max_speech_ms": 8000,
+  "rewake_each_turn": true,
+  "_adaptive_说明": "开流时用前 calib_ms 估底噪，阈值=max(threshold_dbfs, 底噪+margin_db)，上限 max_dbfs。此配置启用自适应底噪；其余断句参数同默认配置。",
+  "adaptive_threshold": {
+    "enabled": true,
+    "calib_ms": 400,
+    "margin_db": 10,
+    "max_dbfs": -15
+  },
+  "turn_id_format": "{session}-t{n:03d}"
+}

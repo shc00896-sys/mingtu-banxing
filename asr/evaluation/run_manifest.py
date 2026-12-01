@@ -26,6 +26,7 @@ from pathlib import Path
 
 import torch
 
+from asr.dialogue_bridge import deliver
 from asr.recognize import DEFAULT_BEAM, DEFAULT_S1, WenetRecognizer
 
 MODES = ("baseline", "rerank", "attention", "ctc_greedy")
@@ -35,6 +36,9 @@ DECISION_KEYS = ("status", "route", "action", "reply_text", "repeat_text", "spee
 def load_dialogue(root):
     sys.path.insert(0, str(root))
     try:
+        import dialogue
+        if Path(dialogue.__file__).resolve().parent != (root / "dialogue").resolve():
+            raise RuntimeError("loaded D package differs from the requested checkout; start a fresh process")
         from dialogue import DialogueEngine
     finally:
         sys.path.remove(str(root))
@@ -96,6 +100,8 @@ def run(manifest, dialogue_root, s1, beam, mode, out, threads=2):
             for row in turns:
                 wav = (manifest.parent / row["wav"]).resolve()
                 digest = hashlib.sha256(wav.read_bytes()).hexdigest()
+                if row.get("sha256", digest) != digest:
+                    raise ValueError(f"WAV hash mismatch: {wav}")
                 sid = row["session_id"]
                 kwargs = {"decoder": decoder, "beam": beam}
                 if mode == "rerank":
@@ -104,7 +110,7 @@ def run(manifest, dialogue_root, s1, beam, mode, out, threads=2):
                 event = asr.recognize_wav(wav, row["turn_id"], **kwargs)
                 request = {"turn_id": row["turn_id"], "session_id": sid, "text": event["text"],
                            "status": event["status"] if event["status"] != "error" else "error"}
-                reply = engine.handle_request(request)
+                reply = deliver(engine, request)
                 rerank = event.get("rerank")
                 record = {
                     "session_id": sid, "turn_index": row["turn_index"], "turn_id": row["turn_id"],
