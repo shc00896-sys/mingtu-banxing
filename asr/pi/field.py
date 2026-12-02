@@ -40,10 +40,19 @@ def capture_device(requested):
         text=True,
         errors="replace",
         env=dict(os.environ, LC_ALL="C"),
-        check=True,
+        check=False,
     )
+    if (
+        listing.returncode
+        and "no soundcards found" not in (listing.stderr or "").lower()
+    ):
+        raise RuntimeError(f"ALSA 枚举失败，请检查设备权限：{listing.stderr.strip()}")
     pairs = re.findall(r"^card (\d+):.*?device (\d+):", listing.stdout, re.M)
     devices = {f"plughw:{card},{dev}" for card, dev in pairs}
+    if not devices:
+        raise RuntimeError(
+            "ALSA 未列出录音输入。请接入有采集通道的 USB 设备或核对已有阵列，再运行 --devices"
+        )
     if len(devices) > 1 and not requested:
         print(listing.stdout, flush=True)
         requested = input(
@@ -134,7 +143,7 @@ def verdict(key, events, expected):
     )
 
 
-def first(args, device):
+def first(args, device, *, make_adapter=None, peak_mib=None):
     report = {
         "source": "synthetic-file-replay" if args.fixtures else "physical-microphone",
         "mode": "capture-only" if args.capture_only else "frozen-asr",
@@ -149,11 +158,15 @@ def first(args, device):
     adapter = None
     try:
         if not args.capture_only:
-            from asr.evaluation.check_runtime import peak_mib
             from asr.wake_stream import WakeAsrAdapter, load_config
 
+            if peak_mib is None:
+                from asr.evaluation.check_runtime import peak_mib
+            if make_adapter is None:
+                make_adapter = WakeAsrAdapter
+
             start = time.perf_counter()
-            adapter = WakeAsrAdapter(
+            adapter = make_adapter(
                 load_config(args.app / "asr/wake_config_trained.json"),
                 args.out / "segments",
                 session=args.out.name,

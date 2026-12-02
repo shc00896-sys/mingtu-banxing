@@ -5,7 +5,6 @@ import json
 import pickle
 import sys
 import time
-import unicodedata
 import uuid
 import wave
 from pathlib import Path
@@ -15,37 +14,16 @@ import torch
 import torchaudio.compliance.kaldi as kaldi
 import yaml
 
+if __package__:
+    from .audio_contract import MIN_SAMPLES, SAMPLE_RATE, matches_wake, normalize_spoken, read_pcm
+else:  # Keep the historical "python asr/recognize.py" entry point available.
+    from audio_contract import MIN_SAMPLES, SAMPLE_RATE, matches_wake, normalize_spoken, read_pcm
+
 
 REPO = Path(__file__).resolve().parents[1]
 DEFAULT_S1 = REPO / "speech" / "语音识别" / "wenet_expri" / "examples" / "s1"
-SAMPLE_RATE = 16_000
 DECODERS = ("attention", "ctc_greedy", "ctc_prefix")
 DEFAULT_BEAM = 10
-# Seven 25 ms frames with 10 ms shifts are needed by the two subsampling layers.
-MIN_SAMPLES = 400 + 6 * 160
-
-
-def read_pcm(path):
-    with wave.open(str(path), "rb") as wav:
-        if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getcomptype()) != (1, 2, SAMPLE_RATE, "NONE"):
-            raise ValueError("需要 16 kHz、单声道、16 位 PCM WAV")
-        frames = wav.getnframes()
-        data = wav.readframes(frames)
-    if len(data) != frames * 2:
-        raise ValueError("WAV 数据不完整")
-    return np.frombuffer(data, dtype="<i2")
-
-
-def normalize_spoken(text):
-    return "".join(c for c in text.casefold() if not c.isspace() and not unicodedata.category(c).startswith("P"))
-
-
-def matches_wake(event, phrase):
-    """The fallback expects the whole endpointed utterance to be the configured phrase."""
-    expected = normalize_spoken(phrase)
-    if not expected:
-        raise ValueError("唤醒短语不能为空")
-    return event["status"] == "ok" and normalize_spoken(event["text"]) == expected
 
 
 class WenetRecognizer:

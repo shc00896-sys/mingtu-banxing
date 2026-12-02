@@ -83,6 +83,7 @@ def assemble(app, dialogue, wake, commands, pip_wheel):
         for n in (
             "__init__.py",
             "recognize.py",
+            "audio_contract.py",
             "endpoint.py",
             "wake_stream.py",
             "wake_head.py",

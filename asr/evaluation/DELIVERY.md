@@ -83,3 +83,5 @@ python asr/evaluation/wake_training/fit.py --out "$env:TEMP/xiaotu-refit.json"
 WeNet 检查点 58,473,184 字节，判别头 986 字节；另需仓库课程模型的训练配置、CMVN、字表及匹配版本的 WeNet 源码。Windows x64 进程峰值工作集约 343 MiB，两线程。本机核验了 PyPI 为 Python 3.12 发布的 torch 和 torchaudio 2.11.0 的 manylinux_2_28_aarch64 轮子。板上先核对 64 位系统、Python ABI、glibc、剩余内存和音频设备，再安装匹配的包。将上面生成的阳性流复制到板上，运行 `python -B -m asr.evaluation.check_runtime n01_wake_faq.wav --out pi-runtime.json`，记录实际内存和冷启动；再经 A 的真实音频帧测麦克风、误触发、端到端延迟与长时间运行。板端不需要 Windows TTS、录音 GUI 或 scikit-learn。[PC 预检](results/delivery_20261201/runtime.json) · [ARM 发行文件](results/delivery_20261201/arm_wheels.json)
 
 12 月 2 日起，树莓派由组长统一执行。离线安装、固定回放、四轮真麦验收、分阶段 30 条和私下回传按[组长与 APP 手册](../pi/LEADER.md)操作。
+
+组长返回的四轮手机录音已完成电脑端冻结双方案回放。两套均命中直接呼叫 2/2、句内提及误唤醒 0/2；第 4 轮原始转写为“创建出门清单”。已完成 32 位用户态仿真，物理板推理与麦克风待验。[脱敏实验](results/field_20261202/README.md) · [armhf 实机步骤](../pi/ARMHF.md)。

@@ -108,16 +108,17 @@ def active_ms(pcm_bytes, threshold):
 
 
 class WakeAsrAdapter:
-    def __init__(self, config, out_dir, session="s", recognizer=None):
+    def __init__(self, config, out_dir, session="s", recognizer=None, *, wake_head=None):
         self.base_config = dict(config)
         self.cfg = dict(config)
-        from asr import endpoint, recognize  # 仓库内：同包导入，无需 asr_root
-        self.endpoint, self.recognize = endpoint, recognize
+        from asr import endpoint, audio_contract
+        self.endpoint, self.recognize = endpoint, audio_contract
         if recognizer is None:
             import torch
+            from asr.recognize import WenetRecognizer
             torch.set_num_threads(int(config.get("threads", 2)))
             s1 = config.get("s1")
-            recognizer = self.recognize.WenetRecognizer(s1) if s1 else self.recognize.WenetRecognizer()
+            recognizer = WenetRecognizer(s1) if s1 else WenetRecognizer()
         self.asr = recognizer
         self.out_dir = Path(out_dir)
         self.session = session
@@ -131,10 +132,12 @@ class WakeAsrAdapter:
         self.wake_head = None
         mode = config.get("wake_match", "exact")
         if mode == "trained":
-            from asr.wake_head import WakeHead
             if set(self.wake_set) != {"小途小途", "小图小图"} or config.get("wake_decoder") != "ctc_greedy":
                 raise ValueError("冻结分类器仅适用于小途小途及小图小图，解码须为 ctc_greedy")
-            self.wake_head = WakeHead(self.asr)
+            if wake_head is None:
+                from asr.wake_head import WakeHead
+                wake_head = WakeHead(self.asr)
+            self.wake_head = wake_head
         elif mode != "exact":
             raise ValueError(f"未知唤醒模式 {mode}")
 

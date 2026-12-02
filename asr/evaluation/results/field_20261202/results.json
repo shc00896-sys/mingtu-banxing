@@ -1,0 +1,472 @@
+{
+  "frozen_baseline": "f7468c8c416c68f95facc747ab5fdf95f9d09178",
+  "recording_source": "手机内置麦克风（包内采集说明）；手机型号未知",
+  "execution": "PC 本地文件逐帧回放",
+  "format": "16 kHz mono PCM16-LE",
+  "no_clipped_samples": true,
+  "classifier_threshold": 0.9162448110116052,
+  "results": [
+    {
+      "trial": 1,
+      "mode": "original",
+      "expected": "小途小途",
+      "wake": 1,
+      "correct": true,
+      "classifier_threshold": null,
+      "seconds": 11.371,
+      "events": [
+        {
+          "event": "calibration",
+          "threshold_dbfs": -40.0
+        },
+        {
+          "event": "wake",
+          "start_ms": 1140.0,
+          "end_ms": 2960.0,
+          "speech_ms": 1120.0,
+          "text": "小图小图",
+          "reason": "matched"
+        },
+        {
+          "event": "turn",
+          "text": "",
+          "status": "empty",
+          "reason": "no_speech_within_listen_wait",
+          "start_ms": 2960.0,
+          "end_ms": 7960.0,
+          "speech_ms": 0.0,
+          "deliver_to_d": false
+        }
+      ],
+      "endpoints": [
+        {
+          "state": "wait_wake",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 0.0,
+          "consumed_until_ms": 2960.0,
+          "segment_start_ms": 1140.0,
+          "segment_end_ms": 2960.0
+        },
+        {
+          "state": "listen",
+          "status": "timeout",
+          "reason": "waiting_for_speech",
+          "from_ms": 2960.0,
+          "consumed_until_ms": 7960.0,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        },
+        {
+          "state": "wait_wake",
+          "status": "no_speech",
+          "reason": "input_ended",
+          "from_ms": 7960.0,
+          "consumed_until_ms": 11370.6875,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "original",
+      "expected": "请说小途小途",
+      "wake": 0,
+      "correct": true,
+      "classifier_threshold": null,
+      "seconds": 6.912,
+      "events": [
+        {
+          "event": "calibration",
+          "threshold_dbfs": -40.0
+        },
+        {
+          "event": "wake_reject",
+          "start_ms": 1180.0,
+          "end_ms": 3440.0,
+          "speech_ms": 1560.0,
+          "text": "请说小徒小图",
+          "reason": "text_mismatch"
+        },
+        {
+          "event": "no_wake",
+          "status": "no_wake",
+          "rejected_candidates": 1
+        }
+      ],
+      "endpoints": [
+        {
+          "state": "wait_wake",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 0.0,
+          "consumed_until_ms": 3440.0,
+          "segment_start_ms": 1180.0,
+          "segment_end_ms": 3440.0
+        },
+        {
+          "state": "wait_wake",
+          "status": "no_speech",
+          "reason": "input_ended",
+          "from_ms": 3440.0,
+          "consumed_until_ms": 6912.0,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "original",
+      "expected": "不用小途小途",
+      "wake": 0,
+      "correct": true,
+      "classifier_threshold": null,
+      "seconds": 6.315,
+      "events": [
+        {
+          "event": "calibration",
+          "threshold_dbfs": -40.0
+        },
+        {
+          "event": "wake_reject",
+          "start_ms": 1400.0,
+          "end_ms": 3580.0,
+          "speech_ms": 1480.0,
+          "text": "不用小徒小图",
+          "reason": "text_mismatch"
+        },
+        {
+          "event": "no_wake",
+          "status": "no_wake",
+          "rejected_candidates": 1
+        }
+      ],
+      "endpoints": [
+        {
+          "state": "wait_wake",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 0.0,
+          "consumed_until_ms": 3580.0,
+          "segment_start_ms": 1400.0,
+          "segment_end_ms": 3580.0
+        },
+        {
+          "state": "wait_wake",
+          "status": "no_speech",
+          "reason": "input_ended",
+          "from_ms": 3580.0,
+          "consumed_until_ms": 6314.6875,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "mode": "original",
+      "expected": "小途小途 → 创建出门清单",
+      "wake": 1,
+      "correct": true,
+      "classifier_threshold": null,
+      "seconds": 11.328,
+      "events": [
+        {
+          "event": "calibration",
+          "threshold_dbfs": -40.0
+        },
+        {
+          "event": "wake",
+          "start_ms": 1340.0,
+          "end_ms": 3060.0,
+          "speech_ms": 1020.0,
+          "text": "小图小图",
+          "reason": "matched"
+        },
+        {
+          "event": "turn",
+          "text": "创建出门清单",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "start_ms": 3920.0,
+          "end_ms": 6080.0,
+          "speech_ms": 1460.0,
+          "decoder": "attention",
+          "deliver_to_d": true
+        }
+      ],
+      "endpoints": [
+        {
+          "state": "wait_wake",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 0.0,
+          "consumed_until_ms": 3060.0,
+          "segment_start_ms": 1340.0,
+          "segment_end_ms": 3060.0
+        },
+        {
+          "state": "listen",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 3060.0,
+          "consumed_until_ms": 6080.0,
+          "segment_start_ms": 3920.0,
+          "segment_end_ms": 6080.0
+        },
+        {
+          "state": "wait_wake",
+          "status": "no_speech",
+          "reason": "input_ended",
+          "from_ms": 6080.0,
+          "consumed_until_ms": 11328.0,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "mode": "trained",
+      "expected": "小途小途",
+      "wake": 1,
+      "correct": true,
+      "classifier_threshold": 0.9162448110116052,
+      "seconds": 11.371,
+      "events": [
+        {
+          "event": "calibration",
+          "threshold_dbfs": -40.0
+        },
+        {
+          "event": "wake",
+          "start_ms": 1140.0,
+          "end_ms": 2960.0,
+          "speech_ms": 1120.0,
+          "text": "小图小图",
+          "head_probability": 0.9406645406884595,
+          "reason": "matched"
+        },
+        {
+          "event": "turn",
+          "text": "",
+          "status": "empty",
+          "reason": "no_speech_within_listen_wait",
+          "start_ms": 2960.0,
+          "end_ms": 7960.0,
+          "speech_ms": 0.0,
+          "deliver_to_d": false
+        }
+      ],
+      "endpoints": [
+        {
+          "state": "wait_wake",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 0.0,
+          "consumed_until_ms": 2960.0,
+          "segment_start_ms": 1140.0,
+          "segment_end_ms": 2960.0
+        },
+        {
+          "state": "listen",
+          "status": "timeout",
+          "reason": "waiting_for_speech",
+          "from_ms": 2960.0,
+          "consumed_until_ms": 7960.0,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        },
+        {
+          "state": "wait_wake",
+          "status": "no_speech",
+          "reason": "input_ended",
+          "from_ms": 7960.0,
+          "consumed_until_ms": 11370.6875,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "trained",
+      "expected": "请说小途小途",
+      "wake": 0,
+      "correct": true,
+      "classifier_threshold": 0.9162448110116052,
+      "seconds": 6.912,
+      "events": [
+        {
+          "event": "calibration",
+          "threshold_dbfs": -40.0
+        },
+        {
+          "event": "wake_reject",
+          "start_ms": 1180.0,
+          "end_ms": 3440.0,
+          "speech_ms": 1560.0,
+          "text": "请说小徒小图",
+          "head_probability": 0.6213170959131574,
+          "reason": "text_mismatch"
+        },
+        {
+          "event": "no_wake",
+          "status": "no_wake",
+          "rejected_candidates": 1
+        }
+      ],
+      "endpoints": [
+        {
+          "state": "wait_wake",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 0.0,
+          "consumed_until_ms": 3440.0,
+          "segment_start_ms": 1180.0,
+          "segment_end_ms": 3440.0
+        },
+        {
+          "state": "wait_wake",
+          "status": "no_speech",
+          "reason": "input_ended",
+          "from_ms": 3440.0,
+          "consumed_until_ms": 6912.0,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "trained",
+      "expected": "不用小途小途",
+      "wake": 0,
+      "correct": true,
+      "classifier_threshold": 0.9162448110116052,
+      "seconds": 6.315,
+      "events": [
+        {
+          "event": "calibration",
+          "threshold_dbfs": -40.0
+        },
+        {
+          "event": "wake_reject",
+          "start_ms": 1400.0,
+          "end_ms": 3580.0,
+          "speech_ms": 1480.0,
+          "text": "不用小徒小图",
+          "head_probability": 0.2446778127384234,
+          "reason": "text_mismatch"
+        },
+        {
+          "event": "no_wake",
+          "status": "no_wake",
+          "rejected_candidates": 1
+        }
+      ],
+      "endpoints": [
+        {
+          "state": "wait_wake",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 0.0,
+          "consumed_until_ms": 3580.0,
+          "segment_start_ms": 1400.0,
+          "segment_end_ms": 3580.0
+        },
+        {
+          "state": "wait_wake",
+          "status": "no_speech",
+          "reason": "input_ended",
+          "from_ms": 3580.0,
+          "consumed_until_ms": 6314.6875,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "mode": "trained",
+      "expected": "小途小途 → 创建出门清单",
+      "wake": 1,
+      "correct": true,
+      "classifier_threshold": 0.9162448110116052,
+      "seconds": 11.328,
+      "events": [
+        {
+          "event": "calibration",
+          "threshold_dbfs": -40.0
+        },
+        {
+          "event": "wake",
+          "start_ms": 1340.0,
+          "end_ms": 3060.0,
+          "speech_ms": 1020.0,
+          "text": "小图小图",
+          "head_probability": 0.9414032621842725,
+          "reason": "matched"
+        },
+        {
+          "event": "turn",
+          "text": "创建出门清单",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "start_ms": 3920.0,
+          "end_ms": 6080.0,
+          "speech_ms": 1460.0,
+          "decoder": "attention",
+          "deliver_to_d": true
+        }
+      ],
+      "endpoints": [
+        {
+          "state": "wait_wake",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 0.0,
+          "consumed_until_ms": 3060.0,
+          "segment_start_ms": 1340.0,
+          "segment_end_ms": 3060.0
+        },
+        {
+          "state": "listen",
+          "status": "ok",
+          "reason": "trailing_silence",
+          "from_ms": 3060.0,
+          "consumed_until_ms": 6080.0,
+          "segment_start_ms": 3920.0,
+          "segment_end_ms": 6080.0
+        },
+        {
+          "state": "wait_wake",
+          "status": "no_speech",
+          "reason": "input_ended",
+          "from_ms": 6080.0,
+          "consumed_until_ms": 11328.0,
+          "segment_start_ms": null,
+          "segment_end_ms": null
+        }
+      ]
+    }
+  ],
+  "portability": {
+    "guest": "QEMU Linux armv7l, 32-bit arm-linux-gnueabihf, Cortex-A15 instruction emulation",
+    "python": "3.13.5",
+    "onnxruntime": "1.21",
+    "reference": "PC frozen PyTorch attention/CTC",
+    "both_stream_configs_equivalent_on_4": true,
+    "max_armhf_probability_abs_delta": 4.968172185038089e-07,
+    "fixed_synthetic_attention_match": "30/30",
+    "quiet_CER_counts": {
+      "edits": 27,
+      "ref_chars": 297
+    },
+    "three_synthetic_inputs_max_encoder_abs_error_same_fbank": 2.7418136596679688e-06,
+    "pi_hardware_inference": "尚待组长回传",
+    "course_scope": "板上识别与整体系统见课程整体说明第2页第7节"
+  }
+}
