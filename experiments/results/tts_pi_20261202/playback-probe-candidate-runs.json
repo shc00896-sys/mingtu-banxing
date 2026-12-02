@@ -1,0 +1,70 @@
+[
+  {
+    "turn_id": null,
+    "text": "请带上钥匙和手机。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "请带上钥匙和手机。",
+        "pause_ms": 0,
+        "synthesis_ms": 290.317,
+        "audio_duration_s": 1.9505,
+        "voice": "local-piper-model",
+        "length_scale": 1.0,
+        "volume": 0.8,
+        "threads": 2,
+        "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+        "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+        "model_load_ms": 2272.684,
+        "cpu_model_reused": false
+      }
+    ],
+    "audio": "packet/03-desktop-candidate-normal.wav",
+    "backend": "piper-onnx-cpu",
+    "status": "ok",
+    "sample_rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 43008,
+    "duration_s": 1.9505,
+    "peak": 26213,
+    "rms": 4840.304,
+    "sha256": "f21a6d444ab292583263c62647c43b8fc78a75e4f767fe1bae474c2087ce8083",
+    "tts_ms": 2576.685
+  },
+  {
+    "turn_id": null,
+    "text": "请带上钥匙和手机。",
+    "speech_rate": "slow",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "请带上钥匙和手机。",
+        "pause_ms": 0,
+        "synthesis_ms": 401.293,
+        "audio_duration_s": 2.9257,
+        "voice": "local-piper-model",
+        "length_scale": 2.0,
+        "volume": 0.8,
+        "threads": 2,
+        "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+        "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+        "model_load_ms": 0,
+        "cpu_model_reused": true
+      }
+    ],
+    "audio": "packet/04-desktop-candidate-slow.wav",
+    "backend": "piper-onnx-cpu",
+    "status": "ok",
+    "sample_rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 64512,
+    "duration_s": 2.9257,
+    "peak": 26213,
+    "rms": 4533.313,
+    "sha256": "6219164d524491a87e5841e186879fbfeaf223efdf821feb9972d46de26fdfd4",
+    "tts_ms": 423.712
+  }
+]

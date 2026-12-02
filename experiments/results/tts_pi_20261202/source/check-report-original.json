@@ -1,0 +1,73 @@
+{
+  "measured_at_utc": "2026-12-02T08:33:05.076383+00:00",
+  "platform": "Linux-6.18.60+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "machine": "aarch64",
+  "python": "3.13.5",
+  "scope": "file synthesis only; no microphone, speaker, human or end-to-end test",
+  "requested_backend": "espeak-ng",
+  "runs": [
+    {
+      "turn_id": "check-normal",
+      "text": "请带上钥匙和手机。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙和手机。",
+          "pause_ms": 0,
+          "synthesis_ms": 62.889,
+          "audio_duration_s": 2.4206,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 53374,
+      "duration_s": 2.4206,
+      "peak": 25057,
+      "rms": 3583.772,
+      "sha256": "b3af6a77d06605c446da07f2a2c20884327c08402fc224ec97ff34486966cf1a",
+      "tts_ms": 93.824
+    },
+    {
+      "turn_id": "check-slow",
+      "text": "请带上钥匙和手机。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙和手机。",
+          "pause_ms": 0,
+          "synthesis_ms": 80.779,
+          "audio_duration_s": 3.5676,
+          "voice": "cmn",
+          "rate_parameter": 125
+        }
+      ],
+      "audio": "audio/slow.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 78666,
+      "duration_s": 3.5676,
+      "peak": 25582,
+      "rms": 3767.509,
+      "sha256": "055d783b4d64d1b754799e5a5172afcd4b3ba14f255c92ef09d3e8cf94f2ff8b",
+      "tts_ms": 124.617
+    }
+  ],
+  "actual_backend": "espeak-ng",
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/arm-linux-gnueabihf/espeak-ng-data",
+  "checks": {
+    "both_rates_synthesized": true,
+    "slow_is_longer": true
+  },
+  "status": "ok"
+}

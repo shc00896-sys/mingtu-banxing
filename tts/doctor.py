@@ -4,6 +4,7 @@ import json
 import platform
 import shutil
 import subprocess
+import struct
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,6 +20,7 @@ def check(output: Path, *, backend: str = "auto") -> dict:
     report = {"measured_at_utc": datetime.now(timezone.utc).isoformat(),
               "platform": platform.platform(), "machine": platform.machine(),
               "python": platform.python_version(),
+              "python_pointer_bits": struct.calcsize("P") * 8,
               "scope": "file synthesis only; no microphone, speaker, human or end-to-end test",
               "requested_backend": backend, "runs": []}
     for rate in ("normal", "slow"):

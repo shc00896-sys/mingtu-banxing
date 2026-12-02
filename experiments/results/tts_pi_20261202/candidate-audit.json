@@ -1,0 +1,239 @@
+{
+  "scope": "Windows CPU file verification only; not Pi or human validation",
+  "verified_audio_count": 15,
+  "slow_is_longer_in_all_five_cases": true,
+  "duration_ratios": [
+    {
+      "case_id": "short",
+      "slow_to_normal_duration_ratio": 1.623931623931624
+    },
+    {
+      "case_id": "phone",
+      "slow_to_normal_duration_ratio": 1.5369127516778522
+    },
+    {
+      "case_id": "steps",
+      "slow_to_normal_duration_ratio": 1.5998352101071134
+    },
+    {
+      "case_id": "list",
+      "slow_to_normal_duration_ratio": 1.425914722361049
+    },
+    {
+      "case_id": "long",
+      "slow_to_normal_duration_ratio": 1.3075233388248215
+    }
+  ],
+  "audio": [
+    {
+      "case_id": "short",
+      "condition": "raw-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 30976,
+      "duration_s": 1.4048,
+      "peak": 26213,
+      "rms": 5178.812,
+      "sha256": "d5adf8dd5c95be0f8df850d6d35fff43c430438121309857175b7e13394747a4",
+      "tts_ms": 2573.019,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "short",
+      "condition": "optimized-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 29952,
+      "duration_s": 1.3584,
+      "peak": 26213,
+      "rms": 4982.689,
+      "sha256": "85072810e7e954329692904385240d07d4701d66e7829fbdcc106a0b5ba4f261",
+      "tts_ms": 231.113,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "short",
+      "condition": "optimized-slow",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 48640,
+      "duration_s": 2.2059,
+      "peak": 26213,
+      "rms": 4669.015,
+      "sha256": "0b8360f0f2c4bc9bdceed7facd7fcaf21d58fe77f8cc6e3c73382e8d3bdfb3ce",
+      "tts_ms": 340.38,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "phone",
+      "condition": "raw-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 84480,
+      "duration_s": 3.8313,
+      "peak": 26213,
+      "rms": 4167.239,
+      "sha256": "529678a30a9fc4cb07448f432dfe871a372ed592ef555d66fbdff77406ddb567",
+      "tts_ms": 741.818,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "phone",
+      "condition": "optimized-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 76288,
+      "duration_s": 3.4598,
+      "peak": 26213,
+      "rms": 4776.748,
+      "sha256": "064ef13ee4f6ebb05b7d86169198b78605d70f8d898a40724b43b018c1d864ab",
+      "tts_ms": 580.629,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "phone",
+      "condition": "optimized-slow",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 117248,
+      "duration_s": 5.3174,
+      "peak": 26213,
+      "rms": 4376.812,
+      "sha256": "b8672389637149dab2adcab93e77b29d5ccc346a6c0ec8f38095114263678a21",
+      "tts_ms": 830.08,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "steps",
+      "condition": "raw-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 83456,
+      "duration_s": 3.7849,
+      "peak": 26213,
+      "rms": 4333.466,
+      "sha256": "db9c72e1ecc3a51eb096de942eb36948ec3d6b3141e7f8ca7256d30ad57fc598",
+      "tts_ms": 600.826,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "steps",
+      "condition": "optimized-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 116512,
+      "duration_s": 5.284,
+      "peak": 26213,
+      "rms": 4728.488,
+      "sha256": "b78a8c61d8a7915ac21c2adc4cf5cd3e02ef1406064c48078feb37c7d501a3a9",
+      "tts_ms": 709.886,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "steps",
+      "condition": "optimized-slow",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 186400,
+      "duration_s": 8.4535,
+      "peak": 26213,
+      "rms": 4193.444,
+      "sha256": "aff3e5cffb49c1cc53baf8d7b68efc722cfaeb2ebc6fdd9f1d3760e245693950",
+      "tts_ms": 1236.321,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "list",
+      "condition": "raw-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 109056,
+      "duration_s": 4.9459,
+      "peak": 26213,
+      "rms": 3738.499,
+      "sha256": "f63ce0d8adbafc5194130d65203b42a32777d71199153cd5eaf391fea445c6cd",
+      "tts_ms": 800.676,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "list",
+      "condition": "optimized-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 152068,
+      "duration_s": 6.8965,
+      "peak": 26213,
+      "rms": 4167.786,
+      "sha256": "9d695df5f876371ae9be9d7539199a66500898178d079d7936d8f42bdd23be14",
+      "tts_ms": 1109.411,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "list",
+      "condition": "optimized-slow",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 216836,
+      "duration_s": 9.8338,
+      "peak": 26213,
+      "rms": 4337.438,
+      "sha256": "bfd74e22e3291cd1a9cc9df08d17f3550df6fbb63d49753c80c5eb3a7629dfd2",
+      "tts_ms": 1642.688,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "long",
+      "condition": "raw-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 260352,
+      "duration_s": 11.8073,
+      "peak": 26213,
+      "rms": 4041.92,
+      "sha256": "6e568d5b96522eb7556e415facc4c97ca9fbafb23716e017e7c74263e4fe5e1a",
+      "tts_ms": 1917.71,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-normal",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 291360,
+      "duration_s": 13.2136,
+      "peak": 26213,
+      "rms": 3931.038,
+      "sha256": "329420c973c5d90903adb0bb5a9ba8d8cabf6b76930e63d0efdb67d11df33f58",
+      "tts_ms": 2042.747,
+      "full_scale_samples": 0
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-slow",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 380960,
+      "duration_s": 17.2771,
+      "peak": 26213,
+      "rms": 3953.903,
+      "sha256": "7b52b002ec73970926b5f88674f79a6c7363916aa30c16eb788907da105de15d",
+      "tts_ms": 2668.818,
+      "full_scale_samples": 0
+    }
+  ]
+}

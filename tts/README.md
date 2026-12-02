@@ -67,7 +67,7 @@ sudo apt-get install espeak-ng
 python3 -B -m tts tts/data/demo.jsonl --backend espeak-ng --output-dir output/tts
 ```
 
-适配器按 UTF-8 stdin 调用 `espeak-ng -v cmn`，由程序输出 WAV，逐段设 60 秒超时。现已在 Ubuntu 22.04、Python 3.10.12、x86_64 WSL2 中实际跑通 eSpeak NG 1.50，生成 22.05 kHz 单声道 PCM16 音频。两档语速、固定提示、D→E 和 Linux 启动脚本均已运行，详见 [Linux 验证记录](../experiments/results/tts_linux_20261201/README.md)。仍未在树莓派 ARM 或扬声器上验证，不能把桌面数据代替板端时延或听感。
+适配器按 UTF-8 stdin 调用 `espeak-ng -v cmn`，由程序输出 WAV，逐段设 60 秒超时。先前的 Ubuntu x86_64 WSL2 验证见 [Linux 记录](../experiments/results/tts_linux_20261201/README.md)。2026-12-02 已收到 Raspberry Pi 4 的真实结果包：eSpeak NG 1.52.0，17 段文件的格式和哈希均通过，15 条对照合成耗时 71–753 ms。组长反馈两档可经扬声器播放，慢速更慢、未听到截断，同时有轻微杂音和粗糙生硬感。详见 [树莓派实测记录](../experiments/results/tts_pi_20261202/README.md)。这是文件实测加现场定性反馈，尚无复述正确率、清晰度评分或完整系统验收。
 
 上板后先执行只写文件的诊断，再接主控：
 
@@ -76,6 +76,43 @@ sh scripts/run_tts_pi.sh --check --output output/pi-check-01
 ```
 
 也可用 `python3 -B -m tts.doctor --backend espeak-ng --output output/pi-check-01`。诊断记录实际架构、Python、引擎版本、音频格式、正常/慢速耗时，并检查慢速音频是否更长。它不会测试麦克风、扬声器、可听性或端到端时延。输出须为新建或空目录。
+
+返回设备压缩包后，可安全导入并重新核验；工具不运行包内代码，拒绝路径越界、链接、哈希或帧数不符：
+
+```sh
+python -B -m tts.import_pi_run experiments/results/tts_pi_20261202/source/pi-tts-01.tar.gz --output output/pi-import-new
+python -B -m tts.prepare_listening output/pi-import-new/files/output/pi-evaluation-01/results.json --output output/pi-listening-new --forms 3
+```
+
+## 可选 Piper 神经语音候选
+
+为继续比较“粗糙、生硬”的听感，新增显式启用的 Piper ONNX CPU 后端。在本机 Windows、Python 3.10.4、2 线程上已生成 15 条对照和 D→E 的 6 条音频，尚未在树莓派推理或获得听感评分。默认 `auto` 仍选择原后端。已经生成的同句 [5 条试听包](../experiments/results/tts_pi_20261202/playback-probe.zip) 可直接复制到树莓派播放，无需先安装 Piper。
+
+在独立环境中安装可选依赖并显式下载模型；合成过程只读取本地文件：
+
+```sh
+python -m venv .venv-piper
+# Linux：. .venv-piper/bin/activate
+# Windows PowerShell：.venv-piper/Scripts/Activate.ps1
+python -m pip install -r tts/requirements-piper.txt
+python -B -m tts.download_piper_voice --output output/piper-model
+python -B -m tts tts/data/demo.jsonl --backend piper --piper-model output/piper-model/zh_CN-huayan-medium.onnx --output-dir output/piper-demo
+python -B -m tts.evaluate --backend piper --piper-model output/piper-model/zh_CN-huayan-medium.onnx --output output/piper-evaluation-new
+```
+
+Python 接口为 `SpeechSynthesizer("output/piper", backend="piper", model_path="output/piper-model/zh_CN-huayan-medium.onnx")`；可配置 `threads`、`volume`、`slow_scale`。同一串行工作实例复用模型；首段记录加载耗时，后续记录 `cpu_model_reused`。默认正常和慢速长度参数分别为模型默认值的 1 倍和 2 倍，实测音频时长并非精确两倍。本次 5 组慢速比正常长约 31%–62%。依赖或模型不可用时明确失败。
+
+下载器固定模型版本与三个文件的 SHA-256，不将权重放入 Git 或试听包。[原模型卡](https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/zh/zh_CN/huayan/medium/MODEL_CARD) 把训练数据许可标为 Unknown；当前仅作本地候选评估，未将其确认为可再分发的最终音色。Piper 软件本身的许可见 [官方仓库](https://github.com/OHF-Voice/piper1-gpl)，接口依据其 [Python 文档](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md)。
+
+设备包只有内核 `aarch64`，不能据此确定 Python/用户空间位数；安装前先返回 `python3 -c "import struct; print(struct.calcsize('P')*8)"` 的结果。现有 eSpeak NG 可继续用于联调。未来诊断会记录 `python_pointer_bits`。
+
+复建同句排查包（原树莓派正常/慢速、电脑候选正常/慢速、原音乘 0.75）：
+
+```sh
+python -B -m tts.prepare_playback_probe --pi-report output/pi-import-new/files/output/pi-check-01/report.json --piper-model output/piper-model/zh_CN-huayan-medium.onnx --output output/pi-probe-new
+```
+
+降低电平只提供播放链路的排查对照，不作为降噪或自然度改善结论。正式复述实验仍使用匿名的 `public-listening.zip`，两种表单不可混用。
 
 ## 课程 Tacotron 2 CPU 兼容基线
 

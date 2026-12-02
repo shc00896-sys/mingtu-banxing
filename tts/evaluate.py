@@ -5,6 +5,7 @@ import hashlib
 import importlib.metadata
 import json
 import platform
+import struct
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,20 +13,21 @@ from pathlib import Path
 from .engine import SpeechSynthesizer
 
 
-def evaluate(output_dir: Path, *, backend="auto", cases_path: Path | None = None) -> dict:
+def evaluate(output_dir: Path, *, backend="auto", cases_path: Path | None = None, backend_options: dict | None = None) -> dict:
     if output_dir.exists() and any(output_dir.iterdir()):
         raise ValueError("evaluation output must be a new or empty directory; existing audio and listening responses are preserved")
     output_dir.mkdir(parents=True, exist_ok=True)
     cases_path = cases_path or Path(__file__).with_name("data") / "evaluation.json"
     cases = json.loads(cases_path.read_text(encoding="utf-8"))
-    engine = SpeechSynthesizer(output_dir / "audio", backend=backend)
+    engine = SpeechSynthesizer(output_dir / "audio", backend=backend, **(backend_options or {}))
     report = {"measured_at_utc": datetime.now(timezone.utc).isoformat(),
               "python": platform.python_version(), "platform": platform.platform(),
-              "scope": "desktop file synthesis; no playback or human listening scores",
+              "scope": "file synthesis; no microphone, speaker playback or scored human listening",
+              "machine": platform.machine(), "python_pointer_bits": struct.calcsize("P") * 8,
               "cases_sha256": hashlib.sha256(cases_path.read_bytes()).hexdigest(),
               "runs": []}
     packages = {}
-    for name in ("torch", "numpy", "scipy", "librosa", "pypinyin"):
+    for name in ("torch", "numpy", "scipy", "librosa", "pypinyin", "piper-tts", "onnxruntime"):
         try:
             packages[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
@@ -57,13 +59,17 @@ def evaluate(output_dir: Path, *, backend="auto", cases_path: Path | None = None
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=["auto", "sapi", "espeak-ng", "tacotron2"], default="auto")
+    parser.add_argument("--backend", choices=["auto", "sapi", "espeak-ng", "tacotron2", "piper"], default="auto")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cases", type=Path)
+    parser.add_argument("--piper-model", type=Path)
     args = parser.parse_args()
+    if args.backend == "piper" and not args.piper_model:
+        parser.error("--piper-model is required for the piper backend")
     sys.stdout.reconfigure(encoding="utf-8")
     try:
-        report = evaluate(args.output, backend=args.backend, cases_path=args.cases)
+        report = evaluate(args.output, backend=args.backend, cases_path=args.cases,
+                          backend_options={"model_path": args.piper_model} if args.backend == "piper" else None)
     except (ValueError, OSError) as error:
         parser.error(str(error))
     return 0 if all(x["status"] == "ok" for x in report["runs"]) else 2

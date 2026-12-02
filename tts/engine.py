@@ -54,6 +54,11 @@ class SpeechSynthesizer:
         elif name == "tacotron2":
             from .tacotron import TacotronBackend
             self.backend = TacotronBackend(**self.backend_options)
+        elif name == "piper":
+            if not self.backend_options.get("model_path"):
+                raise ValueError("piper backend requires an explicit local model_path")
+            from .piper_backend import PiperBackend
+            self.backend = PiperBackend(**self.backend_options)
         else:
             raise ValueError(f"unknown backend: {name}")
         return self.backend

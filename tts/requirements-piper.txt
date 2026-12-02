@@ -1,0 +1,2 @@
+# Optional local neural candidate. Voice weights/config are separate downloads.
+piper-tts==1.8.0

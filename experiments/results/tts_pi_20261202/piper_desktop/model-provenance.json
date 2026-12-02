@@ -1,0 +1,25 @@
+{
+  "revision": "670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05",
+  "files": [
+    {
+      "file": "zh_CN-huayan-medium.onnx",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx",
+      "sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+      "bytes": 63201294
+    },
+    {
+      "file": "zh_CN-huayan-medium.onnx.json",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx.json",
+      "sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+      "bytes": 4822
+    },
+    {
+      "file": "MODEL_CARD",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/zh/zh_CN/huayan/medium/MODEL_CARD",
+      "sha256": "25d7d8f7a03e9382e629c5c4f074176e7ca84e08be12a873022e91fcac98c2c7",
+      "bytes": 276
+    }
+  ],
+  "dataset_license": "Unknown, as declared in MODEL_CARD",
+  "distribution": "optional local model; weights are not part of this repository or listening packet"
+}
