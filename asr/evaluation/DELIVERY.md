@@ -1,6 +1,6 @@
 # B 岗电脑端交付 · 2026 年 12 月 1 日
 
-杨垚（YaoYang-123456）负责唤醒、端点检测和命令转写。D 岗依赖取自 [PR #1 的 a650dd3](https://github.com/shc00896-sys/mingtu-banxing/tree/a650dd30f5447d862228feaa97ad4293b2ac133b)，该模块在独立目录加载。与 11 月 30 日采用 PR #3 的结果分别归档。[项目实施规划](../../docs/plans/2026-11-30-mingtu-banxing.md)要求在 12 月 4 日前完成文件基线，8 日前接入音频流，12 日前在安静和室内噪声下比较至少 30 条固定指令及其人工转写。
+B 岗负责唤醒、端点检测和命令转写。D 岗依赖取自 [PR #1 的 a650dd3](https://github.com/shc00896-sys/mingtu-banxing/tree/a650dd30f5447d862228feaa97ad4293b2ac133b)，该模块在独立目录加载。与 11 月 30 日采用 PR #3 的结果分别归档。[项目实施规划](../../docs/plans/2026-11-30-mingtu-banxing.md)要求在 12 月 4 日前完成文件基线，8 日前接入音频流，12 日前在安静和室内噪声下比较至少 30 条固定指令及其人工转写。
 
 ## 唤醒模型怎样工作
 
@@ -81,3 +81,5 @@ python asr/evaluation/wake_training/fit.py --out "$env:TEMP/xiaotu-refit.json"
 从源音重建时，复制 `wake_training` 到仓库外的工作目录，先将仓库根加入 `PYTHONPATH`。在工作副本内依次运行 `python prepare.py`、Windows PowerShell 的 `.\synthesize.ps1`、`python check_sources.py`、`python extract.py train`、`python extract.py validation`、`python fit.py --out refit.json`。特征提取使用 ASR 环境，拟合使用固定版本的训练环境。原始独立实验目录和本地真人文件仍可用 `python -m asr.evaluation.verify_wake_delivery <独立实验目录> <十条真人录音目录> <本地输出.json>` 逐条检验。
 
 WeNet 检查点 58,473,184 字节，判别头 986 字节；另需仓库课程模型的训练配置、CMVN、字表及匹配版本的 WeNet 源码。Windows x64 进程峰值工作集约 343 MiB，两线程。本机核验了 PyPI 为 Python 3.12 发布的 torch 和 torchaudio 2.11.0 的 manylinux_2_28_aarch64 轮子。板上先核对 64 位系统、Python ABI、glibc、剩余内存和音频设备，再安装匹配的包。将上面生成的阳性流复制到板上，运行 `python -B -m asr.evaluation.check_runtime n01_wake_faq.wav --out pi-runtime.json`，记录实际内存和冷启动；再经 A 的真实音频帧测麦克风、误触发、端到端延迟与长时间运行。板端不需要 Windows TTS、录音 GUI 或 scikit-learn。[PC 预检](results/delivery_20261201/runtime.json) · [ARM 发行文件](results/delivery_20261201/arm_wheels.json)
+
+12 月 2 日起，树莓派由组长统一执行。离线安装、固定回放、四轮真麦验收、分阶段 30 条和私下回传按[组长与 APP 手册](../pi/LEADER.md)操作。

@@ -49,20 +49,13 @@ def decision(r):
     return {k: r.get(k) for k in ("status", "asr_status", "route", "reply_text", "action", "speech_rate", "checklist")}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--config", type=Path, default=ASR / "wake_config.json")
-    ap.add_argument("--manifest", type=Path, required=True)
-    ap.add_argument("--dialogue-root", type=Path, required=True)
-    ap.add_argument("--out", type=Path, required=True)
-    args = ap.parse_args()
-    cfg = load_config(args.config)
-    sys.path.insert(0, str(args.dialogue_root.resolve()))
-    from dialogue import DialogueEngine  # noqa: E402
+def run(config, manifest_path, dialogue_root, out):
+    cfg = load_config(config)
+    from asr.evaluation.run_manifest import load_dialogue
+    DialogueEngine = load_dialogue(dialogue_root.resolve())
 
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    data_dir = args.manifest.parent
-    out = args.out
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    data_dir = manifest_path.parent
     out.mkdir(parents=True, exist_ok=True)
 
     t0 = time.perf_counter()
@@ -94,7 +87,7 @@ def main():
             a, b = m["active_start"] / 16, m["active_end"] / 16
             hit = [w for w in wakes if w["start_ms"] <= b and w["end_ms"] >= a]
             cand = [r for r in rejects if r.get("start_ms", -1) <= b and r.get("end_ms", -1) >= a]
-            wake_rows.append({"tag": args.config.stem, "case_id": cid, "group": case["group"], "label": m["label"],
+            wake_rows.append({"tag": config.stem, "case_id": cid, "group": case["group"], "label": m["label"],
                               "spoken": m["text"], "expected_wake": m["kind"] == "wake",
                               "wake_detected": bool(hit),
                               "asr_text": (hit or cand or [{}])[0].get("text", ""),
@@ -108,7 +101,7 @@ def main():
         cmd_marks = [m for m in marks if m["kind"] == "command"]
         exp_turns = exp["turns"]
         for i, ev in enumerate(turns):
-            row = {"tag": args.config.stem, "case_id": cid, "group": case["group"], "turn_id": ev["turn_id"],
+            row = {"tag": config.stem, "case_id": cid, "group": case["group"], "turn_id": ev["turn_id"],
                    "status": ev["status"], "reason": ev["reason"], "text": ev["text"],
                    "partial_text": ev.get("partial_text", ""), "audio": ev["audio"],
                    "start_ms": ev["start_ms"], "end_ms": ev["end_ms"], "speech_ms": ev["speech_ms"],
@@ -157,7 +150,7 @@ def main():
         n_ok = sum(1 for t in turns if t["status"] == "ok")
         verdict = (not false_wakes and len(wakes) == exp["wakes"] and len(turns) == len(exp_turns)
                    and all(t["status"] == e["status"] for t, e in zip(turns, exp_turns)))
-        case_rows.append({"tag": args.config.stem, "case_id": cid, "group": case["group"], "note": case["note"],
+        case_rows.append({"tag": config.stem, "case_id": cid, "group": case["group"], "note": case["note"],
                           "source": case["source"], "snr_db": case.get("snr_db_actual"), "noise": case.get("noise"),
                           "expected_wakes": exp["wakes"], "wakes": len(wakes), "false_wakes": len(false_wakes),
                           "expected_turn_status": [e["status"] for e in exp_turns],
@@ -184,10 +177,10 @@ def main():
     bound = [r for r in turn_rows if "head_lost_ms" in r and r["status"] in ("ok", "timeout")]
     noise_only = [c for c in case_rows if c["group"] == "背景声/底噪" and c["expected_wakes"] == 0]
     summary = {
-        "tag": args.config.stem, "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
-        "manifest_sha256": hashlib.sha256(args.manifest.read_bytes()).hexdigest(), "dialogue_root": str(args.dialogue_root),
+        "tag": config.stem, "config_sha256": hashlib.sha256(config.read_bytes()).hexdigest(),
+        "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(), "dialogue_root": str(dialogue_root),
         "wake_phrases": cfg["wake_phrases"], "wake_aliases": cfg.get("wake_aliases", []),
-        "source": "电脑合成样音/文件回放（Microsoft Huihui Desktop），非真人、非树莓派",
+        "source": "合成样音/文件回放（Microsoft Huihui Desktop）",
         "model_load_ms": load_ms,
         "cases_pass": f"{sum(c['pass'] for c in case_rows)}/{len(case_rows)}",
         "wake_success": f"{sum(r['wake_detected'] for r in pos)}/{len(pos)}",
@@ -210,6 +203,17 @@ def main():
         "failed_cases": [c["case_id"] for c in case_rows if not c["pass"]],
     }
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    return summary
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", type=Path, default=ASR / "wake_config.json")
+    ap.add_argument("--manifest", type=Path, required=True)
+    ap.add_argument("--dialogue-root", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    summary = run(args.config, args.manifest, args.dialogue_root, args.out)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 

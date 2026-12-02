@@ -1,6 +1,24 @@
 # B 岗语音识别与端点检测
 
-杨垚（@YaoYang-123456）负责 B 岗。当前入口使用仓库内的 WeNet 模型在 CPU 上识别已有 WAV。主控可以常驻模型、传入音频帧做断句，并把同一段原声交给 C。岗位登记见 [Issue #4](https://github.com/shc00896-sys/mingtu-banxing/issues/4)。
+B 岗入口使用仓库内的 WeNet 模型在 CPU 上识别已有 WAV。主控可以常驻模型、传入音频帧做断句，并把同一段原声交给 C。岗位登记见 [Issue #4](https://github.com/shc00896-sys/mingtu-banxing/issues/4)。
+
+## 树莓派部署与实机测试
+
+实体设备由组长统一操作。组内取得 `mingtu-b-leader-kit.zip` 后，按[组长与 APP 操作手册](pi/LEADER.md)在板端运行一条命令。首轮含环境检查、离线安装、固定回放、四次短录和私下回传；两种环境各 30 条指令可随后完成。
+
+12 月 2 日用同一离线包对照 Windows x64 和本机 QEMU ARM64。20 个合成场景两端均通过，预期唤醒 13/13，近音负例 0/5 误唤醒。30 条领域指令的默认 attention 在安静合成音上错 27/297 字，在 10 dB 数字白噪声下错 198/297 字。两端六种方案逐句转写与评分一致。每轮先唤醒再讲话的正式七轮中，第 2–5 轮顺序完成建单、加水杯、换雨伞和查询；第 1、6、7 轮失败。实机验收须另测现场收音、真实室内噪声、常驻内存和响应时间。
+
+需要重建上板包时，在 Windows 仓库根目录使用 B 的 Python 环境。准备正式 D 的固定工作树和交付时封存的 Huihui 合成输入。`$wake` 指向含 20 个场景的 `manifest.json` 所在目录，`$commands` 指向包含 `quiet`、`noise` 的 `synthetic-huihui` 目录，`$d` 指向正式 D 提交 `a650dd3`。生成这两批合成输入的命令见[电脑端交付说明](evaluation/DELIVERY.md)。构建机会核对唤醒清单、各 WAV 哈希、D 的版本及两份模型的 SHA-256。
+
+```powershell
+$cache = Join-Path $env:TEMP 'mingtu-b-pi-build'
+python -m asr.pi.wheelhouse --out "$cache/wheelhouse" cp311 cp312 cp313 cp314
+python -m pip download --no-deps --only-binary=:all: --dest "$cache/bootstrap" pip==26.3
+python -B -m asr.pi.pack --dialogue "$d" --wake "$wake" --commands "$commands" --pip-wheel "$cache/bootstrap/pip-26.3-py3-none-any.whl" --wheelhouse "$cache/wheelhouse" --out "$cache/kit/mingtu-b-pi.tar.gz"
+python -B -m asr.pi.leader_kit --release "$cache/kit" --abi cp313 --out "$cache/mingtu-b-leader-kit.zip"
+```
+
+构建机需要 Git、带 `packaging` 的 Python 3.11 或更新版本。已有核验过的中间交付目录可直接执行最后一行。默认针对 E 岗记录的 Python 3.13，只随包携带一份 ARM64 依赖；APP、模型、课程资源和回传音频均走组内私传。`release.json` 给出归档大小和哈希。
 
 ## 12 月 1 日正式交付
 
