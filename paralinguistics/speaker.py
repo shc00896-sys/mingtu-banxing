@@ -64,8 +64,63 @@ def _dct_matrix(n_mels, n_mfcc):
 
 
 _FBANK = _mel_filterbank(SAMPLE_RATE, 512, n_mels=26)
+_FBANK80 = _mel_filterbank(SAMPLE_RATE, 512, n_mels=80, f_min=20.0, f_max=7600.0)
 _DCT = _dct_matrix(26, 20)
 _HAMMING = np.hamming(400).astype(np.float32)
+
+
+def extract_fbank80(waveform):
+    """Extract utterance-CMVN 80-dim log-mel Fbank features for WeSpeaker ONNX."""
+    if waveform.size < MIN_SAMPLES or np.ptp(waveform) == 0:
+        return None
+    scaled = waveform * 32768.0
+    emphasized = np.append(scaled[0], scaled[1:] - 0.97 * scaled[:-1])
+    frame_len = 400
+    hop_len = 160
+    if emphasized.size < frame_len:
+        return None
+    num_frames = 1 + (emphasized.size - frame_len) // hop_len
+    indices = np.arange(frame_len)[None, :] + np.arange(num_frames)[:, None] * hop_len
+    frames = emphasized[indices] * _HAMMING[None, :]
+    spectrum = np.fft.rfft(frames, n=512, axis=1)
+    power = np.abs(spectrum) ** 2
+    fbank = np.log(np.maximum(power @ _FBANK80.T, 1e-6)).astype(np.float32)
+    fbank -= fbank.mean(axis=0, keepdims=True)
+    return fbank
+
+
+class OnnxSpeakerEmbedder:
+    """Extract L2-normalized speaker embeddings using a WeSpeaker ONNX model."""
+
+    def __init__(self, model_path, num_threads=1):
+        import onnxruntime as ort
+
+        model_path = Path(model_path)
+        if not model_path.is_file():
+            raise FileNotFoundError(f"Missing speaker ONNX model: {model_path}")
+        if num_threads < 1:
+            raise ValueError("Expected at least one inference thread")
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = num_threads
+        options.inter_op_num_threads = 1
+        ort.disable_telemetry_events()
+        self.session = ort.InferenceSession(
+            str(model_path),
+            sess_options=options,
+            providers=["CPUExecutionProvider"],
+        )
+        self.input_name = self.session.get_inputs()[0].name
+        self.output_name = self.session.get_outputs()[0].name
+
+    def extract(self, waveform):
+        fbank = extract_fbank80(waveform)
+        if fbank is None:
+            return None
+        emb = self.session.run([self.output_name], {self.input_name: fbank[None, :, :]})[0].reshape(-1)
+        norm = float(np.linalg.norm(emb))
+        if norm <= 0.0 or not np.isfinite(norm):
+            return None
+        return (emb / norm).astype(np.float32)
 
 
 def extract_speaker_embedding(waveform):
@@ -111,14 +166,26 @@ def extract_speaker_embedding(waveform):
 class SpeakerRegistry:
     """Manage local enrolled speaker centroids and verify utterances."""
 
-    def __init__(self, registry_path=None):
+    def __init__(self, registry_path=None, model_path=None, num_threads=1):
         self.registry_path = Path(registry_path) if registry_path else None
+        self.embedder = OnnxSpeakerEmbedder(model_path, num_threads=num_threads) if model_path else None
+        self.backend = "onnx" if self.embedder is not None else "mfcc"
         self.speakers = {}
         if self.registry_path and self.registry_path.is_file():
             self.load(self.registry_path)
 
+    def _extract(self, waveform):
+        if self.embedder is not None:
+            return self.embedder.extract(waveform)
+        return extract_speaker_embedding(waveform)
+
     def load(self, path):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
+        saved_backend = data.get("backend", "mfcc")
+        if saved_backend != self.backend:
+            raise ValueError(
+                f"Registry backend mismatch: file uses '{saved_backend}', current configuration uses '{self.backend}'"
+            )
         self.speakers = {}
         for speaker_id, info in data.get("speakers", {}).items():
             vec = np.asarray(info["centroid"], dtype=np.float32)
@@ -132,10 +199,11 @@ class SpeakerRegistry:
             raise ValueError("No registry path specified")
         target.parent.mkdir(parents=True, exist_ok=True)
         payload = {
+            "backend": self.backend,
             "speakers": {
                 speaker_id: {"centroid": vec.tolist()}
                 for speaker_id, vec in sorted(self.speakers.items())
-            }
+            },
         }
         target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -145,7 +213,7 @@ class SpeakerRegistry:
         embeddings = []
         for wav in wavs:
             waveform = read_pcm16_float(wav)
-            emb = extract_speaker_embedding(waveform)
+            emb = self._extract(waveform)
             if emb is None:
                 raise ValueError(f"Audio too short or silent for enrollment: {wav}")
             embeddings.append(emb)
@@ -164,7 +232,7 @@ class SpeakerRegistry:
         if not self.speakers:
             return "unknown", None
         waveform = read_pcm16_float(wav_or_waveform)
-        emb = extract_speaker_embedding(waveform)
+        emb = self._extract(waveform)
         if emb is None:
             return "unknown", None
 
@@ -189,18 +257,27 @@ def main():
     enroll_p = subparsers.add_parser("enroll", help="Enroll a speaker from one or more WAVs")
     enroll_p.add_argument("--registry", required=True, type=Path)
     enroll_p.add_argument("--speaker", required=True)
+    enroll_p.add_argument("--speaker-model", default=None, type=Path)
+    enroll_p.add_argument("--threads", default=1, type=int)
     enroll_p.add_argument("wav", nargs="+", type=Path)
 
     ident_p = subparsers.add_parser("identify", help="Identify speaker for WAV files")
     ident_p.add_argument("--registry", required=True, type=Path)
+    ident_p.add_argument("--speaker-model", default=None, type=Path)
+    ident_p.add_argument("--threads", default=1, type=int)
     ident_p.add_argument("--threshold", default=0.85, type=float)
     ident_p.add_argument("wav", nargs="+", type=Path)
 
     list_p = subparsers.add_parser("list", help="List enrolled speakers")
     list_p.add_argument("--registry", required=True, type=Path)
+    list_p.add_argument("--speaker-model", default=None, type=Path)
 
     args = parser.parse_args()
-    registry = SpeakerRegistry(args.registry)
+    registry = SpeakerRegistry(
+        args.registry,
+        model_path=getattr(args, "speaker_model", None),
+        num_threads=getattr(args, "threads", 1),
+    )
 
     if args.command == "enroll":
         registry.enroll(args.speaker, args.wav)

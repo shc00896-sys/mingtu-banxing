@@ -77,6 +77,22 @@ python -B -m paralinguistics.evaluate --manifest manifest.csv \
 python -B -m unittest paralinguistics.test_perceive -v
 ```
 
+如果本地已下载 WeSpeaker 中文声纹模型 `wespeaker_zh_cnceleb_resnet34.onnx`（25.3 MB），在 `enroll`、`perceive` 和 `evaluate` 命令中加上 `--speaker-model "$runtime_dir/wespeaker_zh_cnceleb_resnet34.onnx"` 即可启用 ONNX 声纹嵌入。
+
+## 12 月 2 日组内真机录音实测与声纹改进对比
+
+使用组长采集的 9 条手机内置麦克风真机录音（16 kHz、单声道、16-bit PCM WAV，3.14–4.16 s）在 Mac（arm64）CPU 单线程下完成实测：
+
+1. **情绪识别（`emotion2vec+ base` FP32，阈值 `0.75`）**：
+   - `calm.wav`（E01，平静「我找不到钥匙了。」）：`neutral`（置信度 `0.99999`，耗时 `332.19 ms`），D 岗触发**普通、正常语速**。
+   - `anxious.wav`（E01，明显焦急「我找不到钥匙了。」）：`sad`（置信度 `0.99984`，耗时 `315.92 ms`）。由于模型 9 类标签不含 `anxious`，焦急语气稳定映射到 `sad`，而 D 岗对 `sad`/`anxious` 均触发**温和措辞 + 慢速播报**，已满足实际交互区分需求。
+2. **声纹识别与访客回退（`S01`、`S02` 各用 2 条登记、1 条独立测试；`S03` 为未登记访客；阈值 `0.85`）**：
+
+| 方案 | `s01_test.wav` (S01) | `s02_test.wav` (S02) | `guest_test.wav` (S03 访客) | 已登记命中 | 访客误认 | 说明 |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| 基线：40 维 MFCC 均值+标准差 | `S01` (0.9237) | `S02` (0.9534) | **`S01` (0.9481)** | 2/2 | **1/1** | 同设备同环境录音信道均值相近，导致访客分数高于真说话人 |
+| **改进：WeSpeaker ResNet34 ONNX** | `S01` (0.8828) | `S02` (0.8660) | **`unknown` (0.6160)** | **2/2** | **0/1** | 正样本与访客间隔达 `0.25`，情绪+声纹联合推理中位耗时 `367.0 ms` |
+
 ## 12 月 1 日电脑端实测
 
 Mac（arm64）、Python 3.14.6、ONNX Runtime 1.32.0、CPU 单线程。FP32 模型约 355.84 MiB，本次加载 270.48 ms。每条预热一次、实测五次，取中位数。文件路径和同一份 WAV 字节的标签及分数一致。

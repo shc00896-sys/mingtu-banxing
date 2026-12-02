@@ -45,6 +45,7 @@ class Emotion2VecPerception:
         emotion_threshold=0.75,
         num_threads=1,
         speaker_registry=None,
+        speaker_model=None,
         speaker_threshold=0.85,
     ):
         if not 0.0 <= emotion_threshold <= 1.0:
@@ -75,7 +76,9 @@ class Emotion2VecPerception:
         if speaker_registry is None or isinstance(speaker_registry, SpeakerRegistry):
             self.speaker_registry = speaker_registry
         else:
-            self.speaker_registry = SpeakerRegistry(speaker_registry)
+            self.speaker_registry = SpeakerRegistry(
+                speaker_registry, model_path=speaker_model, num_threads=num_threads
+            )
 
     def predict(self, wav):
         started = perf_counter()
@@ -115,6 +118,7 @@ def main():
     parser.add_argument("--model-dir", required=True, type=Path)
     parser.add_argument("--emotion-threshold", default=0.75, type=float)
     parser.add_argument("--speaker-registry", default=None, type=Path)
+    parser.add_argument("--speaker-model", default=None, type=Path)
     parser.add_argument("--speaker-threshold", default=0.85, type=float)
     parser.add_argument("--threads", default=1, type=int)
     parser.add_argument("wav", nargs="+", type=Path)
@@ -125,6 +129,7 @@ def main():
             emotion_threshold=args.emotion_threshold,
             num_threads=args.threads,
             speaker_registry=args.speaker_registry,
+            speaker_model=args.speaker_model,
             speaker_threshold=args.speaker_threshold,
         )
     except (OSError, ValueError, RuntimeError) as exc:

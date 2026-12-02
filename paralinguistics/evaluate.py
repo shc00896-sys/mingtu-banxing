@@ -94,6 +94,7 @@ def main():
     parser.add_argument("--model-dir", default=None, type=Path)
     parser.add_argument("--emotion-threshold", default=0.75, type=float)
     parser.add_argument("--speaker-registry", default=None, type=Path)
+    parser.add_argument("--speaker-model", default=None, type=Path)
     parser.add_argument("--speaker-threshold", default=0.85, type=float)
     parser.add_argument("--threads", default=1, type=int)
     parser.add_argument("--output", default=None, type=Path)
@@ -110,10 +111,13 @@ def main():
             emotion_threshold=args.emotion_threshold,
             num_threads=args.threads,
             speaker_registry=args.speaker_registry,
+            speaker_model=args.speaker_model,
             speaker_threshold=args.speaker_threshold,
         )
     else:
-        registry = SpeakerRegistry(args.speaker_registry)
+        registry = SpeakerRegistry(
+            args.speaker_registry, model_path=args.speaker_model, num_threads=args.threads
+        )
 
     rows = load_manifest(args.manifest)
     results, summary = evaluate_rows(
