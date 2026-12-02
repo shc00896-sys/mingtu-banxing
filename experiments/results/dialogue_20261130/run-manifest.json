@@ -1,0 +1,86 @@
+{
+  "measured_at_utc": "2026-11-30T10:43:50.325760+00:00",
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "runs": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "unit-tests.txt"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "dialogue",
+        "dialogue/demo.jsonl"
+      ],
+      "exit_code": 0,
+      "output": "demo-output.jsonl"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "dialogue",
+        "dialogue/integration_demo.jsonl"
+      ],
+      "exit_code": 0,
+      "output": "integration-output.jsonl"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "dialogue.evaluate",
+        "--output",
+        "experiments\\results\\dialogue_20261130\\evaluation.json"
+      ],
+      "exit_code": 0,
+      "output": "evaluation-console.txt",
+      "measured_at_utc": "2026-11-30T10:45:02.783711+00:00"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "dialogue.evaluate",
+        "--cases",
+        "data/faq/challenge.csv",
+        "--output",
+        "experiments\\results\\dialogue_20261130\\challenge.json"
+      ],
+      "exit_code": 0,
+      "output": "challenge-console.txt",
+      "measured_at_utc": "2026-11-30T10:45:03.157746+00:00"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "dialogue.evaluate",
+        "--cases",
+        "data/faq/home_evaluation.csv",
+        "--output",
+        "experiments\\results\\dialogue_20261130\\home.json"
+      ],
+      "exit_code": 0,
+      "output": "home-console.txt",
+      "measured_at_utc": "2026-11-30T10:45:03.524878+00:00"
+    }
+  ]
+}

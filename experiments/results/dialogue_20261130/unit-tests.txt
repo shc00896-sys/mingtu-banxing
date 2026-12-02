@@ -1,0 +1,22 @@
+test_integration_fixture_through_real_module_entrypoint (test_cli.DialogueCliTest.test_integration_fixture_through_real_module_entrypoint) ... ok
+test_malformed_json_reports_line_and_stops_without_traceback (test_cli.DialogueCliTest.test_malformed_json_reports_line_and_stops_without_traceback) ... ok
+test_adapter_validates_input_before_changing_session (test_dialogue.DialogueTest.test_adapter_validates_input_before_changing_session) ... ok
+test_asr_failure_cannot_apply_stale_text_or_replace_last_reply (test_dialogue.DialogueTest.test_asr_failure_cannot_apply_stale_text_or_replace_last_reply) ... ok
+test_checklist_from_creation_to_finish (test_dialogue.DialogueTest.test_checklist_from_creation_to_finish) ... ok
+test_compound_and_negative_edits_do_not_mutate_state (test_dialogue.DialogueTest.test_compound_and_negative_edits_do_not_mutate_state) ... ok
+test_faq_clarifies_ambiguous_and_out_of_scope_questions (test_dialogue.DialogueTest.test_faq_clarifies_ambiguous_and_out_of_scope_questions) ... ok
+test_invalid_edits_leave_checklist_intact (test_dialogue.DialogueTest.test_invalid_edits_leave_checklist_intact) ... ok
+test_low_confidence_unknown_speaker_and_timeout_use_neutral_reply (test_dialogue.DialogueTest.test_low_confidence_unknown_speaker_and_timeout_use_neutral_reply) ... ok
+test_perception_changes_reply_style_without_changing_task (test_dialogue.DialogueTest.test_perception_changes_reply_style_without_changing_task) ... ok
+test_perception_thresholds_and_nonfinite_scores (test_dialogue.DialogueTest.test_perception_thresholds_and_nonfinite_scores) ... ok
+test_remove_item_and_reject_unclear_or_missing_item (test_dialogue.DialogueTest.test_remove_item_and_reject_unclear_or_missing_item) ... ok
+test_repeat_preserves_last_effective_reply_and_rate (test_dialogue.DialogueTest.test_repeat_preserves_last_effective_reply_and_rate) ... ok
+test_repeat_retains_emotion_rate_until_user_overrides_it (test_dialogue.DialogueTest.test_repeat_retains_emotion_rate_until_user_overrides_it) ... ok
+test_reset_releases_only_the_target_session (test_dialogue.DialogueTest.test_reset_releases_only_the_target_session) ... ok
+test_sessions_have_independent_lists_replies_and_rates (test_dialogue.DialogueTest.test_sessions_have_independent_lists_replies_and_rates) ... ok
+test_top_faq_match_on_reworded_questions (test_dialogue.DialogueTest.test_top_faq_match_on_reworded_questions) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.299s
+
+OK

@@ -1,0 +1,629 @@
+{
+  "measured_at_utc": "2026-11-30T10:45:02.640460+00:00",
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "scope": "人工文本开发集；非独立盲测、真实 ASR 或树莓派测量",
+  "algorithm": "scope_filter_then_candidate_vocabulary_tf_idf_v2",
+  "minimum_score": 0.27,
+  "minimum_margin": 0.035,
+  "hash_normalization": "UTF-8 without BOM; universal newlines normalized to LF",
+  "implementation_sha256": "dd67fbcd962a6bd934f63b4b4676b3352cc4a348198324108fdaa59ff4732729",
+  "inputs": {
+    "faq": {
+      "file": "QA.csv",
+      "sha256": "262535855ebde74f22ac23a4cc6ab199dd364f10f25371ff353223964f245f8d"
+    },
+    "cases": {
+      "file": "evaluation.csv",
+      "sha256": "16fb87d3262e89f20be95b90689e2390cd81ca4b27ce172900866203ab35eb67"
+    },
+    "dictionary": {
+      "file": "domain_terms.csv",
+      "sha256": "4133eb0e3acecb787deee59fceaf02d193a37fbfd2c14180ddb661aff0a2c8ae"
+    }
+  },
+  "baseline": {
+    "top1_hits": 30,
+    "positive_count": 30,
+    "rejected": 12,
+    "negative_count": 12,
+    "cases": [
+      {
+        "query": "我打算坐火车，需要特别协助，怎么申请铁路重点旅客服务",
+        "expected_id": "rail-assistance-book",
+        "actual_id": "rail-assistance-book",
+        "score": 0.720317,
+        "correct": true
+      },
+      {
+        "query": "带导盲狗搭高铁过安检，需要出示哪些证件",
+        "expected_id": "rail-guide-dog",
+        "actual_id": "rail-guide-dog",
+        "score": 0.779693,
+        "correct": true
+      },
+      {
+        "query": "在高铁站受伤走不动，站里有轮椅吗",
+        "expected_id": "rail-wheelchair",
+        "actual_id": "rail-wheelchair",
+        "score": 0.695066,
+        "correct": true
+      },
+      {
+        "query": "我到北京乘地铁，能上哪儿预约北京地铁爱心帮扶",
+        "expected_id": "beijing-metro-assistance",
+        "actual_id": "beijing-metro-assistance",
+        "score": 0.647248,
+        "correct": true
+      },
+      {
+        "query": "北京公交哪些车有低地板，我在哪里能查",
+        "expected_id": "beijing-bus-accessibility",
+        "actual_id": "beijing-bus-accessibility",
+        "score": 0.581863,
+        "correct": true
+      },
+      {
+        "query": "在苹果手机上想启用屏幕朗读，旁白的开关在哪",
+        "expected_id": "iphone-voiceover",
+        "actual_id": "iphone-voiceover",
+        "score": 0.75374,
+        "correct": true
+      },
+      {
+        "query": "想让 iPhone 放大器把包装标签的字念出来",
+        "expected_id": "iphone-magnifier-text",
+        "actual_id": "iphone-magnifier-text",
+        "score": 0.494381,
+        "correct": true
+      },
+      {
+        "query": "苹果手机朗读全屏时，要从哪里用手指往下滑",
+        "expected_id": "iphone-speak-screen",
+        "actual_id": "iphone-speak-screen",
+        "score": 0.437171,
+        "correct": true
+      },
+      {
+        "query": "苹果手机旁白讲太快了，语速能调到慢一些吗",
+        "expected_id": "iphone-voiceover-rate",
+        "actual_id": "iphone-voiceover-rate",
+        "score": 0.666575,
+        "correct": true
+      },
+      {
+        "query": "我要打开安卓手机的 TalkBack，从哪里打开",
+        "expected_id": "android-talkback",
+        "actual_id": "android-talkback",
+        "score": 0.624916,
+        "correct": true
+      },
+      {
+        "query": "坐铁路火车的重点帮扶预约最晚要提前几个小时",
+        "expected_id": "rail-assistance-deadline",
+        "actual_id": "rail-assistance-deadline",
+        "score": 0.598713,
+        "correct": true
+      },
+      {
+        "query": "高铁的重点旅客申请通过后，进站后在哪个点碰头",
+        "expected_id": "rail-assistance-meet",
+        "actual_id": "rail-assistance-meet",
+        "score": 0.405581,
+        "correct": true
+      },
+      {
+        "query": "铁路12306的重点旅客预约临时不用了，可以撤回吗",
+        "expected_id": "rail-assistance-cancel",
+        "actual_id": "rail-assistance-cancel",
+        "score": 0.61777,
+        "correct": true
+      },
+      {
+        "query": "我申请了铁路重点旅客服务，乘车时能提供什么帮助",
+        "expected_id": "rail-assistance-services",
+        "actual_id": "rail-assistance-services",
+        "score": 0.833725,
+        "correct": true
+      },
+      {
+        "query": "带导盲狗搭高铁，进站要戴导盲鞍和系牵引绳吗",
+        "expected_id": "rail-guide-dog-equipment",
+        "actual_id": "rail-guide-dog-equipment",
+        "score": 0.490808,
+        "correct": true
+      },
+      {
+        "query": "下车才发现包忘在列车上，铁路12306有没有招领信息",
+        "expected_id": "rail-lost-item",
+        "actual_id": "rail-lost-item",
+        "score": 0.440079,
+        "correct": true
+      },
+      {
+        "query": "坐北京公交前怎么知道车上人多不多",
+        "expected_id": "beijing-bus-crowd",
+        "actual_id": "beijing-bus-crowd",
+        "score": 0.570549,
+        "correct": true
+      },
+      {
+        "query": "iPhone 的旁白读到按钮后，怎样点开选中的项目",
+        "expected_id": "iphone-voiceover-activate",
+        "actual_id": "iphone-voiceover-activate",
+        "score": 0.653691,
+        "correct": true
+      },
+      {
+        "query": "我还不熟悉 iPhone 旁白，手机里哪里能试手势",
+        "expected_id": "iphone-voiceover-practice",
+        "actual_id": "iphone-voiceover-practice",
+        "score": 0.583472,
+        "correct": true
+      },
+      {
+        "query": "旁白还在读，想让苹果手机屏幕变黑，怎么操作幕帘屏",
+        "expected_id": "iphone-voiceover-curtain",
+        "actual_id": "iphone-voiceover-curtain",
+        "score": 0.630572,
+        "correct": true
+      },
+      {
+        "query": "苹果手机的侧边按钮三击要怎么设成无障碍快捷键",
+        "expected_id": "iphone-accessibility-shortcut",
+        "actual_id": "iphone-accessibility-shortcut",
+        "score": 0.613461,
+        "correct": true
+      },
+      {
+        "query": "苹果手机字看不清，去哪里把字号调大一点",
+        "expected_id": "iphone-large-text",
+        "actual_id": "iphone-large-text",
+        "score": 0.646978,
+        "correct": true
+      },
+      {
+        "query": "iPhone 上文字背景看着太接近，怎样提高对比度",
+        "expected_id": "iphone-increase-contrast",
+        "actual_id": "iphone-increase-contrast",
+        "score": 0.513415,
+        "correct": true
+      },
+      {
+        "query": "我误开了安卓 TalkBack，要进哪个设置关掉",
+        "expected_id": "android-talkback-off",
+        "actual_id": "android-talkback-off",
+        "score": 0.618546,
+        "correct": true
+      },
+      {
+        "query": "TalkBack 打开后页面没法单指向上滑，应该怎么滚动",
+        "expected_id": "android-talkback-scroll",
+        "actual_id": "android-talkback-scroll",
+        "score": 0.477329,
+        "correct": true
+      },
+      {
+        "query": "在 TalkBack 里已经选中一个开关，怎样把它按下",
+        "expected_id": "android-talkback-activate",
+        "actual_id": "android-talkback-activate",
+        "score": 0.517964,
+        "correct": true
+      },
+      {
+        "query": "手边有一页打印纸，想用 Lookout 读出整页内容",
+        "expected_id": "android-lookout-document",
+        "actual_id": "android-lookout-document",
+        "score": 0.492842,
+        "correct": true
+      },
+      {
+        "query": "想让 Lookout 念旁边一行短字，应该用文字模式吗",
+        "expected_id": "android-lookout-text",
+        "actual_id": "android-lookout-text",
+        "score": 0.593239,
+        "correct": true
+      },
+      {
+        "query": "用电脑键盘开 Windows 讲述人，该按哪几个键",
+        "expected_id": "windows-narrator",
+        "actual_id": "windows-narrator",
+        "score": 0.72053,
+        "correct": true
+      },
+      {
+        "query": "电脑屏幕太小，Win 的放大镜快捷键是哪一个",
+        "expected_id": "windows-magnifier",
+        "actual_id": "windows-magnifier",
+        "score": 0.733827,
+        "correct": true
+      },
+      {
+        "query": "北京地铁几点停运",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "上海地铁怎样预约无障碍爱心服务",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "广州公交如何查询低地板车辆",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "公交上丢了手机怎么办",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "12306改签车票需要多少钱",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "高铁允许带宠物猫吗",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "苹果手机怎么关闭旁白",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "iPhone 放大器怎么调亮",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "安卓手机怎样更新系统",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "TalkBack 读出来的声音怎么调大",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "Windows 放大镜怎么调整透明度",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "现在天气怎么样",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      }
+    ]
+  },
+  "with_dictionary": {
+    "top1_hits": 30,
+    "positive_count": 30,
+    "rejected": 12,
+    "negative_count": 12,
+    "cases": [
+      {
+        "query": "我打算坐火车，需要特别协助，怎么申请铁路重点旅客服务",
+        "expected_id": "rail-assistance-book",
+        "actual_id": "rail-assistance-book",
+        "score": 0.774289,
+        "correct": true
+      },
+      {
+        "query": "带导盲狗搭高铁过安检，需要出示哪些证件",
+        "expected_id": "rail-guide-dog",
+        "actual_id": "rail-guide-dog",
+        "score": 0.856263,
+        "correct": true
+      },
+      {
+        "query": "在高铁站受伤走不动，站里有轮椅吗",
+        "expected_id": "rail-wheelchair",
+        "actual_id": "rail-wheelchair",
+        "score": 0.758941,
+        "correct": true
+      },
+      {
+        "query": "我到北京乘地铁，能上哪儿预约北京地铁爱心帮扶",
+        "expected_id": "beijing-metro-assistance",
+        "actual_id": "beijing-metro-assistance",
+        "score": 0.719364,
+        "correct": true
+      },
+      {
+        "query": "北京公交哪些车有低地板，我在哪里能查",
+        "expected_id": "beijing-bus-accessibility",
+        "actual_id": "beijing-bus-accessibility",
+        "score": 0.744568,
+        "correct": true
+      },
+      {
+        "query": "在苹果手机上想启用屏幕朗读，旁白的开关在哪",
+        "expected_id": "iphone-voiceover",
+        "actual_id": "iphone-voiceover",
+        "score": 0.714227,
+        "correct": true
+      },
+      {
+        "query": "想让 iPhone 放大器把包装标签的字念出来",
+        "expected_id": "iphone-magnifier-text",
+        "actual_id": "iphone-magnifier-text",
+        "score": 0.560513,
+        "correct": true
+      },
+      {
+        "query": "苹果手机朗读全屏时，要从哪里用手指往下滑",
+        "expected_id": "iphone-speak-screen",
+        "actual_id": "iphone-speak-screen",
+        "score": 0.643128,
+        "correct": true
+      },
+      {
+        "query": "苹果手机旁白讲太快了，语速能调到慢一些吗",
+        "expected_id": "iphone-voiceover-rate",
+        "actual_id": "iphone-voiceover-rate",
+        "score": 0.614593,
+        "correct": true
+      },
+      {
+        "query": "我要打开安卓手机的 TalkBack，从哪里打开",
+        "expected_id": "android-talkback",
+        "actual_id": "android-talkback",
+        "score": 0.551661,
+        "correct": true
+      },
+      {
+        "query": "坐铁路火车的重点帮扶预约最晚要提前几个小时",
+        "expected_id": "rail-assistance-deadline",
+        "actual_id": "rail-assistance-deadline",
+        "score": 0.71856,
+        "correct": true
+      },
+      {
+        "query": "高铁的重点旅客申请通过后，进站后在哪个点碰头",
+        "expected_id": "rail-assistance-meet",
+        "actual_id": "rail-assistance-meet",
+        "score": 0.484295,
+        "correct": true
+      },
+      {
+        "query": "铁路12306的重点旅客预约临时不用了，可以撤回吗",
+        "expected_id": "rail-assistance-cancel",
+        "actual_id": "rail-assistance-cancel",
+        "score": 0.74079,
+        "correct": true
+      },
+      {
+        "query": "我申请了铁路重点旅客服务，乘车时能提供什么帮助",
+        "expected_id": "rail-assistance-services",
+        "actual_id": "rail-assistance-services",
+        "score": 0.899278,
+        "correct": true
+      },
+      {
+        "query": "带导盲狗搭高铁，进站要戴导盲鞍和系牵引绳吗",
+        "expected_id": "rail-guide-dog-equipment",
+        "actual_id": "rail-guide-dog-equipment",
+        "score": 0.538847,
+        "correct": true
+      },
+      {
+        "query": "下车才发现包忘在列车上，铁路12306有没有招领信息",
+        "expected_id": "rail-lost-item",
+        "actual_id": "rail-lost-item",
+        "score": 0.628077,
+        "correct": true
+      },
+      {
+        "query": "坐北京公交前怎么知道车上人多不多",
+        "expected_id": "beijing-bus-crowd",
+        "actual_id": "beijing-bus-crowd",
+        "score": 0.822272,
+        "correct": true
+      },
+      {
+        "query": "iPhone 的旁白读到按钮后，怎样点开选中的项目",
+        "expected_id": "iphone-voiceover-activate",
+        "actual_id": "iphone-voiceover-activate",
+        "score": 0.657097,
+        "correct": true
+      },
+      {
+        "query": "我还不熟悉 iPhone 旁白，手机里哪里能试手势",
+        "expected_id": "iphone-voiceover-practice",
+        "actual_id": "iphone-voiceover-practice",
+        "score": 0.802216,
+        "correct": true
+      },
+      {
+        "query": "旁白还在读，想让苹果手机屏幕变黑，怎么操作幕帘屏",
+        "expected_id": "iphone-voiceover-curtain",
+        "actual_id": "iphone-voiceover-curtain",
+        "score": 0.626801,
+        "correct": true
+      },
+      {
+        "query": "苹果手机的侧边按钮三击要怎么设成无障碍快捷键",
+        "expected_id": "iphone-accessibility-shortcut",
+        "actual_id": "iphone-accessibility-shortcut",
+        "score": 0.735213,
+        "correct": true
+      },
+      {
+        "query": "苹果手机字看不清，去哪里把字号调大一点",
+        "expected_id": "iphone-large-text",
+        "actual_id": "iphone-large-text",
+        "score": 0.710376,
+        "correct": true
+      },
+      {
+        "query": "iPhone 上文字背景看着太接近，怎样提高对比度",
+        "expected_id": "iphone-increase-contrast",
+        "actual_id": "iphone-increase-contrast",
+        "score": 0.51614,
+        "correct": true
+      },
+      {
+        "query": "我误开了安卓 TalkBack，要进哪个设置关掉",
+        "expected_id": "android-talkback-off",
+        "actual_id": "android-talkback-off",
+        "score": 0.681807,
+        "correct": true
+      },
+      {
+        "query": "TalkBack 打开后页面没法单指向上滑，应该怎么滚动",
+        "expected_id": "android-talkback-scroll",
+        "actual_id": "android-talkback-scroll",
+        "score": 0.549455,
+        "correct": true
+      },
+      {
+        "query": "在 TalkBack 里已经选中一个开关，怎样把它按下",
+        "expected_id": "android-talkback-activate",
+        "actual_id": "android-talkback-activate",
+        "score": 0.519828,
+        "correct": true
+      },
+      {
+        "query": "手边有一页打印纸，想用 Lookout 读出整页内容",
+        "expected_id": "android-lookout-document",
+        "actual_id": "android-lookout-document",
+        "score": 0.494126,
+        "correct": true
+      },
+      {
+        "query": "想让 Lookout 念旁边一行短字，应该用文字模式吗",
+        "expected_id": "android-lookout-text",
+        "actual_id": "android-lookout-text",
+        "score": 0.619,
+        "correct": true
+      },
+      {
+        "query": "用电脑键盘开 Windows 讲述人，该按哪几个键",
+        "expected_id": "windows-narrator",
+        "actual_id": "windows-narrator",
+        "score": 0.71701,
+        "correct": true
+      },
+      {
+        "query": "电脑屏幕太小，Win 的放大镜快捷键是哪一个",
+        "expected_id": "windows-magnifier",
+        "actual_id": "windows-magnifier",
+        "score": 0.768801,
+        "correct": true
+      },
+      {
+        "query": "北京地铁几点停运",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "上海地铁怎样预约无障碍爱心服务",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "广州公交如何查询低地板车辆",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "公交上丢了手机怎么办",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "12306改签车票需要多少钱",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "高铁允许带宠物猫吗",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "苹果手机怎么关闭旁白",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "iPhone 放大器怎么调亮",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "安卓手机怎样更新系统",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "TalkBack 读出来的声音怎么调大",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "Windows 放大镜怎么调整透明度",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      },
+      {
+        "query": "现在天气怎么样",
+        "expected_id": null,
+        "actual_id": null,
+        "score": 0.0,
+        "correct": true
+      }
+    ]
+  }
+}
