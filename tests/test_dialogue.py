@@ -47,6 +47,35 @@ class DialogueTest(unittest.TestCase):
         self.assertEqual(normal["speech_rate"], "normal")
         self.assertEqual(self.say("停止播报")["action"], "stop")
 
+    def test_spoken_playback_alternatives_preserve_the_previous_reply(self):
+        self.say("创建出门清单")
+        self.say("把水杯也加上")
+        expected = self.say("清单里有什么")["reply_text"]
+        for command in ("请用慢速再说一次", "请放慢语速再说一遍", "请用慢速重新播放"):
+            with self.subTest(command=command):
+                result = self.say(command)
+                self.assertEqual(result["action"], "repeat")
+                self.assertEqual(result["speech_rate"], "slow")
+                self.assertEqual(result["repeat_text"], expected)
+                self.assertEqual(result["checklist"], ["水杯"])
+        self.say("恢复正常语速")
+        self.assertEqual(self.say("请放慢语速")["action"], "set_rate")
+        repeat = self.say("请再说一次")
+        self.assertEqual(repeat["repeat_text"], expected)
+        self.assertEqual(repeat["speech_rate"], "slow")
+
+    def test_playback_questions_and_negations_do_not_trigger_controls(self):
+        self.say("创建出门清单")
+        for utterance in (
+            "不要放慢语速重新播放", "怎么放慢语速重新播放",
+            "我能放慢语速重新播放吗", "请不要放慢语速重新播放",
+        ):
+            with self.subTest(utterance=utterance):
+                result = self.say(utterance)
+                self.assertIsNone(result["action"])
+                self.assertEqual(result["speech_rate"], "normal")
+                self.assertEqual(result["checklist"], [])
+
     def test_sessions_have_independent_lists_replies_and_rates(self):
         self.say("建出门清单", "first")
         self.say("添加水杯", "first")

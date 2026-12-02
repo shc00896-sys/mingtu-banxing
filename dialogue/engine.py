@@ -18,20 +18,19 @@ _ADD = re.compile(
     r"|(?:把|将)(?P<suffix>.+?)(?:也)?(?:加上|加进去|加到(?:出门)?清单(?:里)?))"
 )
 _REPLACE = re.compile(r"(?:请|帮我)?(?:把|将)(?P<old>.+?)(?:换成|改成)(?P<new>.+)")
+_SLOW_COMMANDS = ("慢一点", "慢点", "说慢一点", "放慢语速", "用慢速")
+_NORMAL_COMMANDS = ("正常语速", "恢复正常语速")
+_REPEAT_COMMANDS = ("再读一遍", "重读", "再说一遍", "再说一次", "重新播放")
 _PLAYBACK = {
-    "慢一点": "slow",
-    "慢点": "slow",
-    "说慢一点": "slow",
-    "正常语速": "normal",
-    "恢复正常语速": "normal",
-    "再读一遍": "repeat",
-    "重读": "repeat",
-    "再说一遍": "repeat",
+    **dict.fromkeys(_SLOW_COMMANDS, "slow"),
+    **dict.fromkeys(_NORMAL_COMMANDS, "normal"),
+    **dict.fromkeys(_REPEAT_COMMANDS, "repeat"),
     "停止播报": "stop",
     "别读了": "stop",
 }
 _RATE_AND_REPEAT = re.compile(
-    r"(慢一点|慢点|说慢一点|正常语速|恢复正常语速)[,;、]*(再读一遍|重读|再说一遍)"
+    "(" + "|".join(_SLOW_COMMANDS + _NORMAL_COMMANDS)
+    + r")[,;、]*(" + "|".join(_REPEAT_COMMANDS) + ")"
 )
 _AMBIGUOUS_ITEMS = {"它", "那个", "这个", "东西", "物品"}
 _GENTLE_EMOTIONS = {"anxious", "fear", "fearful", "sad", "angry", "frustrated", "紧张", "焦虑", "害怕", "难过", "生气", "沮丧"}
@@ -142,6 +141,7 @@ class DialogueEngine:
         )
 
     def _playback(self, session: Session, text: str) -> dict | None:
+        text = text.removeprefix("请")
         combined = _RATE_AND_REPEAT.fullmatch(text)
         phrases = combined.groups() if combined else re.split(r"[,;、]+", text)
         actions = [_PLAYBACK.get(phrase) for phrase in phrases]
