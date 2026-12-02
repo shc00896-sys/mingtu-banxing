@@ -51,7 +51,31 @@ reply = dialogue.handle_request({
 - `predict(wav)` 接收本机路径或完整 WAV 字节。每次返回一份结果，可直接放进 D 的 `perception`。
 - `emotion` 使用英文标签，如 `neutral`、`sad`、`angry`、`fearful`。低于暂定阈值 0.75 或模型输出 `other`、`<unk>` 时，向 D 返回 `unknown`。阈值可用 `--emotion-threshold` 调整，联调时和 D 保持一致。
 - `emotion_confidence` 是模型最高类别的原始 softmax 分数，尚未在组内数据上校准。`model_emotion` 保留阈值处理前的类别供排查。空录音、数字静音、恒定音频或不足 200 ms 的录音直接返回 `unknown`，分数为 `null`。格式不符或文件损坏会报错。
-- `speaker` 为 `unknown`，`speaker_confidence` 为 `null`。`latency_ms` 包含读取 WAV 和执行推理，模型加载另计。[D 岗接口版本](https://github.com/shc00896-sys/mingtu-banxing/blob/58deb80c2de5cd03f04cee718855a7f3a252bdcc/dialogue/README.md#c-岗感知字段)
+- `speaker` 与 `speaker_confidence`：未传入 `--speaker-registry` 时固定返回 `"unknown"` 与 `null`；传入本地声纹库后，`Emotion2VecPerception` 会同步做说话人比对（默认阈值 `0.85`，与 D 岗 `speaker_threshold` 对齐），低于阈值时回退为 `"unknown"`。`latency_ms` 包含读取 WAV 和执行推理，模型加载另计。[D 岗接口版本](https://github.com/shc00896-sys/mingtu-banxing/blob/58deb80c2de5cd03f04cee718855a7f3a252bdcc/dialogue/README.md#c-岗感知字段)
+
+## 声纹登记、批量评估与单元测试
+
+新增 `paralinguistics/speaker.py`（纯 `numpy` 40 维 MFCC 均值+标准差声纹基线，无额外权重依赖），声纹模板仅保存在本地 JSON 文件中：
+
+```bash
+# 1. 登记两位组员（支持传入多条 WAV 计算均值模板）
+python -B -m paralinguistics.speaker enroll --registry ../mingtu-c-model/speakers.json --speaker S01 s01_enroll1.wav s01_enroll2.wav
+python -B -m paralinguistics.speaker enroll --registry ../mingtu-c-model/speakers.json --speaker S02 s02_enroll1.wav
+
+# 2. 单独测试说话人识别与访客回退
+python -B -m paralinguistics.speaker identify --registry ../mingtu-c-model/speakers.json --threshold 0.85 test_guest.wav
+
+# 3. 情绪 + 声纹联合推理
+python -B -m paralinguistics.perceive --model-dir "$runtime_dir" \
+  --speaker-registry ../mingtu-c-model/speakers.json --speaker-threshold 0.85 test.wav
+
+# 4. 批量评估（CSV/JSONL 含 wav, expected_emotion, expected_speaker）
+python -B -m paralinguistics.evaluate --manifest manifest.csv \
+  --model-dir "$runtime_dir" --speaker-registry ../mingtu-c-model/speakers.json
+
+# 5. 运行离线单元测试
+python -B -m unittest paralinguistics.test_perceive -v
+```
 
 ## 12 月 1 日电脑端实测
 

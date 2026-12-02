@@ -10,6 +10,8 @@ import wave
 import numpy as np
 import onnxruntime as ort
 
+from paralinguistics.speaker import SpeakerRegistry
+
 
 SAMPLE_RATE = 16000
 MIN_SAMPLES = SAMPLE_RATE // 5
@@ -37,9 +39,18 @@ def read_waveform(wav):
 class Emotion2VecPerception:
     """Load once, then return a perception dictionary for each utterance."""
 
-    def __init__(self, model_dir, emotion_threshold=0.75, num_threads=1):
+    def __init__(
+        self,
+        model_dir,
+        emotion_threshold=0.75,
+        num_threads=1,
+        speaker_registry=None,
+        speaker_threshold=0.85,
+    ):
         if not 0.0 <= emotion_threshold <= 1.0:
             raise ValueError("Emotion threshold must be between 0 and 1")
+        if not 0.0 <= speaker_threshold <= 1.0:
+            raise ValueError("Speaker threshold must be between 0 and 1")
         if num_threads < 1:
             raise ValueError("Expected at least one inference thread")
         model_dir = Path(model_dir)
@@ -60,6 +71,11 @@ class Emotion2VecPerception:
         self.input_name = self.session.get_inputs()[0].name
         self.output_name = self.session.get_outputs()[0].name
         self.emotion_threshold = emotion_threshold
+        self.speaker_threshold = speaker_threshold
+        if speaker_registry is None or isinstance(speaker_registry, SpeakerRegistry):
+            self.speaker_registry = speaker_registry
+        else:
+            self.speaker_registry = SpeakerRegistry(speaker_registry)
 
     def predict(self, wav):
         started = perf_counter()
@@ -67,6 +83,8 @@ class Emotion2VecPerception:
         emotion = "unknown"
         model_emotion = None
         score = None
+        speaker = "unknown"
+        speaker_confidence = None
         if waveform.size >= MIN_SAMPLES and np.ptp(waveform) > 0:
             scores = self.session.run(
                 [self.output_name], {self.input_name: waveform[None, :]}
@@ -78,11 +96,15 @@ class Emotion2VecPerception:
             score = float(scores[index])
             if score >= self.emotion_threshold and model_emotion not in {"other", "<unk>"}:
                 emotion = model_emotion
+            if self.speaker_registry is not None:
+                speaker, speaker_confidence = self.speaker_registry.identify(
+                    waveform, threshold=self.speaker_threshold
+                )
         return {
             "emotion": emotion,
             "emotion_confidence": score,
-            "speaker": "unknown",
-            "speaker_confidence": None,
+            "speaker": speaker,
+            "speaker_confidence": speaker_confidence,
             "model_emotion": model_emotion,
             "latency_ms": round((perf_counter() - started) * 1000, 2),
         }
@@ -92,12 +114,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", required=True, type=Path)
     parser.add_argument("--emotion-threshold", default=0.75, type=float)
+    parser.add_argument("--speaker-registry", default=None, type=Path)
+    parser.add_argument("--speaker-threshold", default=0.85, type=float)
     parser.add_argument("--threads", default=1, type=int)
     parser.add_argument("wav", nargs="+", type=Path)
     args = parser.parse_args()
     try:
         detector = Emotion2VecPerception(
-            args.model_dir, emotion_threshold=args.emotion_threshold, num_threads=args.threads
+            args.model_dir,
+            emotion_threshold=args.emotion_threshold,
+            num_threads=args.threads,
+            speaker_registry=args.speaker_registry,
+            speaker_threshold=args.speaker_threshold,
         )
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, f"{exc}\n")
