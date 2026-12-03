@@ -2,6 +2,8 @@
 
 兰书恒（@lanshuheng9-oss）认领 E，见 [Issue #6](https://github.com/shc00896-sys/mingtu-banxing/issues/6)。D 的已有交付归原负责人；本分支不继续修改 D 的模块。
 
+最新进展：2026-12-03 已收到真实树莓派 ARM32 原生 Piper 的 17 段结果，全部完整；15 条合成耗时约 2.36–12.77 秒，现场反馈两档自然、慢速合适，两条诊断未听到杂音或截断。板端合成与两档试听已完成，正式 15 条复述和主控完整链路仍待测。见 [Piper 板端记录](../experiments/results/tts_pi_piper_20261203/README.md)。
+
 ## 先运行桌面轻量后备
 
 Python 3.10+，Windows 安装有启用的简体中文系统语音即可，无需第三方 Python 包。从仓库根目录运行：
@@ -128,7 +130,7 @@ sh scripts/check_tts_armhf.sh output/pi-piper-armhf-01
 
 下载器固定运行包 SHA-256，核验后才解压；不运行下载包内的安装脚本，保留其相对库链接和随包资料。只写指定的项目目录，不安装系统库。已有非空运行包输出会拒绝覆盖；模型已有且哈希正确时可复用。再次测试换用 `output/pi-piper-armhf-02` 等新结果名。
 
-设备脚本记录环境，生成 2 条诊断与 15 条对照，保存日志并打包成 `output/pi-piper-armhf-01.tar.gz`；失败也保留可回传的结果。成功后还需现场播放 `check/audio/normal.wav`、`slow.wav`。这条路线已经通过本机 Linux x86_64 的真实 CLI/脚本验证，以及 QEMU 执行 ARM32 程序的两档文件验证；仍未在该树莓派推理，模拟耗时不作板端性能。
+设备脚本记录环境，生成 2 条诊断与 15 条对照，保存日志并打包成 `output/pi-piper-armhf-01.tar.gz`；失败也保留可回传的结果。2026-12-03 这条路线已在该树莓派实际生成 17 段有效文件，并返回正常/慢速的现场试听反馈；见 [原生板端记录](../experiments/results/tts_pi_piper_20261203/README.md)。先前 Linux x86_64 与 QEMU 结果继续单独保留，模拟耗时不作板端性能。
 
 ```python
 engine = SpeechSynthesizer("output/native", backend="piper-cli",
@@ -147,6 +149,25 @@ sh scripts/run_tts_pi.sh --check --pcm-gain 0.75 --output output/pi-espeak-gain0
 ```
 
 新实现对原 Pi 文件的处理与之前试听的 05 文件逐字节一致。这支持按回传意见提供该配置，不证明已定位或消除杂音，也不把新处理耗时套入旧板端结果。
+
+## 可选分段缓存
+
+板端 Piper 已可用，但长句首次请求约需 9–13 秒。`cache_size=16` 或 `--cache-size 16` 可在同一固定后端实例内复用已经合成的相同文字、相同语速的原始分段；默认 0 关闭。保留原来的串行调用方式，正常/慢速分开缓存，每次仍返回新的音频路径、turn_id 和本次 `tts_ms`。新文本、另一档语速或已淘汰的段仍需合成。
+
+```python
+engine = SpeechSynthesizer("output/native", backend="piper-cli",
+    executable="output/piper-armhf/piper/piper",
+    model_path="output/piper-model/zh_CN-huayan-medium.onnx",
+    pcm_gain=0.75, cache_size=16)
+```
+
+缓存只保留校验通过的 WAV 字节，条目数可设为 0–128，音频字节总量最多 8 MiB，另有少量元数据；内存随实例释放，不依赖 A 是否移动返回的 WAV。音频在缓存后才按本次分段加入静音并处理电平。同一请求内重复段共享一次生成，混合命中时只把缺失段交给后端。成功结果记录 `cache_hits/cache_misses/cache_storage_bytes` 和段级 `cache_origin`；命中不沿用旧的模型加载/子进程耗时。
+
+桌面 Linux 原生程序的 5 次实际文件请求验证了重复正常/慢速音频哈希一致、三次重复均命中。该对照不是新的树莓派性能测量，不加速首次出现的长句，也不代表原生模型跨请求常驻。接入时可按需在板端检查：
+
+```sh
+python3 -B -m tts.probe_cache --backend piper-cli --piper-executable output/piper-armhf/piper/piper --piper-model output/piper-model/zh_CN-huayan-medium.onnx --pcm-gain 0.75 --cache-size 16 --output output/pi-piper-cache-01
+```
 
 ## 课程 Tacotron 2 CPU 兼容基线
 
@@ -183,7 +204,9 @@ python -B -m tts.score_listening output/listening-new/public/form-01.csv --answe
 
 只分享 `public-listening.zip`；`private/` 的条件映射和答案由测试者保留。音频使用 C001 等匿名文件名，三份表单的播放顺序不同；表单份数不是实际参与人数。未填写行不会被计为答错或被计入人数，部分填写且缺少清晰度的行会报错。未听出目标项时可留空 `heard_items`，但仍填写清晰度。语速本身可察觉，同文重复也有学习效应，因此不能把匿名文件名当作严格双盲或无偏研究。
 
-初始记录见 [实验与交接说明](../experiments/results/tts_20261201/README.md)，最新结果见 [12 月 3 日回传与适配](../experiments/results/tts_feedback_20261203/README.md)。
+新材料的表单与私有映射自动带 `study_id`，取自源结果文件哈希。评分会拒绝混用不同批次的表；旧版无此字段的表和对应旧映射仍可一起评分。当前正式 Piper 材料由最新真实树莓派 15 条音频生成，材料编号为 `tts-6e8e8a474d4faa08`，仍是空表。此前 eSpeak 和同句试听作为独立阶段保留。
+
+初始记录见 [实验与交接说明](../experiments/results/tts_20261201/README.md)，最新结果见 [Piper 树莓派实测](../experiments/results/tts_pi_piper_20261203/README.md)。
 
 固定提示可复跑 `python -B -m tts.build_prompts --backend sapi --output output/prompts`；树莓派可运行 `sh scripts/run_tts_pi.sh tts/data/demo.jsonl`。SAPI 在一次请求内复用语音对象处理各段，逐段 `synthesis_ms` 不包含共享进程的启动时间，完整请求耗时见 `tts_ms`。
 

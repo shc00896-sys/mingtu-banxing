@@ -19,6 +19,8 @@ def build_packet(results: Path, output: Path, *, forms: int = 3, seed: int = 202
         raise ValueError("listening output must be a new or empty directory")
     source = results.resolve().parent
     report = json.loads(results.read_text(encoding="utf-8"))
+    source_hash = hashlib.sha256(results.read_bytes()).hexdigest()
+    study_id = "tts-" + source_hash[:16]
     runs = report["runs"]
     if not runs or any(x.get("status") != "ok" for x in runs):
         raise ValueError("all source synthesis runs must be successful")
@@ -44,10 +46,10 @@ def build_packet(results: Path, output: Path, *, forms: int = 3, seed: int = 202
     for number, run in enumerate(order, 1):
         clip_id = f"C{number:03}"
         shutil.copyfile(source / run["audio"], public / "clips" / (clip_id + ".wav"))
-        records.append({"clip_id": clip_id, "case_id": run["case_id"],
+        records.append({"study_id": study_id, "clip_id": clip_id, "case_id": run["case_id"],
                         "condition": run["condition"], "sha256": run["sha256"]})
     with (private / "clip_key.csv").open("w", encoding="utf-8-sig", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=["clip_id", "case_id", "condition", "sha256"])
+        writer = csv.DictWriter(file, fieldnames=["study_id", "clip_id", "case_id", "condition", "sha256"])
         writer.writeheader()
         writer.writerows(records)
     shutil.copyfile(source / "answer_key.csv", private / "answer_key.csv")
@@ -56,20 +58,21 @@ def build_packet(results: Path, output: Path, *, forms: int = 3, seed: int = 202
         random.Random(seed + number).shuffle(form_order)
         with (public / f"form-{number:02}.csv").open("w", encoding="utf-8-sig", newline="") as file:
             writer = csv.writer(file)
-            writer.writerow(["participant_id", "clip_id", "heard_items", "clarity_1_to_5", "notes"])
-            writer.writerows(("", row["clip_id"], "", "", "") for row in form_order)
+            writer.writerow(["study_id", "participant_id", "clip_id", "heard_items", "clarity_1_to_5", "notes"])
+            writer.writerows((study_id, "", row["clip_id"], "", "", "") for row in form_order)
     (public / "README.txt").write_text(
-        "听测说明\n请选择分配的一份 form CSV，按行顺序播放 clips 目录中的同编号音频。\n"
+        f"听测说明\n材料编号：{study_id}。请使用本包内表格，不要混用其他批次。\n"
+        "请选择分配的一份 form CSV，按行顺序播放 clips 目录中的同编号音频。\n"
         "使用匿名 participant_id；听完再填写，不提前看答案。\n"
         "heard_items 记录听到的关键物品或完整电话号码，用竖线分隔，如：帽子|车票。\n"
         "电话号码写完整阿拉伯数字；clarity_1_to_5 为 1（很不清晰）到 5（很清晰）。\n"
         "没听到目标项时可留空 heard_items，但仍填写清晰度。未听的行保持未填写。\n"
         "各人使用相同设备和音量。是否允许重听应由测试者提前统一约定。\n",
         encoding="utf-8")
-    manifest = {"prepared_forms": forms, "clips": len(records), "seed": seed,
+    manifest = {"study_id": study_id, "prepared_forms": forms, "clips": len(records), "seed": seed,
                 "actual_responses": 0, "actual_participants": 0,
                 "scope": "unanswered listening materials; anonymous labels, randomized orders; not human results",
-                "source_results_sha256": hashlib.sha256(results.read_bytes()).hexdigest()}
+                "source_results_sha256": source_hash}
     (private / "preparation.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with zipfile.ZipFile(output / "public-listening.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(public.rglob("*")):

@@ -87,6 +87,27 @@ class DeliveryTest(unittest.TestCase):
                 build_packet(source, root / "packet")
             self.assertFalse((root / "packet").exists())
 
+    def test_forms_from_a_different_audio_run_cannot_use_the_wrong_key(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            first = self.source(root / "first")
+            second = self.source(root / "second")
+            build_packet(first, root / "one")
+            build_packet(second, root / "two")
+            with self.assertRaisesRegex(ValueError, "study_id"):
+                score(root / "one/public/form-01.csv",root / "two/private/answer_key.csv",
+                      blind_key=root / "two/private/clip_key.csv")
+
+    def test_legacy_anonymous_forms_and_keys_remain_supported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "answers.csv").write_text("case_id,targets\ntest,帽子\n",encoding="utf-8")
+            (root / "key.csv").write_text("clip_id,case_id,condition\nC001,test,raw-normal\n",encoding="utf-8")
+            (root / "form.csv").write_text("participant_id,clip_id,heard_items,clarity_1_to_5\nP01,C001,帽子,4\n",encoding="utf-8")
+            row=score(root / "form.csv",root / "answers.csv",blind_key=root / "key.csv")
+            self.assertEqual(row["status"],"scored")
+            self.assertIsNone(row["study_id"])
+
 
 if __name__ == "__main__":
     unittest.main()

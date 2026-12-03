@@ -54,15 +54,26 @@ class SpeechSynthesizer:
     """Reuse one instance per serial worker. No playback, network, or implicit fallback."""
 
     def __init__(self, output_dir: str | Path = "output/tts", *, backend="auto", pcm_gain: float = 1.0,
+                 cache_size: int = 0,
                  **backend_options):
         if isinstance(pcm_gain, bool) or not isinstance(pcm_gain, (int, float)) or not 0 < pcm_gain <= 1:
             raise ValueError("pcm_gain must be a finite number greater than 0 and at most 1")
+        if isinstance(cache_size, bool) or not isinstance(cache_size, int) or not 0 <= cache_size <= 128:
+            raise ValueError("cache_size must be an integer between 0 and 128")
         self.output_dir = Path(output_dir).resolve()
         self.pcm_gain = float(pcm_gain)
+        self.cache_size = cache_size
         self.backend = backend
         self.backend_options = backend_options
 
     def _get_backend(self):
+        from .cache import SegmentCache
+        backend = self._initialize_backend()
+        if self.cache_size and not isinstance(backend, SegmentCache):
+            self.backend = SegmentCache(backend, self.cache_size)
+        return self.backend
+
+    def _initialize_backend(self):
         if not isinstance(self.backend, str):
             return self.backend
         name = self.backend
@@ -141,6 +152,11 @@ class SpeechSynthesizer:
                 joined.replace(destination)
             result.update({"status": "ok", "audio": str(destination), **info,
                            "sha256": hashlib.sha256(destination.read_bytes()).hexdigest()})
+            if self.cache_size:
+                result.update({"cache_capacity": self.cache_size,
+                               "cache_hits": sum(bool(x.get("cache_hit")) for x in segments),
+                               "cache_misses": sum(not x.get("cache_hit", False) for x in segments),
+                               "cache_storage_bytes": backend.bytes_used})
         except (RuntimeError, ValueError, OSError, ImportError, wave.Error, TimeoutError, subprocess.TimeoutExpired) as error:
             result.update({"status": "error", "error": str(error)})
         result["tts_ms"] = round((time.perf_counter() - started) * 1000, 3)

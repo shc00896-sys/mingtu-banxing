@@ -17,15 +17,25 @@ def score(responses: Path, answer_key: Path, *, blind_key: Path | None = None,
     with responses.open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
     clips = None
+    study_id = None
     if blind_key is not None:
         with blind_key.open(encoding="utf-8-sig", newline="") as file:
             mapping = list(csv.DictReader(file))
         clips = {row["clip_id"]: row for row in mapping}
         if len(clips) != len(mapping):
             raise ValueError("duplicate clip identifiers in private key")
+        studies = {row.get("study_id", "") for row in mapping}
+        if len(studies) > 1:
+            raise ValueError("private key mixes listening studies")
+        study_id = next(iter(studies), "") or None
     seen = set()
     groups = {condition: [] for condition in CONDITIONS}
     for row in rows:
+        if clips is not None:
+            if row.get("clip_id") not in clips:
+                raise ValueError("unknown listening clip identifier")
+            if (row.get("study_id") or None) != study_id:
+                raise ValueError("listening study_id differs from private key; do not mix packets")
         heard_text = (row.get("heard_items") or "").strip()
         clarity_text = (row.get("clarity_1_to_5") or "").strip()
         if not heard_text and not clarity_text:
@@ -60,6 +70,7 @@ def score(responses: Path, answer_key: Path, *, blind_key: Path | None = None,
             "mean_clarity": statistics.mean(x["clarity"] for x in group) if group else None,
         }
     return {"status": "scored" if seen else "not_measured",
+            "study_id": study_id,
             "participant_count": len({x[0] for x in seen}), "response_count": len(seen),
             "conditions": results}
 
