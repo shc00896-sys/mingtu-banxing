@@ -2,7 +2,7 @@
 
 兰书恒（@lanshuheng9-oss）认领 E，见 [Issue #6](https://github.com/shc00896-sys/mingtu-banxing/issues/6)。D 的已有交付归原负责人；本分支不继续修改 D 的模块。
 
-最新进展：2026-12-03 已收到真实树莓派 ARM32 原生 Piper 的 17 段结果，全部完整；15 条合成耗时约 2.36–12.77 秒，现场反馈两档自然、慢速合适，两条诊断未听到杂音或截断。板端合成与两档试听已完成，正式 15 条复述和主控完整链路仍待测。见 [Piper 板端记录](../experiments/results/tts_pi_piper_20261203/README.md)。
+最新进展：2026-12-03 已收到真实树莓派 ARM32 原生 Piper 的 17 段结果，全部完整；15 条合成耗时约 2.36–12.77 秒，现场反馈两档自然、慢速合适，两条诊断未听到杂音或截断。**本阶段先交付合成模块、接口验证和现有实验结果；正式真人复述/清晰度听测留到下一阶段，不作为当前接入前置。** 机器回识别和桌面 D→E 验证见 [阶段交付记录](../experiments/results/tts_stage_20261203/README.md)，历史设备原始资料见 [Piper 板端记录](../experiments/results/tts_pi_piper_20261203/README.md)。
 
 ## 先运行桌面轻量后备
 
@@ -183,6 +183,8 @@ python -B -m tts tts/data/demo.jsonl --backend tacotron2 --output-dir output/tac
 可用 `--tacotron-python <解释器路径>` 选独立环境。Python API 还可指定 `checkpoint`、`threads`、`timeout`、`max_decoder_steps`。当前默认每段开启新进程、CPU 2 线程、最多 300 个解码步骤、45 秒子进程上限，超过上限明确失败。此模式隔离了旧模块导入和模型异常，耗时包含重复加载，不能作为常驻模型性能。未对树莓派安装 PyTorch 作成功保证。
 
 ## 对照音频与听测
+
+以下是下一阶段可直接使用的材料和操作说明。本阶段保留空表及 `not_measured`，继续代码接入、文件验证和报告整理；机器转写结果单独归档，不写入真人表单。
 
 ```sh
 python -B -m tts.evaluate --backend sapi --output experiments/results/tts_run/sapi
