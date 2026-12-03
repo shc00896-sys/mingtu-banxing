@@ -1,0 +1,128 @@
+{
+  "scope": "offline consistency audit of supplied Raspberry Pi event logs; no new device run",
+  "archive_sha256": "51e617977b5acb34807a5b59ddd880ad853c78a01eb25ba0479016b5831e68ea",
+  "source_sha256": {
+    "给E的验收结论.txt": "904a20b11afbeea9e248b0af5ece9a8aa123e5c326735dc9933f9b9fc855a3f7",
+    "pi-playback-events.jsonl": "22ef75112ce624ce9bc0c2d6b36fcc21d65990cb367a1e9228571235a4ab43a0",
+    "pi-virtual-capture-events.jsonl": "d838d1933838354b98b883afaeb09eb655849511a5e148cc5a8de0233b135510",
+    "phone-turns.jsonl": "5bf96a29fdec6587f472c9c8490562613b88e8ab1d5d867f15bfadaf82bd767d"
+  },
+  "event_counts": {
+    "pi-playback-events.jsonl": {
+      "run_started": 1,
+      "dialogue": 11,
+      "tts_result": 11,
+      "playback_started": 9,
+      "playback_ended": 9,
+      "stop_requested": 1,
+      "acceptance": 1
+    },
+    "pi-virtual-capture-events.jsonl": {
+      "run_started": 1,
+      "capture_running": 2,
+      "capture_paused": 1,
+      "playback_started": 1,
+      "stop_requested": 1,
+      "playback_ended": 1,
+      "virtual_capture_check": 1,
+      "capture_closed": 1
+    },
+    "phone-turns.jsonl": {
+      "run_started": 1,
+      "asr_result": 3,
+      "dialogue": 3,
+      "tts_result": 3,
+      "playback_started": 3,
+      "playback_ended": 3,
+      "file_chain_result": 1
+    }
+  },
+  "hardware_reported": "Raspberry Pi 4 Model B Rev 1.2",
+  "playback_device": [
+    "aplay",
+    "-v",
+    "-D",
+    "plughw:CARD=Headphones,DEV=0",
+    "--"
+  ],
+  "source_git_commit_recorded": false,
+  "a_controller_source_included": false,
+  "wav_files_included": 0,
+  "wav_bytes_reverified": false,
+  "logged_model_fingerprints_match": true,
+  "playback": {
+    "dialogue_turns": 11,
+    "audio_turns": 9,
+    "completed": 8,
+    "stopped": 1,
+    "control_turns": 2,
+    "log_consistency_passed": true,
+    "stop_request_to_process_exit_ms": 101.9,
+    "stop_latency_is_acoustic_measurement": false
+  },
+  "pi_cache_observations": {
+    "capacity": 16,
+    "same_normal_audio_sha256_reported": "25b073a1b34985d63bdb7bec735204413024e62558b97da04b1b74bbedc125c6",
+    "same_slow_audio_sha256_reported": "948aaa6ab17dc50085c11f1d4f9b0371dd1857d90718b43053f58df46db0f6ac",
+    "normal_first_ms": 2279.023,
+    "normal_repeats_ms": [
+      66.59,
+      126.111
+    ],
+    "slow_first_ms": 2773.624,
+    "slow_repeat_ms": 98.008,
+    "scope": "single-run logged requests in same instance; no general speedup claim"
+  },
+  "capture": {
+    "virtual_null_pause_resume_passed": true,
+    "real_microphone_tested": false,
+    "observed_pcm_bytes_before_after": [
+      640,
+      640
+    ]
+  },
+  "phone_files": {
+    "recordings": 3,
+    "responses_played_completely": 3,
+    "live_microphone_tested": false,
+    "task_completed": false,
+    "asr_accuracy_measured": false,
+    "asr_time_scope": "reported inference metrics; no ASR-start/end events to establish continuous end-to-end latency",
+    "turns": [
+      {
+        "recording": 227,
+        "recognized_text": "帮我见个出门清单",
+        "asr_ms_reported": 950.54,
+        "dialogue_status": "clarify",
+        "reply_text": "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+        "tts_ms": 5504.674,
+        "playback_outcome": "completed"
+      },
+      {
+        "recording": 228,
+        "recognized_text": "发水北也加上",
+        "asr_ms_reported": 673.05,
+        "dialogue_status": "clarify",
+        "reply_text": "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+        "tts_ms": 5005.347,
+        "playback_outcome": "completed"
+      },
+      {
+        "recording": 229,
+        "recognized_text": "清单里有什么",
+        "asr_ms_reported": 687.91,
+        "dialogue_status": "clarify",
+        "reply_text": "现在没有打开的清单。你可以说，帮我建个出门清单。",
+        "tts_ms": 4500.894,
+        "playback_outcome": "completed"
+      }
+    ]
+  },
+  "formal_human_listening_status": "deferred_to_next_stage",
+  "formal_human_participants": 0,
+  "pending": [
+    "real microphone capture pause/resume and live capture chain",
+    "B/D phone-recording recognition and task completion follow-up",
+    "next-stage human listening study"
+  ]
+}

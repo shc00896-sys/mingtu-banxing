@@ -2,7 +2,7 @@
 
 兰书恒（@lanshuheng9-oss）认领 E，见 [Issue #6](https://github.com/shc00896-sys/mingtu-banxing/issues/6)。D 的已有交付归原负责人；本分支不继续修改 D 的模块。
 
-最新进展：2026-12-03 已收到真实树莓派 ARM32 原生 Piper 的 17 段结果，全部完整；15 条合成耗时约 2.36–12.77 秒，现场反馈两档自然、慢速合适，两条诊断未听到杂音或截断。**本阶段先交付合成模块、接口验证和现有实验结果；正式真人复述/清晰度听测留到下一阶段，不作为当前接入前置。** 机器回识别和桌面 D→E 验证见 [阶段交付记录](../experiments/results/tts_stage_20261203/README.md)，历史设备原始资料见 [Piper 板端记录](../experiments/results/tts_pi_piper_20261203/README.md)。
+最新进展：2026-12-03 已核验原生 Piper 的 17 段树莓派合成结果，并收到 A 主控的设备联调日志：11 轮中 8 轮播完、1 轮按指令中止、2 轮仅为控制；停止请求到播放器退出约 102 ms。板端三次缓存重复约 67–126 ms。虚拟输入的采集暂停/恢复通过，**真实麦克风仍待测；手机录音文件链路中两条转写错误导致任务未完成**。详见 [本轮联调核对](../experiments/results/tts_pi_integration_20261203/README.md)。正式真人复述/清晰度继续留到下一阶段；机器回识别及桌面验证见 [阶段记录](../experiments/results/tts_stage_20261203/README.md)，17 段原音频见 [独立合成记录](../experiments/results/tts_pi_piper_20261203/README.md)。
 
 ## 先运行桌面轻量后备
 
@@ -163,7 +163,7 @@ engine = SpeechSynthesizer("output/native", backend="piper-cli",
 
 缓存只保留校验通过的 WAV 字节，条目数可设为 0–128，音频字节总量最多 8 MiB，另有少量元数据；内存随实例释放，不依赖 A 是否移动返回的 WAV。音频在缓存后才按本次分段加入静音并处理电平。同一请求内重复段共享一次生成，混合命中时只把缺失段交给后端。成功结果记录 `cache_hits/cache_misses/cache_storage_bytes` 和段级 `cache_origin`；命中不沿用旧的模型加载/子进程耗时。
 
-桌面 Linux 原生程序的 5 次实际文件请求验证了重复正常/慢速音频哈希一致、三次重复均命中。该对照不是新的树莓派性能测量，不加速首次出现的长句，也不代表原生模型跨请求常驻。接入时可按需在板端检查：
+桌面 Linux 原生程序的 5 次实际文件请求验证了重复正常/慢速音频哈希一致、三次重复均命中。随后 A 的真实 Pi 联调日志记录同句正常首次 2279.023 ms、重复 66.590/126.111 ms，慢速首次 2773.624 ms、重复 98.008 ms；这是一次设备运行的缓存观察，没有新 WAV 字节和独立重复对照，不推广为稳定加速倍数。缓存不加速首次长句，也不代表模型跨请求常驻。新场景可按需检查：
 
 ```sh
 python3 -B -m tts.probe_cache --backend piper-cli --piper-executable output/piper-armhf/piper/piper --piper-model output/piper-model/zh_CN-huayan-medium.onnx --pcm-gain 0.75 --cache-size 16 --output output/pi-piper-cache-01
