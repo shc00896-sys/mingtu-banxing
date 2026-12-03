@@ -1,6 +1,6 @@
 # B 岗 · Pi 4 的 32 位系统与麦克风
 
-组长已报告 Pi 4、armhf 用户空间、32 位 Python 3.13.5，上次 `arecord -l` 没有捕获设备。B 提供组内私用的 `mingtu-b-armhf.tar.gz`。默认先跑文件，既有 A 主控和 E 播放可保持原状。公开仓库仅放代码、说明和脱敏数据。
+12 月 3 日已在组内 Pi 4 的 armhf、32 位 Python 3.13.5 上通过四项固定回放。现有私包 `mingtu-b-armhf.tar.gz` 可继续使用。现场只枚举到播放设备，下一步从下方“当现场没有录音输入时”接入麦克风并做三秒录音。固定回放命令保留供换板或换包复验。[实机报告表](../evaluation/results/pi4_armhf_20261203/README.md)
 
 ## 组长与 APP 的第一步
 
@@ -27,7 +27,7 @@ Pi 4 自身没有原生录音输入，3.5 mm 口提供音频输出和复合视�
 
 组内旧包使用 PyTorch/torchaudio 2.11 的 ARM64 wheel，不能加载到 armhf 解释器。官方 PyTorch ARM pip 包支持 aarch64；Debian 13 的 torch、torchaudio 包表也没有 armhf。Debian 提供 armhf 的 ONNX Runtime 1.21，兼容 Python 3.13。子进程使用板上现有 CPython 3.13 和系统加载器，只给这一个进程指定包内的 Debian ARM hard-float 推理依赖，系统 arecord 继续使用它原有的运行环境。[PyTorch 树莓派说明](https://docs.pytorch.org/tutorials/intermediate/realtime_rpi.html) · [Debian torch](https://packages.debian.org/trixie/python3-torch) · [Debian torchaudio](https://packages.debian.org/trixie/python3-torchaudio) · [Debian armhf ONNX Runtime](https://packages.debian.org/trixie/python3-onnxruntime)
 
-从原检查点导出整段 encoder/CTC 与两层 attention decoder 单步图。保留完整上下文、原词表、beam=10、缓存顺序、七特征冻结唤醒头和阈值 0.9162448110116052。端点检测和 `WakeAsrAdapter.run` 使用原实现。此入口覆盖训练唤醒、原整句对照所需的 CTC 与命令 attention；历史 CTC-prefix、领域重排和六方案评分可继续用电脑端原环境。当前证据见[脱敏四轮记录](../evaluation/results/field_20261202/README.md)。实际 Pi 的时延、内存、声卡和长时间运行需用组长回包核验。
+从原检查点导出整段 encoder/CTC 与两层 attention decoder 单步图。保留完整上下文、原词表、beam=10、缓存顺序、七特征冻结唤醒头和阈值 0.9162448110116052。端点检测和 `WakeAsrAdapter.run` 使用原实现。此入口覆盖训练唤醒、原整句对照所需的 CTC 与命令 attention；历史 CTC-prefix、领域重排和六方案评分可继续用电脑端原环境。[手机录音对照](../evaluation/results/field_20261202/README.md)及[实体 Pi 固定回放](../evaluation/results/pi4_armhf_20261203/README.md)已有逐轮证据。现场麦克风、与 A 同时运行及长期稳定性仍待验收。
 
 ## 平台方案选择
 
