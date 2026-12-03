@@ -55,7 +55,7 @@ def import_run(archive: Path, output: Path) -> dict:
         if not isinstance(report.get("runs"), list):
             continue
         metadata.append({key: report.get(key) for key in
-                         ("platform", "machine", "python", "actual_backend", "engine_version", "scope", "cases_sha256")})
+                         ("platform", "machine", "python", "python_pointer_bits", "actual_backend", "engine_version", "scope", "cases_sha256")})
         for row in report["runs"]:
             if row.get("status") != "ok":
                 raise ValueError("bundle contains an unsuccessful synthesis run")
@@ -76,7 +76,7 @@ def import_run(archive: Path, output: Path) -> dict:
             audited.append({"audio": str(audio.relative_to(extracted)).replace("\\", "/"),
                             "case_id": row.get("case_id"), "condition": row.get("condition"),
                             "speech_rate": row["speech_rate"], "sha256": digest, **actual,
-                            "tts_ms": row["tts_ms"],
+                            "tts_ms": row["tts_ms"], "pcm_gain": row.get("pcm_gain", 1.0),
                             "rtf": row["tts_ms"] / (actual["duration_s"] * 1000),
                             "full_scale_samples": sum(abs(x) >= 32767 for x in samples),
                             "near_rail_samples": sum(abs(x) >= 32760 for x in samples),

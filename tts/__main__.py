@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from .engine import SpeechSynthesizer
+from .cli_options import add_piper_options, backend_options
 
 
 def run(engine, lines) -> int:
@@ -31,17 +32,15 @@ def run(engine, lines) -> int:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", type=Path)
-    parser.add_argument("--backend", choices=["auto", "sapi", "espeak-ng", "tacotron2", "piper"], default="auto")
+    parser.add_argument("--backend", choices=["auto", "sapi", "espeak-ng", "tacotron2", "piper", "piper-cli"], default="auto")
     parser.add_argument("--output-dir", type=Path, default=Path("output/tts"))
     parser.add_argument("--tacotron-python", help="interpreter with optional course dependencies")
-    parser.add_argument("--piper-model", type=Path, help="existing local ONNX voice model; no automatic download")
+    add_piper_options(parser)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    options = {"python": args.tacotron_python} if args.tacotron_python and args.backend == "tacotron2" else {}
-    if args.backend == "piper":
-        if not args.piper_model:
-            parser.error("--piper-model is required for the piper backend")
-        options = {"model_path": args.piper_model}
+    options = backend_options(parser, args)
+    if args.tacotron_python and args.backend == "tacotron2":
+        options["python"] = args.tacotron_python
     engine = SpeechSynthesizer(args.output_dir, backend=args.backend, **options)
     if args.input:
         with args.input.open(encoding="utf-8-sig") as lines:

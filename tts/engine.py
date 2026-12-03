@@ -33,11 +33,32 @@ def inspect_wav(path: Path) -> dict:
             "peak": peak, "rms": round(math.sqrt(sum(x * x for x in values) / count), 3)}
 
 
+def apply_pcm_gain(path: Path, gain: float) -> None:
+    """Scale PCM16 samples without resampling, normalization or noise filtering."""
+    if gain == 1:
+        return
+    with wave.open(str(path), "rb") as audio:
+        parameters = audio.getparams()
+        samples = array.array("h", audio.readframes(audio.getnframes()))
+    if os.sys.byteorder != "little":
+        samples.byteswap()
+    scaled = array.array("h", (round(x * gain) for x in samples))
+    if os.sys.byteorder != "little":
+        scaled.byteswap()
+    with wave.open(str(path), "wb") as audio:
+        audio.setparams(parameters)
+        audio.writeframes(scaled.tobytes())
+
+
 class SpeechSynthesizer:
     """Reuse one instance per serial worker. No playback, network, or implicit fallback."""
 
-    def __init__(self, output_dir: str | Path = "output/tts", *, backend="auto", **backend_options):
+    def __init__(self, output_dir: str | Path = "output/tts", *, backend="auto", pcm_gain: float = 1.0,
+                 **backend_options):
+        if isinstance(pcm_gain, bool) or not isinstance(pcm_gain, (int, float)) or not 0 < pcm_gain <= 1:
+            raise ValueError("pcm_gain must be a finite number greater than 0 and at most 1")
         self.output_dir = Path(output_dir).resolve()
+        self.pcm_gain = float(pcm_gain)
         self.backend = backend
         self.backend_options = backend_options
 
@@ -59,6 +80,11 @@ class SpeechSynthesizer:
                 raise ValueError("piper backend requires an explicit local model_path")
             from .piper_backend import PiperBackend
             self.backend = PiperBackend(**self.backend_options)
+        elif name == "piper-cli":
+            if not self.backend_options.get("model_path") or not self.backend_options.get("executable"):
+                raise ValueError("piper-cli requires explicit local model_path and executable")
+            from .piper_cli import PiperCliBackend
+            self.backend = PiperCliBackend(**self.backend_options)
         else:
             raise ValueError(f"unknown backend: {name}")
         return self.backend
@@ -76,7 +102,7 @@ class SpeechSynthesizer:
             raise ValueError("request has too many speech segments")
         started = time.perf_counter()
         result = {"turn_id": turn_id, "text": text, "speech_rate": speech_rate,
-                  "optimized": optimized, "segments": segments, "audio": None}
+                  "optimized": optimized, "segments": segments, "audio": None, "pcm_gain": self.pcm_gain}
         try:
             backend = self._get_backend()
             result["backend"] = backend.name
@@ -109,6 +135,7 @@ class SpeechSynthesizer:
                             raise ValueError("synthesized audio exceeds ten minutes")
                         segment.update({"synthesis_ms": round((time.perf_counter() - segment_started) * 1000, 3),
                                         "audio_duration_s": info["duration_s"], **(details or {})})
+                apply_pcm_gain(joined, self.pcm_gain)
                 info = inspect_wav(joined)
                 destination = self.output_dir / (uuid.uuid4().hex + ".wav")
                 joined.replace(destination)

@@ -6,15 +6,19 @@ import sys
 from pathlib import Path
 
 from .engine import SpeechSynthesizer
+from .cli_options import add_piper_options, backend_options
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", default="auto", choices=["auto", "sapi", "espeak-ng"])
+    parser.add_argument("--backend", default="auto", choices=["auto", "sapi", "espeak-ng", "piper", "piper-cli"])
+    add_piper_options(parser)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    if args.output.exists() and any(args.output.iterdir()):
+        parser.error("prompt output must be a new or empty directory")
     sys.stdout.reconfigure(encoding="utf-8")
-    engine = SpeechSynthesizer(args.output, backend=args.backend)
+    engine = SpeechSynthesizer(args.output, backend=args.backend, **backend_options(parser, args))
     records = []
     with Path(__file__).with_name("data").joinpath("prompts.jsonl").open(encoding="utf-8") as file:
         for line in file:

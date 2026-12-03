@@ -10,13 +10,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .engine import SpeechSynthesizer
+from .cli_options import add_piper_options, backend_options
 
 
-def check(output: Path, *, backend: str = "auto") -> dict:
+def check(output: Path, *, backend: str = "auto", backend_options: dict | None = None) -> dict:
     if output.exists() and any(output.iterdir()):
         raise ValueError("diagnostic output must be a new or empty directory")
     output.mkdir(parents=True, exist_ok=True)
-    engine = SpeechSynthesizer(output / "audio", backend=backend)
+    engine = SpeechSynthesizer(output / "audio", backend=backend, **(backend_options or {}))
     report = {"measured_at_utc": datetime.now(timezone.utc).isoformat(),
               "platform": platform.platform(), "machine": platform.machine(),
               "python": platform.python_version(),
@@ -44,12 +45,13 @@ def check(output: Path, *, backend: str = "auto") -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=["auto", "sapi", "espeak-ng"], default="auto")
+    parser.add_argument("--backend", choices=["auto", "sapi", "espeak-ng", "piper", "piper-cli"], default="auto")
+    add_piper_options(parser)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     try:
-        result = check(args.output, backend=args.backend)
+        result = check(args.output, backend=args.backend, backend_options=backend_options(parser, args))
     except (ValueError, OSError, subprocess.TimeoutExpired) as error:
         parser.error(str(error))
     print(json.dumps({key: result[key] for key in ("status", "actual_backend", "machine", "checks")}, ensure_ascii=False))

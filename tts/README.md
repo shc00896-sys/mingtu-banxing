@@ -67,7 +67,7 @@ sudo apt-get install espeak-ng
 python3 -B -m tts tts/data/demo.jsonl --backend espeak-ng --output-dir output/tts
 ```
 
-适配器按 UTF-8 stdin 调用 `espeak-ng -v cmn`，由程序输出 WAV，逐段设 60 秒超时。先前的 Ubuntu x86_64 WSL2 验证见 [Linux 记录](../experiments/results/tts_linux_20261201/README.md)。2026-12-02 已收到 Raspberry Pi 4 的真实结果包：eSpeak NG 1.52.0，17 段文件的格式和哈希均通过，15 条对照合成耗时 71–753 ms。组长反馈两档可经扬声器播放，慢速更慢、未听到截断，同时有轻微杂音和粗糙生硬感。详见 [树莓派实测记录](../experiments/results/tts_pi_20261202/README.md)。这是文件实测加现场定性反馈，尚无复述正确率、清晰度评分或完整系统验收。
+适配器按 UTF-8 stdin 调用 `espeak-ng -v cmn`，由程序输出 WAV，逐段设 60 秒超时。先前的 Ubuntu x86_64 WSL2 验证见 [Linux 记录](../experiments/results/tts_linux_20261201/README.md)。2026-12-02 已收到 Raspberry Pi 4 的真实结果包：eSpeak NG 1.52.0，17 段文件的格式和哈希均通过，15 条对照合成耗时 71–753 ms。组长确认两档能播放，同时有轻微杂音和粗糙感，见 [树莓派实测记录](../experiments/results/tts_pi_20261202/README.md)。12 月 3 日收到 3 位组员的同句评分，Piper 正常/慢速各为 5 分、eSpeak 各为 4 分，降低电平后杂音有所减轻；这是单句初测，详见 [回传结果与 ARM32 适配](../experiments/results/tts_feedback_20261203/README.md)。正式 15 条复述实验和整机验收仍待完成。
 
 上板后先执行只写文件的诊断，再接主控：
 
@@ -86,7 +86,7 @@ python -B -m tts.prepare_listening output/pi-import-new/files/output/pi-evaluati
 
 ## 可选 Piper 神经语音候选
 
-为继续比较“粗糙、生硬”的听感，新增显式启用的 Piper ONNX CPU 后端。在本机 Windows、Python 3.10.4、2 线程上已生成 15 条对照和 D→E 的 6 条音频，尚未在树莓派推理或获得听感评分。默认 `auto` 仍选择原后端。已经生成的同句 [5 条试听包](../experiments/results/tts_pi_20261202/playback-probe.zip) 可直接复制到树莓派播放，无需先安装 Piper。
+为继续比较“粗糙、生硬”的听感，提供显式启用的 Piper ONNX CPU 后端。在本机 Windows、Python 3.10.4、2 线程上已生成 15 条对照和 D→E 的 6 条音频。这批电脑音频已收到组内同句播放评分，尚未在树莓派推理。默认 `auto` 仍选择原后端。此前的 [5 条试听包](../experiments/results/tts_pi_20261202/playback-probe.zip) 与本次新原生后端的输出分开记录。
 
 在独立环境中安装可选依赖并显式下载模型；合成过程只读取本地文件：
 
@@ -104,7 +104,7 @@ Python 接口为 `SpeechSynthesizer("output/piper", backend="piper", model_path=
 
 下载器固定模型版本与三个文件的 SHA-256，不将权重放入 Git 或试听包。[原模型卡](https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/zh/zh_CN/huayan/medium/MODEL_CARD) 把训练数据许可标为 Unknown；当前仅作本地候选评估，未将其确认为可再分发的最终音色。Piper 软件本身的许可见 [官方仓库](https://github.com/OHF-Voice/piper1-gpl)，接口依据其 [Python 文档](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md)。
 
-设备包只有内核 `aarch64`，不能据此确定 Python/用户空间位数；安装前先返回 `python3 -c "import struct; print(struct.calcsize('P')*8)"` 的结果。现有 eSpeak NG 可继续用于联调。未来诊断会记录 `python_pointer_bits`。
+12 月 3 日回传确认：实际用户空间为 armhf，Python 3.13.5 指针位数为 **32**，与 aarch64 内核不同。上面的现代 Python Piper 安装路线未在该设备验证；该设备先使用下面的显式原生后端，不要求重装系统或安装 Python ONNX 包。
 
 复建同句排查包（原树莓派正常/慢速、电脑候选正常/慢速、原音乘 0.75）：
 
@@ -113,6 +113,40 @@ python -B -m tts.prepare_playback_probe --pi-report output/pi-import-new/files/o
 ```
 
 降低电平只提供播放链路的排查对照，不作为降噪或自然度改善结论。正式复述实验仍使用匿名的 `public-listening.zip`，两种表单不可混用。
+
+## 32 位 armhf 设备的原生候选
+
+`piper-cli` 调用本地原生程序，Python 只负责输入、分段、文件检查和电平处理。使用 [官方固定发布版](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2) 的 ARMv7 运行包；其 [原始说明](https://github.com/rhasspy/piper/blob/38917ff/README.md#installation) 列出了 32 位 Raspberry Pi 的原生程序。它属于旧归档项目，不是前面 Python Piper 1.8.0 的同一版本。
+
+在更新后的 E 岗代码目录执行（无需 sudo/pip）：
+
+```sh
+python3 -B -m tts.download_piper_runtime --arch armv7l --output output/piper-armhf
+python3 -B -m tts.download_piper_voice --output output/piper-model
+sh scripts/check_tts_armhf.sh output/pi-piper-armhf-01
+```
+
+下载器固定运行包 SHA-256，核验后才解压；不运行下载包内的安装脚本，保留其相对库链接和随包资料。只写指定的项目目录，不安装系统库。已有非空运行包输出会拒绝覆盖；模型已有且哈希正确时可复用。再次测试换用 `output/pi-piper-armhf-02` 等新结果名。
+
+设备脚本记录环境，生成 2 条诊断与 15 条对照，保存日志并打包成 `output/pi-piper-armhf-01.tar.gz`；失败也保留可回传的结果。成功后还需现场播放 `check/audio/normal.wav`、`slow.wav`。这条路线已经通过本机 Linux x86_64 的真实 CLI/脚本验证，以及 QEMU 执行 ARM32 程序的两档文件验证；仍未在该树莓派推理，模拟耗时不作板端性能。
+
+```python
+engine = SpeechSynthesizer("output/native", backend="piper-cli",
+    executable="output/piper-armhf/piper/piper",
+    model_path="output/piper-model/zh_CN-huayan-medium.onnx", pcm_gain=0.75)
+```
+
+同一请求的分段通过一次 JSONL 子进程完成，共享一次模型载入；不同请求重新开启进程，不宣称跨请求常驻。`batch_subprocess_ms` 只在首段记录共享进程耗时，其他段为 0；总请求看 `tts_ms`。默认子进程超时 120 秒，不可用时明确失败，不隐式换回 eSpeak。原生程序与 Python 1.8.0 的波形、音素前端和响度可能不同，先前的 5 分不直接套用到这批新音频。
+
+## PCM 电平设置
+
+回传反馈称原音乘 0.75 后杂音减轻。现在统一接口支持 `pcm_gain=0.75` 或 `--pcm-gain 0.75`；默认 1.0。此处理仅缩放 PCM16 采样值，不重采样、不归一化、不滤噪，保持帧数和真实静音，并对最终文件重算幅值与 SHA-256。允许大于 0 且不超过 1 的有限值。
+
+```sh
+sh scripts/run_tts_pi.sh --check --pcm-gain 0.75 --output output/pi-espeak-gain075-01
+```
+
+新实现对原 Pi 文件的处理与之前试听的 05 文件逐字节一致。这支持按回传意见提供该配置，不证明已定位或消除杂音，也不把新处理耗时套入旧板端结果。
 
 ## 课程 Tacotron 2 CPU 兼容基线
 
@@ -149,7 +183,7 @@ python -B -m tts.score_listening output/listening-new/public/form-01.csv --answe
 
 只分享 `public-listening.zip`；`private/` 的条件映射和答案由测试者保留。音频使用 C001 等匿名文件名，三份表单的播放顺序不同；表单份数不是实际参与人数。未填写行不会被计为答错或被计入人数，部分填写且缺少清晰度的行会报错。未听出目标项时可留空 `heard_items`，但仍填写清晰度。语速本身可察觉，同文重复也有学习效应，因此不能把匿名文件名当作严格双盲或无偏研究。
 
-当前记录见 [实验与交接说明](../experiments/results/tts_20261201/README.md)。
+初始记录见 [实验与交接说明](../experiments/results/tts_20261201/README.md)，最新结果见 [12 月 3 日回传与适配](../experiments/results/tts_feedback_20261203/README.md)。
 
 固定提示可复跑 `python -B -m tts.build_prompts --backend sapi --output output/prompts`；树莓派可运行 `sh scripts/run_tts_pi.sh tts/data/demo.jsonl`。SAPI 在一次请求内复用语音对象处理各段，逐段 `synthesis_ms` 不包含共享进程的启动时间，完整请求耗时见 `tts_ms`。
 

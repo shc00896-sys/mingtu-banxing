@@ -1,0 +1,57 @@
+{
+  "reported_device_python_bits": 32,
+  "verified_guest_elf": "ELF32 ARM EABI5 hard-float",
+  "emulation": "QEMU user-mode 6.2, cortex-a15, Ubuntu 22.04 x86_64 host, Python 3.10.12 64-bit driver",
+  "sysroot": "Ubuntu libc6-armhf-cross 2.35; GCC 12 ARM hard-float runtime libraries",
+  "runtime_files_sha256": {
+    "tmp/piper-native/qemu-runtime/usr/bin/qemu-arm-static": "8504ef93f2a4b7e17b793cc30ce4fed430bfdbd6e33f7a21bae6ccc8d2b1ba55",
+    "tmp/piper-native/armv7/piper/piper": "b336c53c8572904c48e55a0aae1978d185d3ca731751929fe4c7c102b3c70f26",
+    "tmp/piper-native/armv7/piper/piper-via-qemu": "96cf66cf4f021b11d33c9a1eadcd79f63ee7ba95517bfda32b49aa913bdd7c16",
+    "tmp/piper-native/arm-sysroot/usr/arm-linux-gnueabihf/lib/ld-linux-armhf.so.3": "364e9b58b39ad5839762d8cba86820421c53d007abb39ccbf228c914c3f59fc8",
+    "tmp/piper-native/arm-sysroot/usr/arm-linux-gnueabihf/lib/libc.so.6": "648451f0797a318779243e6f7ecd9664c860525a8491235fc6b221fd396a2f8d"
+  },
+  "debian_packages_sha256": {
+    "libc6-armhf-cross_2.35-0ubuntu1cross3_all.deb": "c1b97d741dfb346cbafad6e6f595aa94b281cd012beb13a7a30299f6b8375cf9",
+    "libgcc-s1-armhf-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb": "b172b4c0298f669a980921f8ca30cb5e1c5573b2c4737272b44d5f65b420de5d",
+    "libstdc++6-armhf-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb": "6bf23ad9fcb0eb303ffcf8ecb5f1d7632c94d8d3a2a316afca5f70d600ed3416",
+    "qemu-user-static_1%3a6.2+dfsg-2ubuntu6.31_amd64.deb": "2d22939f98f2ee8b84c5cc53b01082a4a937cfc7b4a8aa432788b9eaf4a14a41"
+  },
+  "device_inference_tested": false,
+  "emulation_timing_is_not_device_performance": true,
+  "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+  "source_code_sha256_lf_normalized": {
+    "tts/backends.py": "0bd43757f3499c181dbafd80b4f60e4c090a0301609c8783fe8894334115e407",
+    "tts/build_prompts.py": "007f5d221c1f709b3edeb721d2bfc7f9a30db5a92cee83d3539e6e4e9f814741",
+    "tts/cli_options.py": "99d28e075f28a70738422f37adc388586d311ec3831d1e2777a321e47ceff742",
+    "tts/doctor.py": "b678ec640362919da6c7a4a18ae547986ddda8393402be5647b3e04842324903",
+    "tts/download_piper_runtime.py": "313cbbb2764ef97023d49e67a29038dee81cc2640dd0a7990c4fae65a5c78d3b",
+    "tts/download_piper_voice.py": "620499c32f0f8eaeccbe25179d8764b0a55c56ebddda04b431dfdccdda5e9f2c",
+    "tts/engine.py": "deb98e52ce2f6898e3d98bc336465f3546393b2c1ae7e0f0deab57d906850811",
+    "tts/evaluate.py": "81d5678e386015967fa9bddd0a718a4b4bcce173261b79f917c2f4925589e75d",
+    "tts/import_pi_run.py": "5ea8f4b5e68b38257315677e7315529485be7bb2a7d20a1f42e4a629376371ad",
+    "tts/piper_backend.py": "2f7a6027e500b0c80e26e8942de91f0160b63a150974aaca1c904ac934271aaf",
+    "tts/piper_cli.py": "09e211e073a8b7374410773710fb45ba11a16023bcd72bb71f01de1091f6ec23",
+    "tts/prepare_listening.py": "ee0688b4a89499f860e33cdfde964e0031f0df9b147a7d69887bd7e0ba360084",
+    "tts/prepare_playback_probe.py": "52970b3c72a44271b47632c972ebe07820f1636bd1c634f4e54d4ca4a0def7e3",
+    "tts/probe_dialogue.py": "29a495abbb5de5b321f8679f29ce749508fd1d25bf069bb578505742d81e118b",
+    "tts/score_listening.py": "2dc4f0fbc0d9784d812082eb340d9e567835bb502d0bf800efaffefd52b76f45",
+    "tts/tacotron.py": "1fb31e3029bf79f32ed308c1827fa3e2b49afd8f5dab7e6ff032090aae6fb944",
+    "tts/tacotron_worker.py": "f1b956f4288a33a2ba44dd513d620ab904b1c5e9e0e13acf47d6c8a8a9ef6623",
+    "tts/text.py": "a6692bf595855950aa7b5dff0ea61e23e9ec9d8721ec82e5d02e925b0581a8b1",
+    "tts/__init__.py": "e6143b2e05fad4cd4a92a13f05096a0a575bf4f06357096f05ae89c01e5cfae5",
+    "tts/__main__.py": "01eb9582dc7d7991b0e168356e60de37ec625e47ad7360bbd10828a5fa45cb2e",
+    "scripts/check_tts_armhf.sh": "fe9eb0c4a7718d5e3b47f083eb58cad8fd70a64fb84942e5be852e4d58fb6677"
+  },
+  "tests": [
+    {
+      "platform": "Windows Python 3.10.4",
+      "count": 31,
+      "status": "OK"
+    },
+    {
+      "platform": "Ubuntu Python 3.10.12",
+      "count": 31,
+      "status": "OK"
+    }
+  ]
+}

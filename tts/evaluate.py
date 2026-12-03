@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .engine import SpeechSynthesizer
+from .cli_options import add_piper_options, backend_options
 
 
 def evaluate(output_dir: Path, *, backend="auto", cases_path: Path | None = None, backend_options: dict | None = None) -> dict:
@@ -59,17 +60,15 @@ def evaluate(output_dir: Path, *, backend="auto", cases_path: Path | None = None
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=["auto", "sapi", "espeak-ng", "tacotron2", "piper"], default="auto")
+    parser.add_argument("--backend", choices=["auto", "sapi", "espeak-ng", "tacotron2", "piper", "piper-cli"], default="auto")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cases", type=Path)
-    parser.add_argument("--piper-model", type=Path)
+    add_piper_options(parser)
     args = parser.parse_args()
-    if args.backend == "piper" and not args.piper_model:
-        parser.error("--piper-model is required for the piper backend")
     sys.stdout.reconfigure(encoding="utf-8")
     try:
         report = evaluate(args.output, backend=args.backend, cases_path=args.cases,
-                          backend_options={"model_path": args.piper_model} if args.backend == "piper" else None)
+                          backend_options=backend_options(parser, args))
     except (ValueError, OSError) as error:
         parser.error(str(error))
     return 0 if all(x["status"] == "ok" for x in report["runs"]) else 2

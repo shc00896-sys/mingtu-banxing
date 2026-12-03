@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .engine import SpeechSynthesizer
+from .cli_options import add_piper_options, backend_options
 
 TURNS = ["帮我建个出门清单", "把水杯也加上", "把水杯换成雨伞",
          "清单里有什么", "慢一点，再读一遍", "停止播报", "结束清单"]
@@ -18,20 +19,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dialogue-root", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--backend", default="auto", choices=["auto", "sapi", "espeak-ng", "piper"])
-    parser.add_argument("--piper-model", type=Path)
+    parser.add_argument("--backend", default="auto", choices=["auto", "sapi", "espeak-ng", "piper", "piper-cli"])
+    add_piper_options(parser)
     args = parser.parse_args()
     if args.output.exists() and any(args.output.iterdir()):
         parser.error("dialogue probe output must be a new or empty directory")
-    if args.backend == "piper" and not args.piper_model:
-        parser.error("--piper-model is required for the piper backend")
     sys.stdout.reconfigure(encoding="utf-8")
     root = args.dialogue_root.resolve()
     if not (root / "dialogue" / "engine.py").is_file():
         parser.error("dialogue-root must contain dialogue/engine.py")
     sys.path.insert(0, str(root))
     from dialogue import DialogueEngine
-    options = {"model_path": args.piper_model} if args.backend == "piper" else {}
+    options = backend_options(parser, args)
     d, e = DialogueEngine(), SpeechSynthesizer(args.output / "audio", backend=args.backend, **options)
     records = []
     for index, text in enumerate(TURNS, 1):
