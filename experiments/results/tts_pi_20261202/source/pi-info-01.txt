@@ -1,0 +1,19 @@
+Model: Raspberry Pi 4 Model B Rev 1.2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       643Mi       1.5Gi        29Mi       1.7Gi       3.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+PRETTY_NAME="Raspbian GNU/Linux 13 (trixie)"
+NAME="Raspbian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.6
+ID=raspbian
+ID_LIKE=debian
+HOME_URL="http://www.raspbian.org/"
+SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
+BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
+aarch64
+Python 3.13.5
+eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/arm-linux-gnueabihf/espeak-ng-data
+0fda7bd Validate Linux TTS and prepare protected listening workflow

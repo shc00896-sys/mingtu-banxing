@@ -1,0 +1,13 @@
+{
+  "prepared_forms": 3,
+  "clips": 15,
+  "seed": 20261201,
+  "actual_responses": 0,
+  "actual_participants": 0,
+  "scope": "unanswered listening materials; anonymous labels, randomized orders; not human results",
+  "source_results_sha256": "465fa8afec78a07e6abfa39c7217ee486dba374e13669597170e6134742348b3",
+  "public_archive_sha256": "730904749711040358c2e385682b05ca6cbc4c071e0ee58f52b12e34b5f8d090",
+  "source": "15 actual Raspberry Pi eSpeak NG files from pi-tts-01.tar.gz",
+  "verified_public_wav_hashes": 15,
+  "public_archive_has_answers": false
+}

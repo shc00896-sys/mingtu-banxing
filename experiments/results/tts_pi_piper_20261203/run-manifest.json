@@ -1,0 +1,57 @@
+{
+  "pi_archive_sha256": "8743f821e80cef5972d20e6457f3ef109bcf503c4a5490d900faa2c52a1416a9",
+  "board_source_git_commit": null,
+  "board_source_note": "returned device data contains no Git commit; code fingerprint is not invented",
+  "standalone_device_synthesis_verified": true,
+  "verified_device_audio_count": 17,
+  "reported_device_playback": "normal and slow diagnostic WAVs, qualitative feedback, not 15 scored trials",
+  "cache_default_enabled": false,
+  "cache_pi_performance_measured": false,
+  "cache_local_test": {
+    "requests": 5,
+    "unique_synthesized_configurations": 2,
+    "reused_requests": 3,
+    "all_repeat_hashes_identical": true,
+    "scope": "Ubuntu x86_64 file-only native Piper"
+  },
+  "tests": [
+    {
+      "platform": "Windows Python 3.10.4",
+      "count": 40,
+      "status": "OK"
+    },
+    {
+      "platform": "Ubuntu Python 3.10.12",
+      "count": 40,
+      "status": "OK"
+    }
+  ],
+  "formal_study_id": "tts-6e8e8a474d4faa08",
+  "formal_participants": 0,
+  "source_code_sha256_lf_normalized": {
+    "tts/backends.py": "0bd43757f3499c181dbafd80b4f60e4c090a0301609c8783fe8894334115e407",
+    "tts/build_prompts.py": "007f5d221c1f709b3edeb721d2bfc7f9a30db5a92cee83d3539e6e4e9f814741",
+    "tts/cache.py": "35ab2bfdebb039929e490f41c951cf2b2320c04151154965ffc7003f7211f291",
+    "tts/cli_options.py": "fb3f070155aa213988540c692eefb325702ea60842dd71dfbd7782c003175e32",
+    "tts/doctor.py": "b678ec640362919da6c7a4a18ae547986ddda8393402be5647b3e04842324903",
+    "tts/download_piper_runtime.py": "313cbbb2764ef97023d49e67a29038dee81cc2640dd0a7990c4fae65a5c78d3b",
+    "tts/download_piper_voice.py": "620499c32f0f8eaeccbe25179d8764b0a55c56ebddda04b431dfdccdda5e9f2c",
+    "tts/engine.py": "f8a6a73ed54b23341e828d6a03dc9911c8d985242c3e0ac06ad7c8ad00cddb53",
+    "tts/evaluate.py": "81d5678e386015967fa9bddd0a718a4b4bcce173261b79f917c2f4925589e75d",
+    "tts/import_pi_run.py": "5ea8f4b5e68b38257315677e7315529485be7bb2a7d20a1f42e4a629376371ad",
+    "tts/piper_backend.py": "2f7a6027e500b0c80e26e8942de91f0160b63a150974aaca1c904ac934271aaf",
+    "tts/piper_cli.py": "09e211e073a8b7374410773710fb45ba11a16023bcd72bb71f01de1091f6ec23",
+    "tts/prepare_listening.py": "590974965e3eb3a19ae3bb74caa7e98441ed2bd758afd60e8b7ee969024343f9",
+    "tts/prepare_playback_probe.py": "52970b3c72a44271b47632c972ebe07820f1636bd1c634f4e54d4ca4a0def7e3",
+    "tts/probe_cache.py": "2086e9a74af47116f7ccc3a1ca4b59d8e2098fc64c9cac4365a09c26b03d5bdd",
+    "tts/probe_dialogue.py": "29a495abbb5de5b321f8679f29ce749508fd1d25bf069bb578505742d81e118b",
+    "tts/score_listening.py": "9f2ed862c476fcd5c3f63e6cbb7bd2ff7958b7d1b0db21f72bdbbad0ed049e40",
+    "tts/tacotron.py": "1fb31e3029bf79f32ed308c1827fa3e2b49afd8f5dab7e6ff032090aae6fb944",
+    "tts/tacotron_worker.py": "f1b956f4288a33a2ba44dd513d620ab904b1c5e9e0e13acf47d6c8a8a9ef6623",
+    "tts/text.py": "a6692bf595855950aa7b5dff0ea61e23e9ec9d8721ec82e5d02e925b0581a8b1",
+    "tts/__init__.py": "e6143b2e05fad4cd4a92a13f05096a0a575bf4f06357096f05ae89c01e5cfae5",
+    "tts/__main__.py": "01eb9582dc7d7991b0e168356e60de37ec625e47ad7360bbd10828a5fa45cb2e",
+    "tests/test_tts_cache.py": "7d22226df0fe5689c8a2357b48806ee871deacfb1f70b4dcab0807b616da27ec",
+    "tests/test_tts_delivery.py": "d8c08445b20de3f52fb9d87a879b71259fde1f538daaf44c14ba1010dae287b2"
+  }
+}

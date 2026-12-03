@@ -1,0 +1,12 @@
+[
+  {
+    "file": "speech/\u8bed\u97f3\u5408\u6210/tacotron2/logs/checkpoint_latest.pt",
+    "sha256": "e1e1d941746ea2602932ed95542f3748b02e67d371aea811fb163e4c5ed841f3",
+    "bytes": 113666220
+  },
+  {
+    "file": "speech/\u8bed\u97f3\u5408\u6210/tacotron2/logs/checkpoint_0200.pt",
+    "sha256": "d42b968c65039d9dc34850028adf32a886b9b2ee61ae9d988e0e81db604502a0",
+    "bytes": 113680602
+  }
+]

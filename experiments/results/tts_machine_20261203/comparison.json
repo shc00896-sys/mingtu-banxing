@@ -1,0 +1,204 @@
+{
+  "assessment_type": "machine_asr_crosscheck",
+  "human_participants": 0,
+  "human_clarity_scores": null,
+  "reference_or_keyword_hints_to_asr": false,
+  "raw_transcripts_manually_corrected": false,
+  "analysis_normalization": "NFKC + casefold + OpenCC t2s + remove punctuation/space + digit spelling normalization; no homophone correction",
+  "opencc_package": "0.1.7",
+  "analysis_scope": "exploratory text match between ASR outputs and requested spoken text; not a human intelligibility score",
+  "source_json_sha256": {
+    "results.json": "96386e987022133f327a5539af2057321d447860da27493e23b43e81238622fa",
+    "whisper-results.json": "73a816a787320c2637861f6b45a46477d3bb2f43d983818eddd2ef342c13d9a1"
+  },
+  "conditions": [
+    {
+      "condition": "raw-normal",
+      "clips": 5,
+      "reference_characters": 111,
+      "wenet_cer": 2.6486486486486487,
+      "whisper_cer": 0.3333333333333333
+    },
+    {
+      "condition": "optimized-normal",
+      "clips": 5,
+      "reference_characters": 117,
+      "wenet_cer": 0.49572649572649574,
+      "whisper_cer": 0.1794871794871795
+    },
+    {
+      "condition": "optimized-slow",
+      "clips": 5,
+      "reference_characters": 117,
+      "wenet_cer": 0.5299145299145299,
+      "whisper_cer": 0.18803418803418803
+    }
+  ],
+  "runs": [
+    {
+      "case_id": "short",
+      "condition": "raw-normal",
+      "reference_length": 5,
+      "normalized_reference": "请带上钥匙",
+      "normalized_wenet": "井带伤药时",
+      "normalized_whisper": "请戴上药石",
+      "wenet_edit_distance": 4,
+      "whisper_edit_distance": 3,
+      "original_audio_sha256": "4dd29540112eb768e238c4931f6588de3de5a422a4f62e8995263a7d64469847"
+    },
+    {
+      "case_id": "short",
+      "condition": "optimized-normal",
+      "reference_length": 5,
+      "normalized_reference": "请带上钥匙",
+      "normalized_wenet": "请戴伤钥匙",
+      "normalized_whisper": "请戴上钥匙",
+      "wenet_edit_distance": 2,
+      "whisper_edit_distance": 1,
+      "original_audio_sha256": "acd8ea5f46ae185cbe1b2eb2889395cf33d91d67fd1cb92a1ccbb5c257447f1d"
+    },
+    {
+      "case_id": "short",
+      "condition": "optimized-slow",
+      "reference_length": 5,
+      "normalized_reference": "请带上钥匙",
+      "normalized_wenet": "请代商药时",
+      "normalized_whisper": "请戴上钥匙",
+      "wenet_edit_distance": 4,
+      "whisper_edit_distance": 1,
+      "original_audio_sha256": "e8f75cefbb296ab31d2cb0c57328078d1e1e0192fca5f8d854b5b18021b1a795"
+    },
+    {
+      "case_id": "phone",
+      "condition": "raw-normal",
+      "reference_length": 16,
+      "normalized_reference": "联系电话是一三八零零一三八零零零",
+      "normalized_wenet": "联系电话十三千八百万一百三十八千",
+      "normalized_whisper": "联系电话是一三八三八零零零",
+      "wenet_edit_distance": 10,
+      "whisper_edit_distance": 3,
+      "original_audio_sha256": "317f62e1e17e15b095dd4f719bff2c82464413f86d388ba042245990d8b926f0"
+    },
+    {
+      "case_id": "phone",
+      "condition": "optimized-normal",
+      "reference_length": 16,
+      "normalized_reference": "联系电话是一三八零零一三八零零零",
+      "normalized_wenet": "联系电话是一三八零零一三八零零零零零零",
+      "normalized_whisper": "联系电话是一三八零一三八零零零",
+      "wenet_edit_distance": 3,
+      "whisper_edit_distance": 1,
+      "original_audio_sha256": "461a4050359d15b043a4522147f581c70ed1e812edcafb3d357440727b7c9adb"
+    },
+    {
+      "case_id": "phone",
+      "condition": "optimized-slow",
+      "reference_length": 16,
+      "normalized_reference": "联系电话是一三八零零一三八零零零",
+      "normalized_wenet": "联系电话十一三八零零一三八零零零零零",
+      "normalized_whisper": "联系电话是一三八零一三八零零零",
+      "wenet_edit_distance": 3,
+      "whisper_edit_distance": 1,
+      "original_audio_sha256": "462e8e20b3f8e4b386fb3ed6064bb27219378c34c66c1f1b9cedbeb22e34723e"
+    },
+    {
+      "case_id": "steps",
+      "condition": "raw-normal",
+      "reference_length": 15,
+      "normalized_reference": "一带上钥匙二带上水杯三带上雨伞",
+      "normalized_wenet": "戴上要十二呆伤水被三待生雨伞",
+      "normalized_whisper": "带上药一二带上水杯三带上鱼三",
+      "wenet_edit_distance": 9,
+      "whisper_edit_distance": 5,
+      "original_audio_sha256": "4ec0db1b26174bb648b1515a88167b12d6254066ab28369e5fabaa5d47e8ef63"
+    },
+    {
+      "case_id": "steps",
+      "condition": "optimized-normal",
+      "reference_length": 21,
+      "normalized_reference": "第一步带上钥匙第二步带上水杯第三步带上雨伞",
+      "normalized_wenet": "第一步带伤要时第二部代伤水杯第三部代伤预赛",
+      "normalized_whisper": "第一步戴上药石第二步戴上水杯第三步戴上雨伞",
+      "wenet_edit_distance": 11,
+      "whisper_edit_distance": 5,
+      "original_audio_sha256": "9378c64ae7c68f2b13ab9236f5d850a526f03a340f11c7df80880f0addd63dbe"
+    },
+    {
+      "case_id": "steps",
+      "condition": "optimized-slow",
+      "reference_length": 21,
+      "normalized_reference": "第一步带上钥匙第二步带上水杯第三步带上雨伞",
+      "normalized_wenet": "第一步带上药时第二部代上水杯避三部代伤雨伞",
+      "normalized_whisper": "第一步戴上药石第二步戴上水杯第三步戴上雨伞",
+      "wenet_edit_distance": 8,
+      "whisper_edit_distance": 5,
+      "original_audio_sha256": "68d9324e7160e16fa3f7eb65530f1e8742bdb41e48d13e55be21479daf793dfe"
+    },
+    {
+      "case_id": "list",
+      "condition": "raw-normal",
+      "reference_length": 20,
+      "normalized_reference": "出门清单里有钥匙水杯雨伞手机纸巾和公交卡",
+      "normalized_wenet": "东门清单里有要时准备与赛手机制尽和公交卡",
+      "normalized_whisper": "出门清单理有要时水杯与散售记指禁和功教卡",
+      "wenet_edit_distance": 9,
+      "whisper_edit_distance": 11,
+      "original_audio_sha256": "bf989b79ecab02fea65c302957241908899bfbe2f08daae8a93035306af31390"
+    },
+    {
+      "case_id": "list",
+      "condition": "optimized-normal",
+      "reference_length": 20,
+      "normalized_reference": "出门清单里有钥匙水杯雨伞手机纸巾和公交卡",
+      "normalized_wenet": "部门清单里有要时水杯鱼含手机指进和公交卡",
+      "normalized_whisper": "出门清单里有钥匙水杯鱼残手机直径和公交卡",
+      "wenet_edit_distance": 7,
+      "whisper_edit_distance": 4,
+      "original_audio_sha256": "a8a34bcd471c5f62b12399c4728b7e75e89fb214e3005d6cc7139ea4e7774f8a"
+    },
+    {
+      "case_id": "list",
+      "condition": "optimized-slow",
+      "reference_length": 20,
+      "normalized_reference": "出门清单里有钥匙水杯雨伞手机纸巾和公交卡",
+      "normalized_wenet": "东门清单里有要时睡白鱼栏手机指进和公交卡",
+      "normalized_whisper": "出门清单里有药石水杯鱼残手机纸巾和公交卡",
+      "wenet_edit_distance": 9,
+      "whisper_edit_distance": 4,
+      "original_audio_sha256": "d89676e8fe2bb22dc9b8ba6c7b1f4091b2e7d532ca09bf10344050765c3d1b97"
+    },
+    {
+      "case_id": "long",
+      "condition": "raw-normal",
+      "reference_length": 55,
+      "normalized_reference": "出门前可以先检查钥匙和手机再检查水杯和纸巾如果今天需要乘坐公交车请带上公交卡你可以说慢一点再读一遍让我重新播报",
+      "normalized_wenet": "部门前可以陷检查要时和手机在检查水被何指进如果今天需要乘坐公交卡你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以说你可以便在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点在读一点",
+      "normalized_whisper": "出门前可以限检查钥匙和手记在检查水被核指尽如果今天需要成做宫教车请带上宫教卡你可以说慢一点在读一边让我重新播报",
+      "wenet_edit_distance": 262,
+      "whisper_edit_distance": 15,
+      "original_audio_sha256": "8e511db8bcaae3ad7f85bca45b8bba04ac15563d81f37fcfc2f689555fd90ed4"
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-normal",
+      "reference_length": 55,
+      "normalized_reference": "出门前可以先检查钥匙和手机再检查水杯和纸巾如果今天需要乘坐公交车请带上公交卡你可以说慢一点再读一遍让我重新播报",
+      "normalized_wenet": "中门前可以现检查要时和手机在检查水被何指进如果今天需要乘新薄包卡",
+      "normalized_whisper": "出门前可以限检查药时和手机在检查水背和直径如果今天需要乘坐公交车请待上公交卡你可以说慢一点在独一遍让我重新播报",
+      "wenet_edit_distance": 35,
+      "whisper_edit_distance": 10,
+      "original_audio_sha256": "b524c34e245d5d41ad9f99a9ed68cd698b9db4ec03e991834428702401aae5fe"
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-slow",
+      "reference_length": 55,
+      "normalized_reference": "出门前可以先检查钥匙和手机再检查水杯和纸巾如果今天需要乘坐公交车请带上公交卡你可以说慢一点再读一遍让我重新播报",
+      "normalized_wenet": "出门前可以现检查要时和手机在检查水被河指进你可以说公交卡",
+      "normalized_whisper": "出门前可以限检查药时和手机在检查水被核指进如果今天需要成做公交车请带上公交卡你可以说慢一点在读一遍让我重新播报",
+      "wenet_edit_distance": 38,
+      "whisper_edit_distance": 11,
+      "original_audio_sha256": "3c9643878189e429ee53bfb2699c02e9ca604c7ca3299d17c3811f3dbd07cd04"
+    }
+  ]
+}

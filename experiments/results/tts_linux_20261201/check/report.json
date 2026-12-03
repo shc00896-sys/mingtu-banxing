@@ -1,0 +1,73 @@
+{
+  "measured_at_utc": "2026-12-01T06:43:29.844859+00:00",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "scope": "file synthesis only; no microphone, speaker, human or end-to-end test",
+  "requested_backend": "espeak-ng",
+  "runs": [
+    {
+      "turn_id": "check-normal",
+      "text": "请带上钥匙和手机。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙和手机。",
+          "pause_ms": 0,
+          "synthesis_ms": 236.619,
+          "audio_duration_s": 2.4023,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 52971,
+      "duration_s": 2.4023,
+      "peak": 25057,
+      "rms": 3544.163,
+      "sha256": "1257d55a12e3b83245dac06c2b66f6b122e2e82bd6dd6028b0ad9a7dc6674b8e",
+      "tts_ms": 389.418
+    },
+    {
+      "turn_id": "check-slow",
+      "text": "请带上钥匙和手机。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙和手机。",
+          "pause_ms": 0,
+          "synthesis_ms": 178.528,
+          "audio_duration_s": 3.5439,
+          "voice": "cmn",
+          "rate_parameter": 125
+        }
+      ],
+      "audio": "audio/slow.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 78142,
+      "duration_s": 3.5439,
+      "peak": 25582,
+      "rms": 3721.22,
+      "sha256": "ae4cf8a36a517e7497ef580c78676dc62691cecbea7d82276c70c0cd32efa573",
+      "tts_ms": 300.928
+    }
+  ],
+  "actual_backend": "espeak-ng",
+  "engine_version": "eSpeak NG text-to-speech: 1.50  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data",
+  "checks": {
+    "both_rates_synthesized": true,
+    "slow_is_longer": true
+  },
+  "status": "ok"
+}

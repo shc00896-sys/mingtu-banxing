@@ -1,0 +1,603 @@
+{
+  "measured_at_utc": "2026-12-01T06:43:31.169993+00:00",
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "scope": "desktop file synthesis; no playback or human listening scores",
+  "cases_sha256": "748f3fb86a0073e7c1d1ede918d82bf2d64d1029689c194c9010b8d70497fc75",
+  "runs": [
+    {
+      "case_id": "short",
+      "condition": "raw-normal",
+      "turn_id": "short",
+      "text": "请带上钥匙。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "请带上钥匙。",
+          "pause_ms": 0,
+          "synthesis_ms": 285.456,
+          "audio_duration_s": 1.6337,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/short-raw-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 36024,
+      "duration_s": 1.6337,
+      "peak": 25057,
+      "rms": 3660.165,
+      "sha256": "efba20e3db002bd2aeba2777f5f8eda0c55e62b1eb42025631f4612bcfa39334",
+      "tts_ms": 538.854,
+      "rtf_including_request_setup": 0.3298
+    },
+    {
+      "case_id": "short",
+      "condition": "optimized-normal",
+      "turn_id": "short",
+      "text": "请带上钥匙。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙。",
+          "pause_ms": 0,
+          "synthesis_ms": 150.966,
+          "audio_duration_s": 1.6337,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/short-optimized-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 36024,
+      "duration_s": 1.6337,
+      "peak": 25057,
+      "rms": 3660.165,
+      "sha256": "efba20e3db002bd2aeba2777f5f8eda0c55e62b1eb42025631f4612bcfa39334",
+      "tts_ms": 327.515,
+      "rtf_including_request_setup": 0.2005
+    },
+    {
+      "case_id": "short",
+      "condition": "optimized-slow",
+      "turn_id": "short",
+      "text": "请带上钥匙。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙。",
+          "pause_ms": 0,
+          "synthesis_ms": 198.455,
+          "audio_duration_s": 2.4437,
+          "voice": "cmn",
+          "rate_parameter": 125
+        }
+      ],
+      "audio": "audio/short-optimized-slow.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 53883,
+      "duration_s": 2.4437,
+      "peak": 25582,
+      "rms": 3825.65,
+      "sha256": "deb90f7066076945008c4f1883246c98fb9c4dcf86c470be6fb7acc223480a56",
+      "tts_ms": 338.463,
+      "rtf_including_request_setup": 0.1385
+    },
+    {
+      "case_id": "phone",
+      "condition": "raw-normal",
+      "turn_id": "phone",
+      "text": "联系电话是13800138000。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "联系电话是13800138000。",
+          "pause_ms": 0,
+          "synthesis_ms": 296.609,
+          "audio_duration_s": 4.5438,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/phone-raw-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 100191,
+      "duration_s": 4.5438,
+      "peak": 22745,
+      "rms": 3710.158,
+      "sha256": "546561864b6a703bc2fbfd4eb436a3033e1a08bcfb7a3b3d83d69eb95d4ba37e",
+      "tts_ms": 440.228,
+      "rtf_including_request_setup": 0.0969
+    },
+    {
+      "case_id": "phone",
+      "condition": "optimized-normal",
+      "turn_id": "phone",
+      "text": "联系电话是13800138000。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "联系电话是一三八零零一三八零零零。",
+          "pause_ms": 0,
+          "synthesis_ms": 325.407,
+          "audio_duration_s": 4.5492,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/phone-optimized-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 100309,
+      "duration_s": 4.5492,
+      "peak": 23017,
+      "rms": 3847.693,
+      "sha256": "33d414fdaf38050786ca8cbc189a44b86681cde7143de03c4019ca01ab0a9e66",
+      "tts_ms": 467.08,
+      "rtf_including_request_setup": 0.1027
+    },
+    {
+      "case_id": "phone",
+      "condition": "optimized-slow",
+      "turn_id": "phone",
+      "text": "联系电话是13800138000。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "联系电话是一三八零零一三八零零零。",
+          "pause_ms": 0,
+          "synthesis_ms": 370.482,
+          "audio_duration_s": 6.8452,
+          "voice": "cmn",
+          "rate_parameter": 125
+        }
+      ],
+      "audio": "audio/phone-optimized-slow.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 150936,
+      "duration_s": 6.8452,
+      "peak": 22766,
+      "rms": 4024.113,
+      "sha256": "dd29a90afe807af7088726c24f6ccd75018ebc1b98961c66d684134acc65fd73",
+      "tts_ms": 515.212,
+      "rtf_including_request_setup": 0.0753
+    },
+    {
+      "case_id": "steps",
+      "condition": "raw-normal",
+      "turn_id": "steps",
+      "text": "1. 带上钥匙；2. 带上水杯；3. 带上雨伞。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "1. 带上钥匙；2. 带上水杯；3. 带上雨伞。",
+          "pause_ms": 0,
+          "synthesis_ms": 295.651,
+          "audio_duration_s": 5.5265,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/steps-raw-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 121859,
+      "duration_s": 5.5265,
+      "peak": 32634,
+      "rms": 3456.485,
+      "sha256": "61eb4593090d23c50337535f18eda08d57f6beadd6ddf26348d533c2cf10adc0",
+      "tts_ms": 527.354,
+      "rtf_including_request_setup": 0.0954
+    },
+    {
+      "case_id": "steps",
+      "condition": "optimized-normal",
+      "turn_id": "steps",
+      "text": "1. 带上钥匙；2. 带上水杯；3. 带上雨伞。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "第一步，带上钥匙;",
+          "pause_ms": 320,
+          "synthesis_ms": 118.055,
+          "audio_duration_s": 2.0493,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "第二步，带上水杯;",
+          "pause_ms": 320,
+          "synthesis_ms": 116.212,
+          "audio_duration_s": 2.1513,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "第三步，带上雨伞。",
+          "pause_ms": 0,
+          "synthesis_ms": 147.105,
+          "audio_duration_s": 2.2545,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/steps-optimized-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 156448,
+      "duration_s": 7.0951,
+      "peak": 32715,
+      "rms": 3413.556,
+      "sha256": "96385ac2a972f0499f7657f569fb038fad796801296ca1a6189b76919c7837af",
+      "tts_ms": 539.364,
+      "rtf_including_request_setup": 0.076
+    },
+    {
+      "case_id": "steps",
+      "condition": "optimized-slow",
+      "turn_id": "steps",
+      "text": "1. 带上钥匙；2. 带上水杯；3. 带上雨伞。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "第一步，带上钥匙;",
+          "pause_ms": 320,
+          "synthesis_ms": 225.018,
+          "audio_duration_s": 3.1705,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "第二步，带上水杯;",
+          "pause_ms": 320,
+          "synthesis_ms": 136.093,
+          "audio_duration_s": 3.317,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "第三步，带上雨伞。",
+          "pause_ms": 0,
+          "synthesis_ms": 198.477,
+          "audio_duration_s": 3.4027,
+          "voice": "cmn",
+          "rate_parameter": 125
+        }
+      ],
+      "audio": "audio/steps-optimized-slow.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 232191,
+      "duration_s": 10.5302,
+      "peak": 32751,
+      "rms": 3577.535,
+      "sha256": "abc0ff555ce7116979db6c49406001180025944f011e24f60cb519b0995ebd4b",
+      "tts_ms": 822.106,
+      "rtf_including_request_setup": 0.0781
+    },
+    {
+      "case_id": "list",
+      "condition": "raw-normal",
+      "turn_id": "list",
+      "text": "出门清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "出门清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。",
+          "pause_ms": 0,
+          "synthesis_ms": 276.478,
+          "audio_duration_s": 6.4959,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/list-raw-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 143235,
+      "duration_s": 6.4959,
+      "peak": 30622,
+      "rms": 3634.528,
+      "sha256": "b1322149c57ffb33039403dea6b2d1939a97db768d528f216f1a0f6df216035a",
+      "tts_ms": 445.818,
+      "rtf_including_request_setup": 0.0686
+    },
+    {
+      "case_id": "list",
+      "condition": "optimized-normal",
+      "turn_id": "list",
+      "text": "出门清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门清单里有钥匙、",
+          "pause_ms": 180,
+          "synthesis_ms": 242.101,
+          "audio_duration_s": 2.3511,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "水杯、",
+          "pause_ms": 180,
+          "synthesis_ms": 124.891,
+          "audio_duration_s": 0.8442,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "雨伞、",
+          "pause_ms": 180,
+          "synthesis_ms": 947.172,
+          "audio_duration_s": 0.8435,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "手机、",
+          "pause_ms": 180,
+          "synthesis_ms": 204.713,
+          "audio_duration_s": 0.84,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "纸巾和公交卡。",
+          "pause_ms": 0,
+          "synthesis_ms": 150.426,
+          "audio_duration_s": 2.116,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/list-optimized-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 170112,
+      "duration_s": 7.7148,
+      "peak": 31508,
+      "rms": 3337.152,
+      "sha256": "177b439c95d67002bb278cf156a82813043aa32a9189b6489b7e0f2ff6c0812d",
+      "tts_ms": 1841.889,
+      "rtf_including_request_setup": 0.2387
+    },
+    {
+      "case_id": "list",
+      "condition": "optimized-slow",
+      "turn_id": "list",
+      "text": "出门清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门清单里有钥匙、",
+          "pause_ms": 180,
+          "synthesis_ms": 183.081,
+          "audio_duration_s": 3.5037,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "水杯、",
+          "pause_ms": 180,
+          "synthesis_ms": 121.463,
+          "audio_duration_s": 1.2979,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "雨伞、",
+          "pause_ms": 180,
+          "synthesis_ms": 125.731,
+          "audio_duration_s": 1.2897,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "手机、",
+          "pause_ms": 180,
+          "synthesis_ms": 85.853,
+          "audio_duration_s": 1.2803,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "纸巾和公交卡。",
+          "pause_ms": 0,
+          "synthesis_ms": 184.393,
+          "audio_duration_s": 3.1495,
+          "voice": "cmn",
+          "rate_parameter": 125
+        }
+      ],
+      "audio": "audio/list-optimized-slow.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 247866,
+      "duration_s": 11.2411,
+      "peak": 30711,
+      "rms": 3519.398,
+      "sha256": "e677ce57e8edeae1fbeb0614371c21c461c2244b581d6dc2c2e7fc1150c1b3c2",
+      "tts_ms": 887.413,
+      "rtf_including_request_setup": 0.0789
+    },
+    {
+      "case_id": "long",
+      "condition": "raw-normal",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 683.635,
+          "audio_duration_s": 16.7674,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/long-raw-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 369721,
+      "duration_s": 16.7674,
+      "peak": 31200,
+      "rms": 3778.222,
+      "sha256": "31ed9fa500d5245f57e77d819bad9f82352c5eb84930a9404039bc5b9c7d17b4",
+      "tts_ms": 2343.388,
+      "rtf_including_request_setup": 0.1398
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-normal",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机,再检查水杯和纸巾。",
+          "pause_ms": 320,
+          "synthesis_ms": 2619.41,
+          "audio_duration_s": 6.0337,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "如果今天需要乘坐公交车,请带上公交卡。",
+          "pause_ms": 320,
+          "synthesis_ms": 13429.966,
+          "audio_duration_s": 5.268,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "你可以说慢一点,再读一遍,让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 4053.846,
+          "audio_duration_s": 4.6632,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/long-optimized-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 366139,
+      "duration_s": 16.6049,
+      "peak": 30890,
+      "rms": 3782.919,
+      "sha256": "83f69fa6f23048cfd6ed45e061663093a34a722834d6808bbc121c5b1dc9f760",
+      "tts_ms": 21024.465,
+      "rtf_including_request_setup": 1.2662
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-slow",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机,再检查水杯和纸巾。",
+          "pause_ms": 320,
+          "synthesis_ms": 6628.009,
+          "audio_duration_s": 8.778,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "如果今天需要乘坐公交车,请带上公交卡。",
+          "pause_ms": 320,
+          "synthesis_ms": 1026.379,
+          "audio_duration_s": 7.7907,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "你可以说慢一点,再读一遍,让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 622.067,
+          "audio_duration_s": 7.0127,
+          "voice": "cmn",
+          "rate_parameter": 125
+        }
+      ],
+      "audio": "audio/long-optimized-slow.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 534082,
+      "duration_s": 24.2214,
+      "peak": 31309,
+      "rms": 4013.348,
+      "sha256": "c93cd6b9371714730a5a7571c9f513a66dfba2c4a08bffca5aced3d1515e8057",
+      "tts_ms": 9181.228,
+      "rtf_including_request_setup": 0.3791
+    }
+  ],
+  "packages": {}
+}

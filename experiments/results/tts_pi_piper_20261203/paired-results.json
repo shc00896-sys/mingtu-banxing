@@ -1,0 +1,47 @@
+[
+  {
+    "case_id": "short",
+    "raw_normal_tts_ms": 2750.805,
+    "optimized_normal_tts_ms": 2356.62,
+    "optimized_slow_tts_ms": 2742.012,
+    "normal_duration_s": 1.5673,
+    "slow_duration_s": 2.2756,
+    "slow_to_normal_duration_ratio": 1.451851851851852
+  },
+  {
+    "case_id": "phone",
+    "raw_normal_tts_ms": 3973.402,
+    "optimized_normal_tts_ms": 3669.947,
+    "optimized_slow_tts_ms": 4423.194,
+    "normal_duration_s": 3.4482,
+    "slow_duration_s": 4.8646,
+    "slow_to_normal_duration_ratio": 1.4107744107744107
+  },
+  {
+    "case_id": "steps",
+    "raw_normal_tts_ms": 3875.22,
+    "optimized_normal_tts_ms": 4600.928,
+    "optimized_slow_tts_ms": 5989.698,
+    "normal_duration_s": 5.6555,
+    "slow_duration_s": 7.9195,
+    "slow_to_normal_duration_ratio": 1.4003079291762894
+  },
+  {
+    "case_id": "list",
+    "raw_normal_tts_ms": 4459.381,
+    "optimized_normal_tts_ms": 5271.113,
+    "optimized_slow_tts_ms": 7138.123,
+    "normal_duration_s": 6.734,
+    "slow_duration_s": 10.0544,
+    "slow_to_normal_duration_ratio": 1.4930901645968588
+  },
+  {
+    "case_id": "long",
+    "raw_normal_tts_ms": 9173.544,
+    "optimized_normal_tts_ms": 9474.909,
+    "optimized_slow_tts_ms": 12773.549,
+    "normal_duration_s": 12.8305,
+    "slow_duration_s": 19.0534,
+    "slow_to_normal_duration_ratio": 1.4850130075783283
+  }
+]
