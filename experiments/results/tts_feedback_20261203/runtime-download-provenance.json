@@ -1,0 +1,19 @@
+{
+  "release": "https://api.github.com/repos/rhasspy/piper/releases/tags/2023.11.14-2",
+  "files": [
+    {
+      "file": "piper_linux_armv7l.tar.gz",
+      "url": "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_armv7l.tar.gz",
+      "bytes": 25445955,
+      "sha256": "c6946fcd57c705ed1d4666ea880f80ba0bbbd14de62ecbdd13460baf3bac8e37",
+      "github_digest": null
+    },
+    {
+      "file": "piper_linux_x86_64.tar.gz",
+      "url": "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz",
+      "bytes": 26460462,
+      "sha256": "a50cb45f355b7af1f6d758c1b360717877ba0a398cc8cbe6d2a7a3a26e225992",
+      "github_digest": null
+    }
+  ]
+}

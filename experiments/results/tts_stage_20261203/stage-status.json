@@ -1,0 +1,63 @@
+{
+  "updated_at_utc": "2026-12-03T08:34:18.163999+00:00",
+  "stage": "E standalone delivery and desktop integration",
+  "human_listening_status": "deferred_to_next_stage",
+  "human_listening_current_blocker": false,
+  "formal_study_id": "tts-6e8e8a474d4faa08",
+  "formal_participants": 0,
+  "formal_recall_accuracy": null,
+  "formal_mean_clarity": null,
+  "existing_forms_unchanged": true,
+  "device_synthesis_verified_audio_count": 17,
+  "device_source_git_commit": null,
+  "device_pi_cache_performance_measured": false,
+  "desktop_d_e_turns": 11,
+  "desktop_d_e_wav_count": 9,
+  "desktop_d_e_controls": 2,
+  "desktop_integration_status": "ok",
+  "desktop_integration_checks": {
+    "all_events_completed": true,
+    "replace_preserves_task_state": true,
+    "repeats_use_last_reply": true,
+    "normal_repeats_keep_audio": true,
+    "slow_repeats_keep_audio": true,
+    "slow_is_longer": true,
+    "repeat_requests_hit_cache": true,
+    "controls_have_no_audio": true,
+    "control_actions_match": true,
+    "normal_rate_restored": true,
+    "distinct_output_paths_and_turns": true,
+    "actual_output_sample_rate": true
+  },
+  "dialogue_commit": "8ebd4f3bf1e19e0a84a21c300fafe36df2f05997",
+  "machine_audio_count": 15,
+  "machine_recognizers": [
+    "course WeNet attention",
+    "Whisper base multilingual"
+  ],
+  "machine_asr_is_human_listening": false,
+  "tests": [
+    {
+      "environment": "Windows Python 3.10.4, project-local temporary directory",
+      "count": 40,
+      "status": "OK"
+    },
+    {
+      "environment": "Ubuntu Python 3.10.12 x86_64",
+      "count": 40,
+      "status": "OK"
+    }
+  ],
+  "pending_external": [
+    "A Raspberry Pi playback/stop/microphone and turn logs"
+  ],
+  "evidence_sha256": {
+    "experiments/results/tts_stage_20261203/dialogue-cache-linux/results.json": "807f964898f4a3c9903e121b3f39370c96cc2adad3c0aff00761059337f24af3",
+    "experiments/results/tts_stage_20261203/unit-tests-windows.txt": "8d86c2d0ac57d3a0f60fafc5664bacef4203d932ba3931f419376187e3699589",
+    "experiments/results/tts_stage_20261203/unit-tests-linux.txt": "318b0dc6091f9c293ed0288dc32da277fe6428d034fbf4a2892623067517fca3",
+    "experiments/results/tts_pi_piper_20261203/source/pi-piper-armhf-01.tar.gz": "8743f821e80cef5972d20e6457f3ef109bcf503c4a5490d900faa2c52a1416a9",
+    "experiments/results/tts_machine_20261203/results.json": "96386e987022133f327a5539af2057321d447860da27493e23b43e81238622fa",
+    "experiments/results/tts_machine_20261203/whisper-results.json": "73a816a787320c2637861f6b45a46477d3bb2f43d983818eddd2ef342c13d9a1",
+    "experiments/results/tts_machine_20261203/comparison.json": "45cedff330937103d714921dc15f43df60a1e87ae3e93cec67fe4361b5b3e43b"
+  }
+}

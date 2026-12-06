@@ -1,0 +1,28 @@
+{
+  "status": "not_measured",
+  "participant_count": 0,
+  "response_count": 0,
+  "conditions": {
+    "optimized-normal": {
+      "response_count": 0,
+      "target_hits": 0,
+      "target_count": 0,
+      "recall_accuracy": null,
+      "mean_clarity": null
+    },
+    "optimized-slow": {
+      "response_count": 0,
+      "target_hits": 0,
+      "target_count": 0,
+      "recall_accuracy": null,
+      "mean_clarity": null
+    },
+    "raw-normal": {
+      "response_count": 0,
+      "target_hits": 0,
+      "target_count": 0,
+      "recall_accuracy": null,
+      "mean_clarity": null
+    }
+  }
+}

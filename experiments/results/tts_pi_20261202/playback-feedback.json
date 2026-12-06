@@ -1,0 +1,10 @@
+{
+  "source": "user-supplied screenshot of onsite feedback",
+  "source_image": "codex-clipboard-0f1bc7e3-c7f9-4038-98e0-a8fb668eb8dc.png",
+  "source_image_sha256": "7c7f0c489d7e10ffb259c916574784bbf4370032bf5aa427b9f5c689b1f66b24",
+  "quote": "正常版和慢速版均能通过树莓派扬声器播放。慢速版明显更慢，试听时未发现语音截断，能听到轻微杂音，合成语音整体略显粗糙、生硬。",
+  "classification": "qualitative playback feedback, not a scored listening study",
+  "formal_listening_participants": 0,
+  "clarity_score": null,
+  "recall_accuracy": null
+}

@@ -1,0 +1,2 @@
+duration_model.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+task_demo.jsonl text eol=lf

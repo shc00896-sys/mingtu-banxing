@@ -1,0 +1,142 @@
+[
+  {
+    "turn_id": "ready",
+    "text": "明途伴行已准备好。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "明途伴行已准备好。",
+        "pause_ms": 0,
+        "synthesis_ms": 405.732,
+        "audio_duration_s": 2.5019,
+        "voice": "cmn",
+        "rate_parameter": 175
+      }
+    ],
+    "audio": "ready.wav",
+    "backend": "espeak-ng",
+    "status": "ok",
+    "sample_rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 55167,
+    "duration_s": 2.5019,
+    "peak": 26998,
+    "rms": 3614.372,
+    "sha256": "01aae71c5c822ba840acf2a41f4ffeb979815cad0e7a36099bf78c176feace6c",
+    "tts_ms": 669.561
+  },
+  {
+    "turn_id": "listening",
+    "text": "我在，请说。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "我在,请说。",
+        "pause_ms": 0,
+        "synthesis_ms": 354.84,
+        "audio_duration_s": 1.4763,
+        "voice": "cmn",
+        "rate_parameter": 175
+      }
+    ],
+    "audio": "listening.wav",
+    "backend": "espeak-ng",
+    "status": "ok",
+    "sample_rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 32552,
+    "duration_s": 1.4763,
+    "peak": 28904,
+    "rms": 3708.904,
+    "sha256": "66129505d60afaafea5e5789eb997dbd51aedfe24306d4be1b5d743fad22593d",
+    "tts_ms": 633.33
+  },
+  {
+    "turn_id": "processing",
+    "text": "正在处理，请稍等。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "正在处理,请稍等。",
+        "pause_ms": 0,
+        "synthesis_ms": 238.777,
+        "audio_duration_s": 2.3309,
+        "voice": "cmn",
+        "rate_parameter": 175
+      }
+    ],
+    "audio": "processing.wav",
+    "backend": "espeak-ng",
+    "status": "ok",
+    "sample_rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 51397,
+    "duration_s": 2.3309,
+    "peak": 26870,
+    "rms": 3500.43,
+    "sha256": "ddbb7164b846622a7a4060d5a440e8a56ee0511f9f593ff68af0995fc666e921",
+    "tts_ms": 436.975
+  },
+  {
+    "turn_id": "retry",
+    "text": "没有听清，请再说一遍。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "没有听清,请再说一遍。",
+        "pause_ms": 0,
+        "synthesis_ms": 169.865,
+        "audio_duration_s": 2.866,
+        "voice": "cmn",
+        "rate_parameter": 175
+      }
+    ],
+    "audio": "retry.wav",
+    "backend": "espeak-ng",
+    "status": "ok",
+    "sample_rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 63195,
+    "duration_s": 2.866,
+    "peak": 28701,
+    "rms": 3673.612,
+    "sha256": "cfba21a5be9b55c0aa9ec3c4626306d5d1d0739c10592ea4881ffd4a11c09b41",
+    "tts_ms": 321.201
+  },
+  {
+    "turn_id": "not-found",
+    "text": "暂时没有找到答案，请换一种说法。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "暂时没有找到答案,请换一种说法。",
+        "pause_ms": 0,
+        "synthesis_ms": 465.445,
+        "audio_duration_s": 4.0805,
+        "voice": "cmn",
+        "rate_parameter": 175
+      }
+    ],
+    "audio": "not-found.wav",
+    "backend": "espeak-ng",
+    "status": "ok",
+    "sample_rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 89974,
+    "duration_s": 4.0805,
+    "peak": 30529,
+    "rms": 4229.483,
+    "sha256": "3a2a75bf468f2607846078d920b6f1da384c129bf9122137f9bf9c365358ec10",
+    "tts_ms": 676.464
+  }
+]

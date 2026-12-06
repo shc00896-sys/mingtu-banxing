@@ -1,0 +1,119 @@
+{
+  "source_archive_sha256": "c021ce21693071327afb43709eed2a81bc5c94705e55a83315cb5ddc921b64b6",
+  "scope": "returned aggregate same-sentence engineering playback feedback; not the anonymous 15-clip recall study",
+  "reported_participants": 3,
+  "participant_level_records_available": false,
+  "reported_rating_observations": 15,
+  "unique_sentences": 1,
+  "prompt": "请带上钥匙和手机。",
+  "reported_repeated_content": "请带上钥匙和手机",
+  "numeric_recall_accuracy": null,
+  "recall_limit": "aggregate repeated content only; no per-person/per-clip transcription or controlled recall procedure",
+  "clarity_scale": [
+    1,
+    5
+  ],
+  "clarity_by_clip": [
+    {
+      "file": "01-pi-normal.wav",
+      "reported_raters": 3,
+      "reported_identical_clarity_score": 4,
+      "reported_mean_clarity": 4.0
+    },
+    {
+      "file": "02-pi-slow.wav",
+      "reported_raters": 3,
+      "reported_identical_clarity_score": 4,
+      "reported_mean_clarity": 4.0
+    },
+    {
+      "file": "03-desktop-candidate-normal.wav",
+      "reported_raters": 3,
+      "reported_identical_clarity_score": 5,
+      "reported_mean_clarity": 5.0
+    },
+    {
+      "file": "04-desktop-candidate-slow.wav",
+      "reported_raters": 3,
+      "reported_identical_clarity_score": 5,
+      "reported_mean_clarity": 5.0
+    },
+    {
+      "file": "05-pi-normal-gain075.wav",
+      "reported_raters": 3,
+      "reported_identical_clarity_score": 4,
+      "reported_mean_clarity": 4.0
+    }
+  ],
+  "qualitative_feedback": [
+    {
+      "file": "01-pi-normal.wav",
+      "played": "yes",
+      "noise_notes": "",
+      "naturalness_notes": "听感有点粗糙",
+      "truncated": "no",
+      "speed_notes": "",
+      "device_volume": "树莓派扬声器，音量正常"
+    },
+    {
+      "file": "02-pi-slow.wav",
+      "played": "yes",
+      "noise_notes": "",
+      "naturalness_notes": "听感有点粗糙",
+      "truncated": "no",
+      "speed_notes": "放慢后的节奏还可以",
+      "device_volume": "树莓派扬声器，音量正常"
+    },
+    {
+      "file": "03-desktop-candidate-normal.wav",
+      "played": "yes",
+      "noise_notes": "",
+      "naturalness_notes": "比 01 更自然",
+      "truncated": "no",
+      "speed_notes": "",
+      "device_volume": "树莓派扬声器，音量正常"
+    },
+    {
+      "file": "04-desktop-candidate-slow.wav",
+      "played": "yes",
+      "noise_notes": "",
+      "naturalness_notes": "",
+      "truncated": "no",
+      "speed_notes": "慢速比 02 更合适",
+      "device_volume": "树莓派扬声器，音量正常"
+    },
+    {
+      "file": "05-pi-normal-gain075.wav",
+      "played": "yes",
+      "noise_notes": "比 01 的杂音有所减轻",
+      "naturalness_notes": "",
+      "truncated": "no",
+      "speed_notes": "",
+      "device_volume": "树莓派扬声器，音量正常"
+    }
+  ],
+  "device": {
+    "reported_model": "Raspberry Pi 4 Model B",
+    "reported_os": "Raspbian 13",
+    "reported_user_space": "armhf",
+    "reported_python": "3.13.5",
+    "reported_python_pointer_bits": 32,
+    "check_command": "python3 -c \"import struct; print(struct.calcsize('P')*8)\""
+  },
+  "formal_15_clip_study": {
+    "completed_forms_returned": 0,
+    "measured_participants": 0,
+    "recall_accuracy": null,
+    "mean_clarity": null
+  },
+  "interpretation": [
+    "Candidate playback was preferred in this small, single-sentence group feedback.",
+    "Lowering PCM gain to 0.75 reportedly reduced noise; no objective noise-source identification.",
+    "Playback of desktop-generated WAVs is not evidence of on-device Piper inference."
+  ],
+  "source_file_sha256": {
+    "e-playback-listening-results.txt": "13ecba234c8eaf8b793eb0000f0b24e35f0a2092e61f8cb5965409979b1c92dd",
+    "feedback.csv": "045a337aa8c8744a7bb8a5c1d056759a94775e7754d8d6b1f323c372fb2fef44",
+    "python-pointer-bits.txt": "8e57288c35bbfb667047ace7170da36f2f44a8cc6bc62b82343ed241b225370a"
+  }
+}
