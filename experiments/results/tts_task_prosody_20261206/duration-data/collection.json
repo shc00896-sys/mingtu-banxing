@@ -1,0 +1,18 @@
+{
+  "scope": "actual native Piper audio-duration measurements on desktop; no listener labels",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "text_sha256": "6645d1161fe0b29dcb5c2af4e473a341c39bc843fbc92ff9f96624f3e9c480b3",
+  "voice_model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+  "voice_config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+  "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+  "scales": [
+    1.0,
+    1.35,
+    2.0
+  ],
+  "extra_sentence_silence": 0,
+  "one_process_per_scale": true,
+  "human_participants": 0,
+  "human_clarity_scores": null
+}

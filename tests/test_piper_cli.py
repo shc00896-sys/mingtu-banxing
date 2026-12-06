@@ -57,6 +57,24 @@ class NativePiperTest(unittest.TestCase):
                 self.assertIsNone(row["audio"])
                 self.assertEqual(list((root / "audio").iterdir()), [])
 
+    def test_task_scale_is_explicit_and_invalid_values_never_launch_native(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            backend = self.fixture(root)
+            def render(command, **kwargs):
+                self.assertEqual(command[command.index("--length_scale") + 1], "1.35")
+                rows = [json.loads(x) for x in kwargs['input'].decode('utf-8').splitlines()]
+                for row in rows:
+                    FakeBackend().synthesize(row['text'], Path(row['output_file']), 'normal')
+                return subprocess.CompletedProcess(command, 0, stdout=b'', stderr=b'')
+            with patch('tts.piper_cli.subprocess.run', side_effect=render) as process:
+                details = backend.synthesize_scaled_batch([{'text': '水杯'}], root, 1.35)
+                self.assertEqual(details[0]['length_scale'], 1.35)
+                for value in [True, 0, -1, 2.1, float('nan'), float('inf'), '1.35']:
+                    with self.assertRaises(ValueError):
+                        backend.synthesize_scaled_batch([{'text': '水杯'}], root, value)
+                self.assertEqual(process.call_count, 1)
+
     def test_missing_explicit_native_assets_is_a_structured_failure(self):
         row = SpeechSynthesizer(backend="piper-cli").synthesize("你好")
         self.assertEqual(row["status"], "error")

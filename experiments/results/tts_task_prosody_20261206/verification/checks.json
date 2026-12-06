@@ -1,0 +1,17 @@
+{
+  "windows_tests": 58,
+  "linux_tests": 58,
+  "status": "passed",
+  "test_command": "python -B -m unittest discover -s tests -v",
+  "windows_python": "3.10.4",
+  "linux_python": "3.10.12",
+  "cli_probe": "actual desktop native Piper + new JSONL CLI + shell handoff script",
+  "new_pi_test": false,
+  "human_participants": 0,
+  "raw_console_logs": {
+    "task-prosody-cli-probe.txt": "0081233c7adaa6cfc9e10ef59e42cef0fd54ea483de4a4a141df205e8f57a807",
+    "task-prosody-native-evaluation.txt": "4281ebf3c687760a9b72536e97874b47c849665e44ab5baddb6fdbe1d03f1476",
+    "task-prosody-windows-tests.txt": "ec499e0bf3ca48eecbe64a049329ea325881a821a5a1b5b1ada5a7071771e1e4"
+  },
+  "note": "WSL console wrapper inserts NUL/encoding noise; JSON and WAV records are the measurement evidence."
+}

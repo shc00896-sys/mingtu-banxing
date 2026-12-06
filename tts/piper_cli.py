@@ -44,8 +44,14 @@ class PiperCliBackend:
     def synthesize(self, text: str, path: Path, rate: str) -> dict:
         return self._render([(text, path)], rate)[0]
 
-    def _render(self, items: list[tuple[str, Path]], rate: str) -> list[dict]:
-        scale = self.length_scale * (self.slow_scale if rate == "slow" else 1)
+    def synthesize_scaled_batch(self, segments: list[dict], folder: Path, scale: float) -> list[dict]:
+        if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not math.isfinite(scale) or not 1 <= scale <= 2:
+            raise ValueError("task scale must be finite and in [1,2]")
+        return self._render([(item["text"], folder / f"part-{index}.wav")
+                             for index, item in enumerate(segments)], "normal", scale_factor=scale)
+
+    def _render(self, items: list[tuple[str, Path]], rate: str, *, scale_factor=None) -> list[dict]:
+        scale = self.length_scale * (scale_factor if scale_factor is not None else self.slow_scale if rate == "slow" else 1)
         payload = "".join(json.dumps({"text": text, "output_file": str(path.resolve())},
                                      ensure_ascii=False) + "\n" for text, path in items)
         started = time.perf_counter()

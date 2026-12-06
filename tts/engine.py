@@ -65,6 +65,7 @@ class SpeechSynthesizer:
         self.cache_size = cache_size
         self.backend = backend
         self.backend_options = backend_options
+        self._task_renderer = None
 
     def _get_backend(self):
         from .cache import SegmentCache
@@ -162,6 +163,40 @@ class SpeechSynthesizer:
         result["tts_ms"] = round((time.perf_counter() - started) * 1000, 3)
         return result
 
+    def _get_task_renderer(self):
+        from .cache import SegmentCache
+        from .task_render import TaskRenderer
+        if self._task_renderer is None:
+            backend = self._initialize_backend()
+            if isinstance(backend, SegmentCache):
+                backend = backend.backend
+            self._task_renderer = TaskRenderer(self.output_dir, backend, gain=self.pcm_gain, cache_size=self.cache_size)
+        return self._task_renderer
+
+    def synthesize_task(self, text, *, task_type=None, units=None, policy="budget", budget_s=None,
+                        speech_rate="normal", turn_id=None, session_id=None, duration_model=None):
+        from .duration import DurationPredictor
+        from .task_plan import make_plan
+        started = time.perf_counter()
+        predictor = DurationPredictor(duration_model) if duration_model is not None else DurationPredictor()
+        plan = make_plan(text, task_type=task_type, units=units, policy=policy, budget_s=budget_s,
+                         predictor=predictor, base_rate=speech_rate)
+        planning_ms = round((time.perf_counter() - started) * 1000, 3)
+        result = self._get_task_renderer().render(plan, turn_id=turn_id, session_id=session_id)
+        result.update(planning_ms=planning_ms, total_task_ms=round((time.perf_counter()-started)*1000, 3))
+        return result
+
+    def repeat_units(self, *, session_id, source_turn_id, unit_ids, turn_id, speech_rate=None, duration_model=None):
+        from .duration import DurationPredictor
+        started = time.perf_counter()
+        predictor = DurationPredictor(duration_model) if duration_model is not None else DurationPredictor()
+        renderer = self._get_task_renderer()
+        plan = renderer.replay_plan(session_id, source_turn_id, unit_ids, predictor, requested_rate=speech_rate)
+        result = renderer.render(plan, turn_id=turn_id, session_id=session_id)
+        result.update(total_task_ms=round((time.perf_counter()-started)*1000, 3),
+                      replay_source_turn_id=source_turn_id, replay_unit_ids=unit_ids)
+        return result
+
     def handle_dialogue(self, event: dict) -> dict:
         if not isinstance(event, dict):
             raise ValueError("dialogue event must be an object")
@@ -174,7 +209,15 @@ class SpeechSynthesizer:
         if action in {"stop", "set_rate"}:
             return {"status": "control", "action": action, "audio": None,
                     "speech_rate": rate, "turn_id": event.get("turn_id")}
+        if action == "repeat_units":
+            return self.repeat_units(session_id=event.get("session_id"), source_turn_id=event.get("source_turn_id"),
+                                     unit_ids=event.get("unit_ids"), turn_id=event.get("turn_id"),
+                                     speech_rate=event.get("speech_rate"))
         if action not in {None, "repeat"}:
             raise ValueError("unsupported playback action")
         text = event.get("repeat_text") if action == "repeat" else event.get("reply_text")
+        if "prosody_policy" in event:
+            return self.synthesize_task(text, task_type=event.get("task_type"), units=event.get("units"),
+                policy=event["prosody_policy"], budget_s=event.get("budget_s"), speech_rate=rate,
+                turn_id=event.get("turn_id"), session_id=event.get("session_id"))
         return self.synthesize(text, rate, turn_id=event.get("turn_id"))

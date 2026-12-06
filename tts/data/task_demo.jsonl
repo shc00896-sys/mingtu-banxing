@@ -1,0 +1,5 @@
+{"turn_id":"task-01","session_id":"demo-session","reply_text":"清单里有钥匙、水杯、雨伞。","task_type":"checklist","prosody_policy":"budget"}
+{"turn_id":"task-02","session_id":"demo-session","action":"repeat_units","source_turn_id":"task-01","unit_ids":["item-2"]}
+{"turn_id":"task-03","session_id":"demo-session","reply_text":"本条是测试号码：13800138000。","task_type":"phone","prosody_policy":"budget"}
+{"turn_id":"task-04","session_id":"demo-session","action":"repeat_units","source_turn_id":"task-03","unit_ids":["number-3"]}
+{"turn_id":"task-05","session_id":"demo-session","action":"stop"}

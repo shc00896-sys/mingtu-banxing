@@ -213,3 +213,58 @@ python -B -m tts.score_listening output/listening-new/public/form-01.csv --answe
 固定提示可复跑 `python -B -m tts.build_prompts --backend sapi --output output/prompts`；树莓派可运行 `sh scripts/run_tts_pi.sh tts/data/demo.jsonl`。SAPI 在一次请求内复用语音对象处理各段，逐段 `synthesis_ms` 不包含共享进程的启动时间，完整请求耗时见 `tts_ms`。
 
 接口参考：[Microsoft WAV 输出文档](https://learn.microsoft.com/en-us/dotnet/api/system.speech.synthesis.speechsynthesizer.setoutputtowavefile?view=netframework-4.8.1)、[eSpeak NG 官方项目](https://github.com/espeak-ng/espeak-ng)、[pypinyin 官方实现](https://github.com/mozillazg/python-pinyin/blob/master/pypinyin/core.py)。
+
+## 任务感知播报与自训练时长模型（2026-12-06）
+
+新增显式选择的任务播报接口，针对电话号码、物品清单、操作步骤、替换确认和服务条件分块。
+合成波形仍来自固定的中文 Piper；本项目自行训练的是 **586参数的时长残差网络**，并实现了
+时间预算下的分段语速规划、按段索引重读。未重新训练 Piper 声学模型，也未用真人清晰度作为标签。
+训练与独立验证见 [实验说明](../experiments/task_prosody/README.md)。
+
+```python
+engine = SpeechSynthesizer("output/task-aware", backend="piper-cli",
+    executable="output/piper-armhf/piper/piper",
+    model_path="output/piper-model/zh_CN-huayan-medium.onnx",
+    pcm_gain=0.75, cache_size=16)
+whole = engine.synthesize_task("清单里有钥匙、水杯、雨伞。",
+    task_type="checklist", policy="budget", session_id="S01", turn_id="T01")
+piece = engine.repeat_units(session_id="S01", source_turn_id="T01",
+    unit_ids=["item-2"], turn_id="T02")
+```
+
+`budget` 对关键单元在1.0、1.35、2.0三个 length scale 中选择，其他单元保持1.0；
+`semantic` 只分块、加任务停顿，全部1.0；`uniform-normal/uniform-slow` 用于分块内部对照。
+显式 `speech_rate="slow"` 优先保留用户要求，全部使用2.0。
+默认预算是预测正常播报时长（含停顿）的1.4倍，可用 `budget_s` 指定0至120秒之间的预算。
+模型先预测每个单元时长，加验证集欠估分位裕量，再用多选择背包规划。
+“关键程度”与放慢效用是可检查的人工设计权重，尚未从用户听测中学习；放慢未必改善理解。
+
+返回 `prosody_plan`、字符偏移、真实帧索引、分组缓存命中、模型指纹、预测预算和实测超时量。
+预算是预测约束，不能当作实际截止时间保证。不可行时仍保留全部文字并标记不可行。
+规则切分必须逐字覆盖规范化文本；D岗也可传入 `units` 明确指定语义边界，禁止删除或重排内容。
+未知或过长单元会报错，不会擅自改写业务答案。
+
+`repeat_units` 要求同一个串行引擎实例、同一会话、原 turn_id 与正确 unit_ids。
+手机号组为 `number-1/2/3`，清单为 `item-1...`，步骤为 `step-1...`，替换为 `old-value/new-value`；
+真实ID以源结果的 `prosody_plan.units` 为准。“重读第二项”等自然语言识别仍由D岗完成。
+重读保持原片段语速、原顺序，省去最后停顿；不会跨会话检索历史。
+索引最多32轮、128KiB序列化元数据；本接口单独持有最多8MiB原始音频缓存。
+与旧接口混用时两套缓存分别受限，合计上限16MiB原始音频；默认缓存关闭。
+源单元淘汰后只重新合成所选单元；源轮索引淘汰后明确失败。
+
+本接口目前只适用于有显式分段scale能力的原生 `piper-cli`。
+同档位单元共享一次原生进程，不同档位会多次加载模型，因此首次合成可能更慢。
+`tts_ms` 是渲染阶段，`planning_ms` 是规划阶段，`total_task_ms` 包含整个新接口调用。
+推理只用Python标准库，树莓派无需为此安装PyTorch；仍需在实际设备验证新的预算与耗时。
+
+JSONL示例与板端文件探针：
+
+```sh
+sh scripts/check_task_tts_pi.sh output/pi-task-aware-01
+```
+
+或使用 `python3 -B -m tts.task_cli tts/data/task_demo.jsonl --output output/task-demo-new
+--piper-executable output/piper-armhf/piper/piper --piper-model output/piper-model/zh_CN-huayan-medium.onnx
+--pcm-gain 0.75 --cache-size 16`（写成一行运行）。
+预期四个WAV、一个停止控制事件，脚本保留失败日志并打包；它不会播放扬声器或完成真人听测。
+旧 `synthesize()`、默认CLI和未带 `prosody_policy` 的对话继续使用原基线；未修改A/B/C/D模块。

@@ -1,0 +1,47 @@
+{
+  "scope": "machine duration/file checks; not listener comprehension",
+  "comparison_requests": 120,
+  "task_texts": 30,
+  "verified_wavs_in_this_archive": 760,
+  "wavs_not_in_this_archive": 0,
+  "by_task": {
+    "checklist": {
+      "legacy-normal": 6.207583333333334,
+      "legacy-slow": 9.26295,
+      "semantic-normal": 6.757233333333334,
+      "budget-neural": 8.208466666666666
+    },
+    "confirmation": {
+      "legacy-normal": 2.8251,
+      "legacy-slow": 3.7790500000000002,
+      "semantic-normal": 4.508666666666667,
+      "budget-neural": 5.671583333333333
+    },
+    "phone": {
+      "legacy-normal": 5.890133333333333,
+      "legacy-slow": 8.875816666666667,
+      "semantic-normal": 7.759516666666666,
+      "budget-neural": 9.744816666666667
+    },
+    "service": {
+      "legacy-normal": 6.6068,
+      "legacy-slow": 9.53445,
+      "semantic-normal": 6.656466666666667,
+      "budget-neural": 7.2853666666666665
+    },
+    "steps": {
+      "legacy-normal": 6.539816666666667,
+      "legacy-slow": 9.494533333333333,
+      "semantic-normal": 6.861666666666666,
+      "budget-neural": 7.674366666666667
+    }
+  },
+  "human_participants": 0,
+  "human_accuracy": null,
+  "pi_new_optimization_tested": false,
+  "neural_shorter_than_legacy_slow_cases": 18,
+  "relative_mean_playback_reduction_vs_slow": 0.057689489776978964,
+  "chosen_units_duration_mae_s": 0.16716720798497076,
+  "chosen_units_count": 114,
+  "note": "Whole-text duration validation does not establish all-scale unit calibration. These unit errors concern only chosen actions."
+}

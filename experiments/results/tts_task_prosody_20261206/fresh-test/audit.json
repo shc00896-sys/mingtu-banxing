@@ -1,0 +1,103 @@
+{
+  "scope": "30 fresh authored texts, three scales; desktop generated audio duration only",
+  "frozen": {
+    "created_at_utc": "2026-12-06T06:21:10.954728+00:00",
+    "model_sha256": "b8ac0377a4bf2361107b717f84fc40eb07473684c113124652882a0fa3d4d4ee",
+    "prediction_code_sha256": "1b84c4d450d853a1363b35bb141c18aa04285eaeb05fde871ed5efa2343fded5",
+    "cases_sha256": "c5334fe3c07937132eb5926364a22415d38a11b69f60301946d2a1bec6711e9c",
+    "predictions_sha256": "b15f068fa45601a8774ee9eda5a2aface6cf6ed71e07ca618546e88841689177",
+    "fresh_texts": 30,
+    "predictions": 90,
+    "audio_generated_at_freeze": false,
+    "old_test_used_to_fit_v2": false,
+    "human_participants": 0
+  },
+  "wavs_verified": 90,
+  "text_overlap_with_original": 0,
+  "test_unit": "text; three correlated rate variants per text",
+  "metrics": {
+    "character_linear": {
+      "count": 90,
+      "mae_s": 0.7409091387843846,
+      "rmse_s": 0.8809099866392115,
+      "mape": 0.13381931651099646
+    },
+    "residual_mlp": {
+      "count": 90,
+      "mae_s": 0.5877018953958986,
+      "rmse_s": 0.7481675035394065,
+      "mape": 0.11145219757301733
+    }
+  },
+  "by_task": {
+    "character_linear": {
+      "checklist": {
+        "count": 18,
+        "mae_s": 0.6686196678412749,
+        "rmse_s": 0.8021925369108054,
+        "mape": 0.1284381252070932
+      },
+      "confirmation": {
+        "count": 18,
+        "mae_s": 0.5830781169127501,
+        "rmse_s": 0.7525433200227479,
+        "mape": 0.17550194106345407
+      },
+      "phone": {
+        "count": 18,
+        "mae_s": 0.807146544111167,
+        "rmse_s": 0.915956126921531,
+        "mape": 0.1194450041983793
+      },
+      "service": {
+        "count": 18,
+        "mae_s": 0.8643719336358459,
+        "rmse_s": 0.9979089526525895,
+        "mape": 0.12369036715691671
+      },
+      "steps": {
+        "count": 18,
+        "mae_s": 0.7813294314208848,
+        "rmse_s": 0.9139911398848157,
+        "mape": 0.12202114492913901
+      }
+    },
+    "residual_mlp": {
+      "checklist": {
+        "count": 18,
+        "mae_s": 0.444634326157633,
+        "rmse_s": 0.5433727747734449,
+        "mape": 0.08137514757955967
+      },
+      "confirmation": {
+        "count": 18,
+        "mae_s": 0.7422102482526096,
+        "rmse_s": 0.9342247813021924,
+        "mape": 0.22066663392001284
+      },
+      "phone": {
+        "count": 18,
+        "mae_s": 0.45338320173253244,
+        "rmse_s": 0.5735830966889347,
+        "mape": 0.06521320218060364
+      },
+      "service": {
+        "count": 18,
+        "mae_s": 0.7263658565954291,
+        "rmse_s": 0.8909143944664252,
+        "mape": 0.10489237958315152
+      },
+      "steps": {
+        "count": 18,
+        "mae_s": 0.5719158442412886,
+        "rmse_s": 0.7127532008508083,
+        "mape": 0.08511362460175899
+      }
+    }
+  },
+  "human_participants": 0,
+  "human_clarity": null,
+  "pi_new_optimization_tested": false,
+  "mae_relative_reduction": 0.20678276912585303,
+  "validation_margin_coverage_on_fresh_whole_text": 0.9777777777777777
+}

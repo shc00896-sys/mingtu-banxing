@@ -1,0 +1,12 @@
+{
+  "created_at_utc": "2026-12-06T06:21:10.954728+00:00",
+  "model_sha256": "b8ac0377a4bf2361107b717f84fc40eb07473684c113124652882a0fa3d4d4ee",
+  "prediction_code_sha256": "1b84c4d450d853a1363b35bb141c18aa04285eaeb05fde871ed5efa2343fded5",
+  "cases_sha256": "c5334fe3c07937132eb5926364a22415d38a11b69f60301946d2a1bec6711e9c",
+  "predictions_sha256": "b15f068fa45601a8774ee9eda5a2aface6cf6ed71e07ca618546e88841689177",
+  "fresh_texts": 30,
+  "predictions": 90,
+  "audio_generated_at_freeze": false,
+  "old_test_used_to_fit_v2": false,
+  "human_participants": 0
+}
