@@ -61,6 +61,14 @@ python -B -m dialogue.evaluate_confirmation --output confirmation-results.json
 3. 用 `session_id` 隔离待确认动作。确认仅作用于同一会话的下一条输入，提交前核对快照和确认候选。取消、失败包或新指令会结束上一次确认。同一会话最近 16 个带非空字符串 `turn_id` 的请求复用第一次结果。
 4. 现有 FAQ、清单查询和播报动作继续使用原接口。D 仍使用 Python 3.10+ 标准库，算法不依赖外部模型。
 
+### 采用技术与创新点
+
+![D 岗采用技术与创新点](figures/confirmation-technology.png)
+
+答辩时可以这样介绍。我们先用正则把转写解析成操作和物品，再在同一清单快照上试算各候选会产生什么结果。**创新点是把清单变更的风险用于确认决策**。普通、无分歧的写入直接执行。候选有分歧、只有备选有效，或涉及替换、结束时，先暂存动作，等用户明确确认或选择后再写入。
+
+候选转写沿用 ASR 的输出。D 负责候选效果比较、会话内暂存和确认提交，采用 Python 标准库实现。[ASR 多候选与对话状态](https://www.isca-archive.org/interspeech_2008/williams08_interspeech.html) · [语音对话的异常澄清](https://www.isca-archive.org/interspeech_2005/krum05_interspeech.html)
+
 ### D 岗技术流程图
 
 ![D 岗清单选择性确认流程](figures/confirmation-flow.png)
@@ -113,7 +121,7 @@ result = engine.handle_request({
 
 ![同一批 20 个标注转写案例的三种清单执行策略对照](figures/confirmation-comparison.png)
 
-选择性确认较直接执行多得到 **6 个正确案例**，少发生 **6 次错误写入**。和每次都确认同为 **18/20**，额外确认从 **15 轮降到 7 轮**，同时多出 **1 次错误写入**。答辩 PPT 可直接使用流程图和对照图，两张均为 16:9 PNG。[逐例评估结果](../data/dialogue/confirmation_results.json)
+选择性确认较直接执行多得到 **6 个正确案例**，少发生 **6 次错误写入**。和每次都确认同为 **18/20**，额外确认从 **15 轮降到 7 轮**，同时多出 **1 次错误写入**。答辩 PPT 可直接使用技术与创新图、流程图和对照图，三张均为 16:9 PNG。[逐例评估结果](../data/dialogue/confirmation_results.json)
 
 选择性确认剩余的一次误写是「添加帽子」只有「添加冒者」这一条转写，形式上仍是一条合法的添加指令。以上是开发阶段的转写回放，包含口语误识别案例与人工构造的候选情形。实际效果还需用独立真人录音验证。
 
