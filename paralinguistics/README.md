@@ -100,26 +100,33 @@ python -B -m unittest paralinguistics.test_perceive paralinguistics.test_fronten
 
 ### 声纹前端对齐（会影响已登记的模板）
 
-WeSpeaker / 3D-Speaker 的 ONNX 声纹模型是按 Kaldi 的 80 维 log-mel Fbank 训练出来的。
-此前 `speaker.py` 里的手写前端用的是 Hamming 窗、`snip_edges=true`、HTK Mel 刻度和 `1e-6`
-对数下限，与训练前端不一致：同一段音频算出的嵌入与参考实现余弦只有 **0.845**，
-把同人和访客的分数一起推高。现改为 `paralinguistics/frontend.py`（Povey 窗、
-`snip_edges=false`、20 Hz–7600 Hz、FLT_EPSILON 下限、16 位幅度），
-并与 `torchaudio.compliance.kaldi.fbank` 对拍（最大误差 < 5e-3，见 `test_frontend.py`）。
+WeSpeaker 的 ONNX 声纹模型吃的是 80 维 Kaldi fbank。以官方 `wespeaker/bin/infer_onnx.py`
+的 `compute_fbank` 为准：波形乘 32768，`kaldi.fbank(num_mel_bins=80, frame_length=25,
+frame_shift=10, dither=0, window_type="hamming", use_energy=False)`——也就是
+**Hamming 窗、20 Hz–Nyquist、snip_edges=true、去直流、FLT_EPSILON 对数下限**——
+最后按维减均值（CMN，不做 CVN）。
 
-标贝课程语料 + `wespeaker_zh_cnceleb_resnet34.onnx` 上的对照（余弦相似度）：
+此前 `speaker.py` 里的手写版本用 HTK Mel 刻度、`high_freq=7600` 和 `1e-6` 下限，
+低频/近静音帧的数值与训练前端不一致，**在干净语音上把异人分数抬高了一倍多**。
+现在 `paralinguistics/frontend.py` 与之对齐，并与 `torchaudio.compliance.kaldi.fbank`
+同参数对拍（最大误差 1.8e-4，见 `test_frontend.py`）。三组数据的对照（余弦相似度）：
 
-| 前端 | 同人 047↔053 | 同人 047↔090 | 同人 053↔090 | 异人 047↔AISHELL | 同异间隔 |
-|---|---:|---:|---:|---:|---:|
-| 旧（Hamming / HTK Mel / snip=true） | 0.774 | — | — | 0.233 | 0.54 |
-| **新（Kaldi / Povey / snip=false）** | **0.800** | **0.856** | **0.844** | **0.092** | **0.71** |
+| 前端 | 课程语料：同人 28 对 / 异人 8 对 | 真机 9 条：同人 6 对 / 异人 15 对 |
+|---|---|---|
+| 旧手写（Hamming / HTK Mel / 7600 / 1e-6） | 同人 0.835（最低 0.761），异人 **0.231**（最高 0.272） | 同人 0.826（最低 0.767），异人 0.496（最高 0.581） |
+| **官方（Hamming / Kaldi Mel / Nyquist / eps）** | 同人 0.821（最低 0.728），异人 **0.073**（最高 0.116） | 同人 0.828（最低 0.779），异人 0.463（最高 **0.636**） |
+| 中途试过的 Povey / snip=false / 7600 | 同人 0.843（最低 0.770），异人 0.102（最高 0.136） | 同人 0.808（最低 0.739），异人 0.467（最高 0.639） |
 
-用新前端、阈值 0.85、登记 3 条标贝 + 4 条测试 + 1 条访客跑 `evaluate`：
-登记用户 4/4 命中（0.855–0.902），访客 0.089 → 误认 0/1。
+三点结论：
 
-**注意**：注册表现在记录 `frontend` 指纹，旧的 `speakers.json` 会直接报
-`Registry feature frontend mismatch`，需要重新 `enroll`（2 分钟）；12 月 2 日表里的分数
-是旧前端测的，换前端后请用 `--sweep` 重新定阈值并更新表格。
+1. 干净语音上，官方前端的异人分数从 0.23 降到 0.07，这是最主要的收益；
+2. 真机数据上同人分数基本持平（0.828 vs 0.826）、异人均值下降（0.463 vs 0.496），
+   但**最高的异人对（`s01_enroll1 ↔ guest_test` = 0.636）反而略高**——这位访客与 S01
+   音色本来就接近，属于数据本身的难点，不是前端问题；
+3. 用登记模板识别时访客最高 0.6415，仍远低于阈值 0.85，2 位登记用户都能被正确叫出名字。
+
+> 注册表现在记录 `frontend` 指纹，旧 `speakers.json` 会报 `Registry feature frontend mismatch`，
+> 需要重新 `enroll`。下面 12 月 2 日那张表已补上官方前端的复测行。
 
 ### 阈值扫描与评估报告
 
@@ -140,6 +147,9 @@ WeSpeaker / 3D-Speaker 的 ONNX 声纹模型是按 Kaldi 的 80 维 log-mel Fban
 | zh_happy | neutral | `unknown` | 0.474 | 217 | 一致（低于 0.75 回退） |
 
 情绪 3/4、中位 224 ms。说明本次改动（声纹前端、评估、部署脚本）没有改变情绪侧行为。
+
+同一批真机录音里的两条语气样本用当前代码重跑，也与 12 月 2 日记录一致：
+`calm.wav` → `neutral`（0.99999）、`anxious.wav` → `sad`（0.99984）。
 
 ### 一条命令重跑声纹评估（换前端 / 换模型 / 补录音后都用它）
 
@@ -197,10 +207,9 @@ Mac（Apple Silicon，1 线程）参考值：加载 203 ms、3–4 秒语音预�
 | --- | --- | --- | --- | ---: | ---: | --- |
 | 基线：40 维 MFCC 均值+标准差 | `S01` (0.9237) | `S02` (0.9534) | **`S01` (0.9481)** | 2/2 | **1/1** | 同设备同环境录音信道均值相近，导致访客分数高于真说话人 |
 | **改进：WeSpeaker ResNet34 ONNX** | `S01` (0.8828) | `S02` (0.8660) | **`unknown` (0.6160)** | **2/2** | **0/1** | 正样本与访客间隔达 `0.25`，情绪+声纹联合推理中位耗时 `367.0 ms` |
+| **12/12 复测（官方 Fbank 前端，登记 2+2 条、阈值 0.85）** | `S01` (0.9048) | `S02` (0.8655) | **`unknown` (0.6415)** | **2/2** | **0/1** | 访客与 S01 音色接近（单条最高 0.636），仍是本组最像的异人；间隔 0.224 |
 
-> ⚠ 上表分数是**旧声纹前端**测的（Hamming / HTK Mel / `snip_edges=true`）。12 月 12 日把前端改成
-> Kaldi/WeSpeaker 训练前端后，嵌入不兼容、注册表需重建，这张表的分数要在同一批录音上重测
-> （命令见下面「12 月 12 日 → 一条命令重跑声纹评估」，约 1 分钟）。
+> 表里前两行是旧声纹前端的结果；第三行是 12 月 12 日换成官方 Fbank 前端后的同批录音复测。
 
 ## 12 月 1 日电脑端实测
 

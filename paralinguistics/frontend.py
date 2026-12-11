@@ -6,10 +6,13 @@ else (a different window, other edge handling, a different log floor) shifts
 every embedding and silently shrinks the margin between the enrolled speaker
 and a guest.
 
-Parameters follow Kaldi defaults used by WeSpeaker's ``fbank_args``:
-16 kHz, 25 ms window, 10 ms shift, ``snip_edges=false``, Povey window,
-pre-emphasis 0.97, DC offset removal, 80 Mel bins from 20 Hz to
-``Nyquist - 400 = 7600`` Hz, 512-point FFT, ``log(max(energy, FLT_EPSILON))``.
+Parameters follow WeSpeaker's own ONNX inference code
+(``wespeaker/bin/infer_onnx.py:compute_fbank``): waveform scaled by 32768,
+``kaldi.fbank(num_mel_bins=80, frame_length=25, frame_shift=10, dither=0,
+window_type="hamming", use_energy=False)`` with torchaudio/Kaldi defaults
+(20 Hz .. Nyquist, snip_edges=True, pre-emphasis 0.97, DC offset removal,
+512-point FFT, ``log(max(energy, FLT_EPSILON))``), then per-dimension CMN
+(mean subtraction only).
 
 The implementation is checked against ``torchaudio.compliance.kaldi.fbank``
 in ``test_frontend.py`` (max abs difference < 5e-3).
@@ -84,16 +87,21 @@ def kaldi_log_fbank(samples,
                     frame_length_ms=25.0,
                     frame_shift_ms=10.0,
                     low_freq=20.0,
-                    high_freq=-400.0,
+                    high_freq=None,
+                    window="hamming",
                     preemph=0.97,
                     remove_dc_offset=True,
-                    snip_edges=False,
+                    snip_edges=True,
                     int16_scale=True):
     """Compute Kaldi log-mel Fbank for a 1-D waveform, shape ``(frames, num_bins)``.
 
     ``samples`` is expected in [-1, 1]; ``int16_scale=True`` multiplies by
     32768 first, which is what Kaldi and WeSpeaker do internally, so the log
     energies land in the range the models were trained on.
+
+    ``high_freq=None`` means Nyquist, ``window`` is ``"hamming"`` (WeSpeaker)
+    or ``"povey"`` (Kaldi default), ``snip_edges=True`` drops the edge frames
+    that a Kaldi default pipeline would keep.
     """
     samples = np.asarray(samples, dtype=np.float64).reshape(-1)
     if samples.size == 0:
@@ -109,28 +117,31 @@ def kaldi_log_fbank(samples,
     if starts.size == 0:
         return np.zeros((0, num_bins), dtype=np.float32)
 
-    # frame_length + 1 samples: the extra leading sample feeds pre-emphasis
-    offsets = np.arange(-1, frame_length, dtype=np.int64)
+    offsets = np.arange(frame_length, dtype=np.int64)
     frames = _take_with_mirror(samples, starts[:, None] + offsets[None, :])
 
     if remove_dc_offset:
-        frames = frames - frames[:, 1:].mean(axis=1, keepdims=True)
+        frames = frames - frames.mean(axis=1, keepdims=True)
 
     if preemph:
+        # Kaldi's Preemphasize(): inside the frame only, the first sample is
+        # treated as its own predecessor (no sample from the previous frame).
         emphasized = frames.copy()
         emphasized[:, 1:] = frames[:, 1:] - preemph * frames[:, :-1]
+        emphasized[:, 0] = frames[:, 0] - preemph * frames[:, 0]
         frames = emphasized
 
-    frames = frames[:, 1:]
-
     positions = np.arange(frame_length, dtype=np.float64)
-    window = np.power(0.5 - 0.5 * np.cos(2.0 * np.pi * positions / (frame_length - 1)), 0.85)
-    frames = frames * window
+    base = 0.5 - 0.5 * np.cos(2.0 * np.pi * positions / (frame_length - 1))
+    win = np.power(base, 0.85) if window == "povey" else 0.54 - 0.46 * np.cos(
+        2.0 * np.pi * positions / (frame_length - 1))
+    frames = frames * win
 
     spectrum = np.fft.rfft(frames, n=n_fft, axis=1)
     power = (spectrum.real ** 2 + spectrum.imag ** 2)[:, : n_fft // 2]
 
-    bank = mel_filterbank(sample_rate, n_fft, num_bins, low_freq, high_freq)
+    bank = mel_filterbank(sample_rate, n_fft, num_bins, low_freq,
+                          sample_rate / 2.0 if high_freq is None else high_freq)
     # einsum avoids a spurious divide-by-zero warning that some numpy + BLAS
     # builds raise from matmul; the numbers are identical.
     mel_energy = np.einsum("tf,mf->tm", power, bank, optimize=False)

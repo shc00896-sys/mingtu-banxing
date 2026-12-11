@@ -24,16 +24,19 @@ def speech_like(duration=1.0, seed=0):
 
 
 class FrameTests(unittest.TestCase):
-    def test_frame_count_follows_kaldi_no_snip_rule(self):
-        shift = 160
+    def test_frame_count_follows_kaldi_snip_rule(self):
+        frame_length, shift = 400, 160
         for n in (1000, 16000, 22050, 38080):
             features = kaldi_log_fbank(speech_like(n / SAMPLE_RATE)[:n], sample_rate=SAMPLE_RATE)
-            self.assertEqual(features.shape, ((n + shift // 2) // shift, 80))
+            expected = max(0, 1 + (n - frame_length) // shift)
+            self.assertEqual(features.shape, (expected, 80))
             self.assertEqual(features.dtype, np.float32)
 
-    def test_empty_and_too_short_audio(self):
+    def test_short_audio_below_one_frame_is_empty(self):
+        self.assertEqual(kaldi_log_fbank(np.ones(300, np.float32)).shape, (0, 80))
+
+    def test_empty_audio(self):
         self.assertEqual(kaldi_log_fbank(np.zeros(0, np.float32)).shape, (0, 80))
-        self.assertEqual(kaldi_log_fbank(np.zeros(10, np.float32)).shape[0], 0)
 
     def test_deterministic_without_dither(self):
         x = speech_like(0.5)
@@ -87,11 +90,11 @@ class KaldiParityTests(unittest.TestCase):
             frame_length=25.0,
             frame_shift=10.0,
             low_freq=20.0,
-            high_freq=7600.0,
+            high_freq=8000.0,
             preemphasis_coefficient=0.97,
             remove_dc_offset=True,
-            window_type="povey",
-            snip_edges=False,
+            window_type="hamming",
+            snip_edges=True,
             dither=0.0,
             use_energy=False,
             use_log_fbank=True,

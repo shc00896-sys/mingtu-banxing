@@ -48,8 +48,10 @@ except ModuleNotFoundError as exc:
     sys.stderr.write(_INSTALL_HINT.format(name=exc.name) + "\n")
     sys.exit(1)
 
-ENROLL_PATTERN = re.compile(r"^(?P<speaker>[A-Za-z0-9]+)[_-]enroll[_-](?P<index>\d+)$")
-TEST_PATTERN = re.compile(r"^(?P<speaker>[A-Za-z0-9]+)[_-]test[_-](?P<index>\d+)$")
+# 兼容 s01_enroll1.wav / s01_enroll_1.wav / s01_test.wav 三种写法
+CLIP_PATTERN = re.compile(
+    r"^(?P<speaker>[A-Za-z0-9]+)[_-](?P<kind>enroll|test)(?:[_-]?(?P<index>\d+))?$"
+)
 def _is_guest(stem):
     """guest_test_1 / guest_1 / S03_guest_2 all mean "unregistered visitor"."""
     stem = stem.lower()
@@ -66,13 +68,12 @@ def scan_recordings(folder):
         if _is_guest(stem):
             guests.append(path)
             continue
-        match = ENROLL_PATTERN.match(stem)
+        match = CLIP_PATTERN.match(stem)
         if match:
-            enroll.setdefault(match.group("speaker"), []).append(path)
-            continue
-        match = TEST_PATTERN.match(stem)
-        if match:
-            tests.append((path, match.group("speaker")))
+            if match.group("kind") == "enroll":
+                enroll.setdefault(match.group("speaker"), []).append(path)
+            else:
+                tests.append((path, match.group("speaker")))
             continue
         print(f"跳过（文件名不符合约定）: {path.name}", file=sys.stderr)
     return enroll, tests, guests

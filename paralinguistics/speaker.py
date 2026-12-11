@@ -77,12 +77,13 @@ _HAMMING = np.hamming(400).astype(np.float32)
 def extract_fbank80(waveform):
     """Extract utterance-CMVN 80-dim log-mel Fbank features for WeSpeaker ONNX.
 
-    Uses the Kaldi frontend the WeSpeaker models were trained with (Povey
-    window, snip_edges=false, 20 Hz–7600 Hz, FLT_EPSILON log floor, 16-bit
-    amplitude scale).  The previous hand-rolled version used a Hamming window,
-    snip_edges=true, an HTK Mel scale and a 1e-6 floor, which shifted every
-    embedding: on course samples the same-speaker/guest margin was 0.54
-    instead of 0.71 (see README「声纹前端对齐」).
+    Matches WeSpeaker's own ONNX inference code (``bin/infer_onnx.py:
+    compute_fbank``): 16-bit amplitude scale, ``kaldi.fbank`` with the Hamming
+    window and torchaudio/Kaldi defaults (20 Hz–Nyquist, snip_edges=true,
+    DC offset removal, FLT_EPSILON log floor), then per-dimension CMN.
+    The previous hand-rolled version used an HTK Mel scale and a 1e-6 floor,
+    which raised impostor scores on clean speech (0.27 vs 0.11); see
+    README「声纹前端对齐」 for the measured comparison.
     """
     if waveform.size < MIN_SAMPLES or np.ptp(waveform) == 0:
         return None
