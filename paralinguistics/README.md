@@ -13,6 +13,12 @@ python3 -m venv "$runtime_dir/venv"
 source "$runtime_dir/venv/bin/activate"
 python -m pip install -r paralinguistics/requirements.txt
 
+> **解释器别弄错**：下面所有 `python -B -m paralinguistics...` 命令都要在上面激活的 venv
+> 里执行；如果看到 `ModuleNotFoundError: No module named 'onnxruntime'`，就是用了系统 Python。
+> 机器上已经建好环境时可以显式指定解释器，例如 `./.venv/bin/python -B -m paralinguistics.perceive ...`。
+> **粘贴命令注意**：下面带 `#` 注释的命令块，zsh 交互式默认不把 `#` 当注释，整块粘贴
+> 会报 `command not found: #`。先 `setopt interactive_comments`，或者只复制不以 `#` 开头的行。
+
 revision=6e03d5fdfc7ff62274da9cd51f32e5d88d48a42c
 for file in emotion2vec_plus_base.onnx labels.txt SHA256SUMS; do
   curl -fL "https://huggingface.co/PenxPen/emotion2vec-plus-base-onnx/resolve/$revision/$file" \

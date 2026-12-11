@@ -33,9 +33,20 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from paralinguistics.evaluate import evaluate_rows, render_report_md, sweep_thresholds  # noqa: E402
-from paralinguistics.perceive import Emotion2VecPerception  # noqa: E402
-from paralinguistics.speaker import SpeakerRegistry  # noqa: E402
+_INSTALL_HINT = (
+    "缺少运行依赖 {name}。请在仓库根目录用装好依赖的 Python 运行：\n"
+    "  python3 -m venv .venv && . .venv/bin/activate && pip install -r paralinguistics/requirements.txt\n"
+    "或者直接用仓库里已有的解释器：\n"
+    "  ./.venv/bin/python -B -m paralinguistics.scripts.refresh_speaker_eval --help"
+)
+
+try:
+    from paralinguistics.evaluate import evaluate_rows, render_report_md, sweep_thresholds  # noqa: E402
+    from paralinguistics.perceive import Emotion2VecPerception  # noqa: E402
+    from paralinguistics.speaker import SpeakerRegistry  # noqa: E402
+except ModuleNotFoundError as exc:
+    sys.stderr.write(_INSTALL_HINT.format(name=exc.name) + "\n")
+    sys.exit(1)
 
 ENROLL_PATTERN = re.compile(r"^(?P<speaker>[A-Za-z0-9]+)[_-]enroll[_-](?P<index>\d+)$")
 TEST_PATTERN = re.compile(r"^(?P<speaker>[A-Za-z0-9]+)[_-]test[_-](?P<index>\d+)$")
@@ -82,6 +93,8 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="不重新登记，直接评估现有注册表")
     args = parser.parse_args()
 
+    if not args.recordings.is_dir():
+        parser.exit(1, f"录音目录不存在: {args.recordings}\n")
     enroll, tests, guests = scan_recordings(args.recordings)
     if not tests and not guests:
         parser.exit(1, f"{args.recordings} 里没有 *_test_*.wav 或 guest_*.wav\n")

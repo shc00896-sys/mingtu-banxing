@@ -32,7 +32,16 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from paralinguistics.perceive import Emotion2VecPerception  # noqa: E402
+try:
+    from paralinguistics.perceive import Emotion2VecPerception  # noqa: E402
+except ModuleNotFoundError as exc:
+    sys.stderr.write(
+        f"缺少运行依赖 {exc.name}。请在装好依赖的 Python 下运行：\n"
+        "  ./.venv/bin/python -B -m paralinguistics.scripts.bench_latency ...\n"
+        "（或 python3 -m venv .venv && . .venv/bin/activate && "
+        "pip install -r paralinguistics/requirements.txt）\n"
+    )
+    sys.exit(1)
 
 
 def peak_rss_mb():
