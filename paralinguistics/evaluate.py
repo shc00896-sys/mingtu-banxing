@@ -157,11 +157,18 @@ def _sweep_speaker(results, speaker_threshold=0.85):
             "false_accept_rate": round(float(np.mean(negatives >= threshold)), 4),
         }
 
+    # 样本很少时扫曲线的建议阈值会退化成“最低可行值”，改用分数间隔中点：
+    # 取访客最高分与登记最低分的中点，对两边都留余量，且偏保守（更愿意判 unknown）
+    gap_midpoint = round((float(negatives.max()) + float(positives.min())) / 2.0, 4)
+    gap = round(float(positives.min()) - float(negatives.max()), 4)
+
     return {
         "enrolled_samples": int(positives.size),
         "guest_samples": int(negatives.size),
         "eer": round(best[1], 4),
         "eer_threshold": round(best[2], 4),
+        "gap": gap,
+        "gap_midpoint": gap_midpoint,
         "at_current_threshold": _operating_point(speaker_threshold),
         "recommended": recommended,
         "score_stats": {
@@ -230,7 +237,7 @@ def render_report_md(summary, results, sweep=None, details=False):
             "",
             "#### 声纹阈值扫描",
             "",
-            f"- 登记样本 {speaker_sweep['enrolled_samples']} 条、访客样本 {speaker_sweep['guest_samples']} 条",
+            f"- 登记用户测试 {speaker_sweep['enrolled_samples']} 条、访客测试 {speaker_sweep['guest_samples']} 条",
             f"- EER：{speaker_sweep['eer'] * 100:.1f}%（对应阈值 {speaker_sweep['eer_threshold']}）",
             f"- 当前阈值 {current.get('threshold')}：漏识 {current.get('miss_rate', 0) * 100:.1f}%，"
             f"访客误认 {current.get('false_accept_rate', 0) * 100:.1f}%",
@@ -241,7 +248,12 @@ def render_report_md(summary, results, sweep=None, details=False):
         ])
         if speaker_sweep["guest_samples"] < 5 or speaker_sweep["enrolled_samples"] < 5:
             lines.append(
-                "- ⚠ 登记或访客样本少于 5 条，EER 与建议阈值只能作参考，定值前请补齐录音"
+                "- ⚠ 登记用户或访客的测试样本少于 5 条，EER 与建议阈值只能作参考，定值前请补齐录音"
+            )
+        if speaker_sweep.get("gap_midpoint") is not None:
+            lines.append(
+                f"- 分数间隔 {speaker_sweep['gap']}，间隔中点 {speaker_sweep['gap_midpoint']}"
+                "（样本不足时建议用它作阈值）"
             )
         if speaker_sweep["recommended"]:
             lines.append("")

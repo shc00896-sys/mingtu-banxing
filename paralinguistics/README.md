@@ -53,6 +53,12 @@ reply = dialogue.handle_request({
 - `emotion_confidence` 是模型最高类别的原始 softmax 分数，尚未在组内数据上校准。`model_emotion` 保留阈值处理前的类别供排查。空录音、数字静音、恒定音频或不足 200 ms 的录音直接返回 `unknown`，分数为 `null`。格式不符或文件损坏会报错。
 - `speaker` 与 `speaker_confidence`：未传入 `--speaker-registry` 时固定返回 `"unknown"` 与 `null`；传入本地声纹库后，`Emotion2VecPerception` 会同步做说话人比对（默认阈值 `0.85`，与 D 岗 `speaker_threshold` 对齐），低于阈值时回退为 `"unknown"`。`latency_ms` 包含读取 WAV 和执行推理，模型加载另计。[D 岗接口版本](https://github.com/shc00896-sys/mingtu-banxing/blob/58deb80c2de5cd03f04cee718855a7f3a252bdcc/dialogue/README.md#c-岗感知字段)
 
+- 与 D 的标签对齐：D 的温和分支认 `anxious` / `fear` / `fearful` / `sad` / `angry` / `frustrated`，
+  其余按中性处理。C 现在输出 emotion2vec 的九类，**焦急语气会落到 `sad`**（12 月 2 日实测），
+  已能触发温和回复；如果以后要单独上报 `anxious`，需要和 D 再对一次标签表。
+- 阈值 0.75 / 0.85 是两边暂定的文本联调值，实机接入后按
+  「12 月 12 日 → 一条命令重跑声纹评估」重新定值，并同步更新 D 的 README。
+
 ## 声纹登记、批量评估与单元测试
 
 新增 `paralinguistics/speaker.py`（纯 `numpy` 40 维 MFCC 均值+标准差声纹基线，无额外权重依赖），声纹模板仅保存在本地 JSON 文件中：
@@ -116,6 +122,48 @@ WeSpeaker / 3D-Speaker 的 ONNX 声纹模型是按 Kaldi 的 80 维 log-mel Fban
 情绪侧给的是“覆盖率–准确率”曲线，用来判断 0.75 这个阈值是否合理。
 样本少于 5 条时报告会标注“只能作参考”。
 
+### 12/12 复测：确认改动没动到情绪链路
+
+同一组公开样音（`fun-audio-llm` 演示，转 16 kHz 单声道）用当前代码重跑，与 12 月 1 日记录一致：
+
+| 样音 | 模型原始标签 | 交给 D 的标签 | 置信度 | 耗时 (ms) | 12/1 记录 |
+|---|---|---|---:|---:|---|
+| zh_neutral | neutral | `neutral` | 1.000 | 230 | 一致 |
+| zh_sad | sad | `sad` | 1.000 | 254 | 一致 |
+| zh_angry | angry | `angry` | 1.000 | 197 | 一致 |
+| zh_happy | neutral | `unknown` | 0.474 | 217 | 一致（低于 0.75 回退） |
+
+情绪 3/4、中位 224 ms。说明本次改动（声纹前端、评估、部署脚本）没有改变情绪侧行为。
+
+### 一条命令重跑声纹评估（换前端 / 换模型 / 补录音后都用它）
+
+先把录音按命名约定放进一个目录：
+
+| 文件名 | 含义 |
+|---|---|
+| `<说话人>_enroll_<n>.wav` | 登记录音，每人 3 条以上、与测试分开录 |
+| `<说话人>_test_<n>.wav` | 测试录音，期望说话人 = `<说话人>` |
+| `guest_<n>.wav` | 未登记访客（文件名含 `guest` 即可） |
+
+```bash
+python -B -m paralinguistics.scripts.refresh_speaker_eval \
+  --recordings 录音 \
+  --speaker-model ../mingtu-c-model/wespeaker_zh_cnceleb_resnet34.onnx \
+  --registry ../mingtu-c-model/speakers.json \
+  --model-dir ../mingtu-c-model \
+  --out-dir ../mingtu-c-model/eval
+```
+
+它会重新登记（覆盖同名说话人）、做情绪+声纹联合推理、扫阈值，并把 `manifest.csv`、
+`report.md`、`results.json` 写到 `--out-dir`，最后打印可直接贴进报告的 markdown。
+
+阈值怎么取：
+
+- 登记、访客各 ≥5 条：用 EER 扫描里「目标误认率 ≤1%」的阈值；
+- 样本更少：用**分数间隔中点**（登记最低分与访客最高分的中点），宁可多判 `unknown`，
+  D 侧用通用称呼兜底；
+- 定完把同一个值同步给 D 岗的 `speaker_threshold`（两个 README 保持一致）。
+
 ### 树莓派部署
 
 结论与步骤见 [`docs/pi-deploy.md`](docs/pi-deploy.md)：64 位系统 + Python 3.11/3.12 可行
@@ -143,6 +191,10 @@ Mac（Apple Silicon，1 线程）参考值：加载 203 ms、3–4 秒语音预�
 | --- | --- | --- | --- | ---: | ---: | --- |
 | 基线：40 维 MFCC 均值+标准差 | `S01` (0.9237) | `S02` (0.9534) | **`S01` (0.9481)** | 2/2 | **1/1** | 同设备同环境录音信道均值相近，导致访客分数高于真说话人 |
 | **改进：WeSpeaker ResNet34 ONNX** | `S01` (0.8828) | `S02` (0.8660) | **`unknown` (0.6160)** | **2/2** | **0/1** | 正样本与访客间隔达 `0.25`，情绪+声纹联合推理中位耗时 `367.0 ms` |
+
+> ⚠ 上表分数是**旧声纹前端**测的（Hamming / HTK Mel / `snip_edges=true`）。12 月 12 日把前端改成
+> Kaldi/WeSpeaker 训练前端后，嵌入不兼容、注册表需重建，这张表的分数要在同一批录音上重测
+> （命令见下面「12 月 12 日 → 一条命令重跑声纹评估」，约 1 分钟）。
 
 ## 12 月 1 日电脑端实测
 
