@@ -8,9 +8,15 @@ import wave
 
 import numpy as np
 
+from paralinguistics.frontend import kaldi_log_fbank, subtract_mean
+
 
 SAMPLE_RATE = 16000
 MIN_SAMPLES = SAMPLE_RATE // 5
+
+
+FRONTEND_NAME = "kaldi-fbank80-povey-nosnip-v1"
+MFCC_BACKEND_NAME = "mfcc-40d"
 
 
 def read_pcm16_float(wav):
@@ -64,29 +70,26 @@ def _dct_matrix(n_mels, n_mfcc):
 
 
 _FBANK = _mel_filterbank(SAMPLE_RATE, 512, n_mels=26)
-_FBANK80 = _mel_filterbank(SAMPLE_RATE, 512, n_mels=80, f_min=20.0, f_max=7600.0)
 _DCT = _dct_matrix(26, 20)
 _HAMMING = np.hamming(400).astype(np.float32)
 
 
 def extract_fbank80(waveform):
-    """Extract utterance-CMVN 80-dim log-mel Fbank features for WeSpeaker ONNX."""
+    """Extract utterance-CMVN 80-dim log-mel Fbank features for WeSpeaker ONNX.
+
+    Uses the Kaldi frontend the WeSpeaker models were trained with (Povey
+    window, snip_edges=false, 20 Hz–7600 Hz, FLT_EPSILON log floor, 16-bit
+    amplitude scale).  The previous hand-rolled version used a Hamming window,
+    snip_edges=true, an HTK Mel scale and a 1e-6 floor, which shifted every
+    embedding: on course samples the same-speaker/guest margin was 0.54
+    instead of 0.71 (see README「声纹前端对齐」).
+    """
     if waveform.size < MIN_SAMPLES or np.ptp(waveform) == 0:
         return None
-    scaled = waveform * 32768.0
-    emphasized = np.append(scaled[0], scaled[1:] - 0.97 * scaled[:-1])
-    frame_len = 400
-    hop_len = 160
-    if emphasized.size < frame_len:
+    features = kaldi_log_fbank(waveform, sample_rate=SAMPLE_RATE, num_bins=80, int16_scale=True)
+    if features.shape[0] == 0:
         return None
-    num_frames = 1 + (emphasized.size - frame_len) // hop_len
-    indices = np.arange(frame_len)[None, :] + np.arange(num_frames)[:, None] * hop_len
-    frames = emphasized[indices] * _HAMMING[None, :]
-    spectrum = np.fft.rfft(frames, n=512, axis=1)
-    power = np.abs(spectrum) ** 2
-    fbank = np.log(np.maximum(power @ _FBANK80.T, 1e-6)).astype(np.float32)
-    fbank -= fbank.mean(axis=0, keepdims=True)
-    return fbank
+    return subtract_mean(features)
 
 
 class OnnxSpeakerEmbedder:
@@ -170,6 +173,7 @@ class SpeakerRegistry:
         self.registry_path = Path(registry_path) if registry_path else None
         self.embedder = OnnxSpeakerEmbedder(model_path, num_threads=num_threads) if model_path else None
         self.backend = "onnx" if self.embedder is not None else "mfcc"
+        self.frontend = FRONTEND_NAME if self.embedder is not None else MFCC_BACKEND_NAME
         self.speakers = {}
         if self.registry_path and self.registry_path.is_file():
             self.load(self.registry_path)
@@ -186,6 +190,14 @@ class SpeakerRegistry:
             raise ValueError(
                 f"Registry backend mismatch: file uses '{saved_backend}', current configuration uses '{self.backend}'"
             )
+        saved_frontend = data.get("frontend")
+        if saved_frontend != self.frontend:
+            raise ValueError(
+                "Registry feature frontend mismatch: "
+                f"file uses {saved_frontend!r}, current build uses {self.frontend!r}. "
+                "Templates computed with the old spk frontend are not comparable; "
+                "re-enroll with the current version (see README「声纹前端对齐」)."
+            )
         self.speakers = {}
         for speaker_id, info in data.get("speakers", {}).items():
             vec = np.asarray(info["centroid"], dtype=np.float32)
@@ -200,6 +212,7 @@ class SpeakerRegistry:
         target.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "backend": self.backend,
+            "frontend": self.frontend,
             "speakers": {
                 speaker_id: {"centroid": vec.tolist()}
                 for speaker_id, vec in sorted(self.speakers.items())

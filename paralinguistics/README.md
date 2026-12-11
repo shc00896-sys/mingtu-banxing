@@ -73,11 +73,62 @@ python -B -m paralinguistics.perceive --model-dir "$runtime_dir" \
 python -B -m paralinguistics.evaluate --manifest manifest.csv \
   --model-dir "$runtime_dir" --speaker-registry ../mingtu-c-model/speakers.json
 
+# 4b. 加阈值扫描与 markdown 报告（EER、漏识/误认曲线、当前阈值操作点）
+python -B -m paralinguistics.evaluate --manifest manifest.csv \
+  --model-dir "$runtime_dir" --speaker-registry ../mingtu-c-model/speakers.json \
+  --sweep --report-md eval-report.md --details
+
 # 5. 运行离线单元测试
-python -B -m unittest paralinguistics.test_perceive -v
+python -B -m unittest paralinguistics.test_perceive paralinguistics.test_frontend -v
 ```
 
 如果本地已下载 WeSpeaker 中文声纹模型 `wespeaker_zh_cnceleb_resnet34.onnx`（25.3 MB），在 `enroll`、`perceive` 和 `evaluate` 命令中加上 `--speaker-model "$runtime_dir/wespeaker_zh_cnceleb_resnet34.onnx"` 即可启用 ONNX 声纹嵌入。
+
+## 12 月 12 日：声纹前端对齐、阈值扫描与板端部署
+
+### 声纹前端对齐（会影响已登记的模板）
+
+WeSpeaker / 3D-Speaker 的 ONNX 声纹模型是按 Kaldi 的 80 维 log-mel Fbank 训练出来的。
+此前 `speaker.py` 里的手写前端用的是 Hamming 窗、`snip_edges=true`、HTK Mel 刻度和 `1e-6`
+对数下限，与训练前端不一致：同一段音频算出的嵌入与参考实现余弦只有 **0.845**，
+把同人和访客的分数一起推高。现改为 `paralinguistics/frontend.py`（Povey 窗、
+`snip_edges=false`、20 Hz–7600 Hz、FLT_EPSILON 下限、16 位幅度），
+并与 `torchaudio.compliance.kaldi.fbank` 对拍（最大误差 < 5e-3，见 `test_frontend.py`）。
+
+标贝课程语料 + `wespeaker_zh_cnceleb_resnet34.onnx` 上的对照（余弦相似度）：
+
+| 前端 | 同人 047↔053 | 同人 047↔090 | 同人 053↔090 | 异人 047↔AISHELL | 同异间隔 |
+|---|---:|---:|---:|---:|---:|
+| 旧（Hamming / HTK Mel / snip=true） | 0.774 | — | — | 0.233 | 0.54 |
+| **新（Kaldi / Povey / snip=false）** | **0.800** | **0.856** | **0.844** | **0.092** | **0.71** |
+
+用新前端、阈值 0.85、登记 3 条标贝 + 4 条测试 + 1 条访客跑 `evaluate`：
+登记用户 4/4 命中（0.855–0.902），访客 0.089 → 误认 0/1。
+
+**注意**：注册表现在记录 `frontend` 指纹，旧的 `speakers.json` 会直接报
+`Registry feature frontend mismatch`，需要重新 `enroll`（2 分钟）；12 月 2 日表里的分数
+是旧前端测的，换前端后请用 `--sweep` 重新定阈值并更新表格。
+
+### 阈值扫描与评估报告
+
+`evaluate --sweep` 扫声纹阈值给出 EER、当前阈值的漏识/误认操作点，以及
+“目标误认率 ≤ 0/1%/5% 时的建议阈值”；`--report-md` 直接产出可贴进组报告的 markdown。
+情绪侧给的是“覆盖率–准确率”曲线，用来判断 0.75 这个阈值是否合理。
+样本少于 5 条时报告会标注“只能作参考”。
+
+### 树莓派部署
+
+结论与步骤见 [`docs/pi-deploy.md`](docs/pi-deploy.md)：64 位系统 + Python 3.11/3.12 可行
+（onnxruntime 1.32.0 有 aarch64 wheel），32 位 armhf 没有可用 wheel。
+耗时与峰值内存用 `scripts/bench_latency.py` 在板上实测后回填该文档的表格：
+
+```bash
+python -B -m paralinguistics.scripts.bench_latency \
+  --model-dir ~/mingtu-c-model --speaker-registry ~/mingtu-c-model/speakers.json \
+  --speaker-model ~/mingtu-c-model/wespeaker_zh_cnceleb_resnet34.onnx --repeat 5 录音/*.wav
+```
+
+Mac（Apple Silicon，1 线程）参考值：加载 203 ms、3–4 秒语音预热后中位 287 ms、峰值内存 605 MB。
 
 ## 12 月 2 日组内真机录音实测与声纹改进对比
 
