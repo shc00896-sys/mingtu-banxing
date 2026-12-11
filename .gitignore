@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 本地权重与缓存（按 paralinguistics/README.md 放在仓库外 / 不入库）
+.cache/
+.venv/
+venv/
+paralinguistics/models/
+paralinguistics/speakers*.json
