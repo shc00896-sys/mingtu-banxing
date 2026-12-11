@@ -1,23 +1,15 @@
 """Route one ASR text turn to checklist, playback control, or FAQ."""
 import re
+import time
 import unicodedata
-from collections.abc import Mapping
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from copy import deepcopy
+from dataclasses import dataclass, field
 from pathlib import Path
 
+from .checklist import ChecklistPlan, is_compound_change, is_non_command, plan_checklist
 from .faq import DEFAULT_FAQ, FaqIndex
 
-_CREATE = re.compile(r"(?:请|麻烦)?(?:帮我|给我|我想)?(?:准备|创建|新建|建|列)(?:个|一[个份])?[^，,。！？!?]{0,28}(?:出门)?清单")
-_END = re.compile(r"(?:请|帮我)?(?:结束|关闭)(?:这个|当前)?(?:出门)?清单")
-_LIST = re.compile(
-    r"(?:(?:请|帮我)?(?:查询|查看|念一下|读一下|读一遍)(?:出门)?清单"
-    r"|(?:现在)?(?:出门)?清单(?:里|上)?(?:有|还剩)(?:些)?什么)"
-)
-_ADD = re.compile(
-    r"(?:(?:请|帮我)?(?:加上|加个|添加)(?P<prefix>.+)"
-    r"|(?:把|将)(?P<suffix>.+?)(?:也)?(?:加上|加进去|加到(?:出门)?清单(?:里)?))"
-)
-_REPLACE = re.compile(r"(?:请|帮我)?(?:把|将)(?P<old>.+?)(?:换成|改成)(?P<new>.+)")
 _SLOW_COMMANDS = ("慢一点", "慢点", "说慢一点", "放慢语速", "用慢速")
 _NORMAL_COMMANDS = ("正常语速", "恢复正常语速")
 _REPEAT_COMMANDS = ("再读一遍", "重读", "再说一遍", "再说一次", "重新播放")
@@ -32,8 +24,26 @@ _RATE_AND_REPEAT = re.compile(
     "(" + "|".join(_SLOW_COMMANDS + _NORMAL_COMMANDS)
     + r")[,;、]*(" + "|".join(_REPEAT_COMMANDS) + ")"
 )
-_AMBIGUOUS_ITEMS = {"它", "那个", "这个", "东西", "物品"}
 _GENTLE_EMOTIONS = {"anxious", "fear", "fearful", "sad", "angry", "frustrated", "紧张", "焦虑", "害怕", "难过", "生气", "沮丧"}
+
+
+CONFIRMATION_POLICIES = ("direct", "always", "selective")
+_MAX_ALTERNATIVES = 3
+_RECENT_TURNS = 16
+_CONFIRM = {"确认", "确定", "是", "是的", "对", "对的"}
+_CANCEL = {"取消", "不", "不是", "否", "不对", "不用了", "不确认"}
+_OPTION_NUMBERS = {"第一项": 0, "第一种": 0, "第二项": 1, "第二种": 1}
+
+
+def _normalize(text: str) -> tuple[str, str]:
+    utterance = unicodedata.normalize("NFKC", text).strip(" \t\r\n，,。！？!?.；;")
+    return utterance, re.sub(r"\s+", "", utterance)
+
+
+@dataclass(frozen=True)
+class PendingEdit:
+    before: tuple[str, ...] | None
+    options: tuple[ChecklistPlan, ...]
 
 
 @dataclass
@@ -42,6 +52,11 @@ class Session:
     last_reply: str | None = None
     last_reply_style: str = "neutral"
     speech_rate: str = "normal"
+    pending_edit: PendingEdit | None = None
+    recent_results: dict[str, dict] = field(default_factory=dict)
+
+    def snapshot(self) -> tuple[str, ...] | None:
+        return None if self.checklist is None else tuple(self.checklist)
 
 
 class DialogueEngine:
@@ -52,7 +67,11 @@ class DialogueEngine:
         speaker_names: Mapping[str, str] | None = None,
         emotion_threshold: float = 0.75,
         speaker_threshold: float = 0.85,
+        confirmation_policy: str = "direct",
     ):
+        if confirmation_policy not in CONFIRMATION_POLICIES:
+            raise ValueError(f"unknown confirmation policy: {confirmation_policy}")
+        self.confirmation_policy = confirmation_policy
         if not self._confident(emotion_threshold, 0) or not self._confident(speaker_threshold, 0):
             raise ValueError("perception thresholds must be numbers between 0 and 1")
         self.faq = FaqIndex(faq_path)
@@ -64,19 +83,77 @@ class DialogueEngine:
     def handle_turn(
         self, session_id: str, text: str, *,
         perception: Mapping[str, object] | None = None,
+        candidates: Sequence[str | Mapping[str, object]] | None = None,
     ) -> dict:
-        if not isinstance(session_id, str) or not session_id.strip():
-            raise ValueError("session_id must be a non-empty string")
+        self._validate_session_id(session_id)
         if not isinstance(text, str):
             raise ValueError("text must be a string")
 
         session = self.sessions.setdefault(session_id, Session())
-        result = self._respond(session, text)
+        alternatives = () if self.confirmation_policy == "direct" else self._alternatives(candidates)
+        result = self._respond(session, text, alternatives)
         self._adapt_reply(result, perception)
         if result["status"] == "ok" and result["reply_text"] is not None:
             session.last_reply = result["reply_text"]
             session.last_reply_style = result["reply_style"]
         return result
+
+    def handle_request(self, request: Mapping[str, object]) -> dict:
+        """Accept the B-to-D event without executing text from failed ASR turns."""
+        started = time.perf_counter()
+        session_id = request["session_id"]
+        self._validate_session_id(session_id)
+        status = request.get("asr_status", request.get("status", "ok"))
+        if not isinstance(status, str) or ("status" in request and request["status"] != status):
+            raise ValueError("ASR status must be a string and agree with status")
+        turn_id = request.get("turn_id")
+        cache_key = turn_id if isinstance(turn_id, str) and turn_id else None
+        session = self.sessions.get(session_id)
+        if cache_key and session is not None and cache_key in session.recent_results:
+            return deepcopy(session.recent_results[cache_key])
+
+        if status == "ok":
+            result = self.handle_turn(
+                session_id, request["text"], perception=request.get("perception"),
+                candidates=request.get("candidates"),
+            )
+        else:
+            if session is not None:
+                session.pending_edit = None
+            result = self._result(session or Session(), None)
+            result["status"] = "skipped"
+        result.update(
+            asr_status=status, session_id=session_id, turn_id=turn_id,
+            dialogue_ms=round((time.perf_counter() - started) * 1000, 3),
+        )
+        if cache_key:
+            recent = self.sessions.setdefault(session_id, Session()).recent_results
+            recent[cache_key] = deepcopy(result)
+            if len(recent) > _RECENT_TURNS:
+                del recent[next(iter(recent))]
+        return result
+
+    @staticmethod
+    def _validate_session_id(session_id: object) -> None:
+        if not isinstance(session_id, str) or not session_id.strip():
+            raise ValueError("session_id must be a non-empty string")
+
+    @staticmethod
+    def _alternatives(
+        candidates: Sequence[str | Mapping[str, object]] | None,
+    ) -> tuple[str, ...]:
+        if candidates is None:
+            return ()
+        if not isinstance(candidates, (list, tuple)):
+            raise ValueError("candidates must be an array of strings or objects with text")
+        alternatives = []
+        for candidate in candidates[:_MAX_ALTERNATIVES]:
+            value = candidate.get("text") if isinstance(candidate, Mapping) else candidate
+            if not isinstance(value, str):
+                raise ValueError("each candidate must have string text")
+            if value:
+                alternatives.append(value)
+        return tuple(alternatives)
 
     def _adapt_reply(self, result: dict, perception: Mapping[str, object] | None) -> None:
         if not isinstance(perception, Mapping):
@@ -109,36 +186,136 @@ class DialogueEngine:
     def _confident(value: object, threshold: float) -> bool:
         return isinstance(value, (float, int)) and not isinstance(value, bool) and threshold <= value <= 1
 
-    def _respond(self, session: Session, text: str) -> dict:
-        utterance = unicodedata.normalize("NFKC", text).strip(" \t\r\n，,。！？!?.；;")
-        compact = re.sub(r"\s+", "", utterance)
-
+    def _respond(self, session: Session, text: str, alternatives: tuple[str, ...]) -> dict:
+        utterance, compact = _normalize(text)
         if not compact:
+            session.pending_edit = None
             return self._result(session, None, "我没听清，请再说一遍。", clarify=True)
+
+        pending = session.pending_edit
+        session.pending_edit = None
+        if pending is not None:
+            resolution = self._resolve_pending(session, pending, compact, alternatives)
+            if resolution is not None:
+                return resolution
 
         playback = self._playback(session, compact)
         if playback is not None:
             return playback
-        checklist = self._checklist(session, compact)
-        if checklist is not None:
-            return checklist
+
+        before = session.snapshot()
+        protect = self.confirmation_policy != "direct"
+        primary = plan_checklist(before, compact)
+        read_only = primary is not None and primary.operation is None and not primary.clarify
+        if protect and not read_only and (is_non_command(text, compact) or is_compound_change(compact)):
+            return self._result(session, "task", "要修改清单，请一次说出一个操作和物品。", clarify=True)
+        if primary is not None:
+            if primary.operation is not None and protect:
+                decision = self._select_edit(session, before, primary, alternatives)
+                if decision is not None:
+                    return decision
+            return self._apply_plan(session, primary)
 
         entry, score = self.faq.match(utterance)
-        if entry is None:
+        if entry is not None:
             return self._result(
-                session, "faq", "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
-                clarify=True, faq_score=round(score, 4),
+                session, "faq", entry.answer, faq_score=round(score, 4),
+                faq={
+                    "id": entry.id,
+                    "source": entry.source,
+                    "source_url": entry.source_url,
+                    "scope": entry.scope,
+                    "verified_on": entry.verified_on,
+                },
             )
+        if protect:
+            decision = self._select_edit(session, before, None, alternatives)
+            if decision is not None:
+                return decision
         return self._result(
-            session, "faq", entry.answer, faq_score=round(score, 4),
-            faq={
-                "id": entry.id,
-                "source": entry.source,
-                "source_url": entry.source_url,
-                "scope": entry.scope,
-                "verified_on": entry.verified_on,
-            },
+            session, "faq", "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+            clarify=True, faq_score=round(score, 4),
         )
+
+    def _select_edit(
+        self, session: Session, before: tuple[str, ...] | None,
+        primary: ChecklistPlan | None, alternatives: tuple[str, ...],
+    ) -> dict | None:
+        options = [primary] if primary is not None else []
+        conflicts_with_write = False
+        for raw in alternatives:
+            _, compact = _normalize(raw)
+            if is_non_command(raw, compact) or is_compound_change(compact):
+                conflicts_with_write = True
+                continue
+            plan = plan_checklist(before, compact)
+            if plan is None:
+                continue
+            if plan.operation is None:
+                conflicts_with_write = True
+            elif plan not in options:
+                options.append(plan)
+
+        if not options:
+            return None
+        if len(options) > 2:
+            return self._result(session, "task", "我听到多种可能，请重新说出清单操作和物品。", clarify=True)
+
+        if primary is None:
+            reason = "alternative_only"
+        elif len(options) > 1 or conflicts_with_write:
+            reason = "candidate_conflict"
+        elif self.confirmation_policy == "always":
+            reason = "all_writes"
+        elif primary.operation in {"replace", "end"}:
+            reason = "high_impact"
+        else:
+            return None
+
+        session.pending_edit = PendingEdit(before, tuple(options))
+        if len(options) == 1:
+            reply = f"你是要{options[0].description}吗？请说确认或取消。"
+        else:
+            first, second = options
+            reply = (
+                f"第一项，{first.description}。第二项，{second.description}。"
+                "请说第一项、第二项或取消。"
+            )
+        result = self._result(session, "task", reply, clarify=True)
+        result["confirmation"] = {"reason": reason, "options": [plan.description for plan in options]}
+        return result
+
+    def _resolve_pending(
+        self, session: Session, pending: PendingEdit, compact: str, alternatives: tuple[str, ...],
+    ) -> dict | None:
+        if compact in _CANCEL:
+            return self._result(session, "task", "已取消本次修改。", clarify=True)
+        if compact not in _CONFIRM and compact not in _OPTION_NUMBERS:
+            return None
+
+        index = self._confirmation_choice(compact, len(pending.options))
+        if (
+            index is None or session.snapshot() != pending.before
+            or any(
+                self._confirmation_choice(candidate, len(pending.options)) != index
+                for raw in alternatives
+                if (candidate := _normalize(raw)[1])
+            )
+        ):
+            return self._result(session, "task", "这次没有确认成功，请重新说出清单指令。", clarify=True)
+        return self._apply_plan(session, pending.options[index])
+
+    @staticmethod
+    def _confirmation_choice(text: str, option_count: int) -> int | None:
+        if option_count == 1 and text in _CONFIRM:
+            return 0
+        index = _OPTION_NUMBERS.get(text)
+        return index if index is not None and index < option_count else None
+
+    def _apply_plan(self, session: Session, plan: ChecklistPlan) -> dict:
+        if plan.operation is not None:
+            session.checklist = None if plan.after is None else list(plan.after)
+        return self._result(session, "task", plan.reply, clarify=plan.clarify)
 
     def _playback(self, session: Session, text: str) -> dict | None:
         text = text.removeprefix("请")
@@ -168,61 +345,6 @@ class DialogueEngine:
         return self._result(
             session, "playback", action="repeat", repeat_text=session.last_reply,
             reply_style=session.last_reply_style,
-        )
-
-    def _checklist(self, session: Session, text: str) -> dict | None:
-        if _CREATE.fullmatch(text):
-            if session.checklist is not None:
-                return self._result(
-                    session, "task", "已有一份出门清单，你可以继续添加物品。", clarify=True,
-                )
-            session.checklist = []
-            return self._result(session, "task", "已创建出门清单。你想带什么？")
-
-        end = _END.fullmatch(text)
-        show = _LIST.fullmatch(text)
-        add = _ADD.fullmatch(text)
-        replace = _REPLACE.fullmatch(text)
-        if not any((end, show, add, replace)):
-            return None
-
-        items = session.checklist
-        if items is None:
-            return self._result(
-                session, "task", "现在没有打开的清单。你可以说，帮我建个出门清单。",
-                clarify=True,
-            )
-        if end:
-            session.checklist = None
-            return self._result(session, "task", "已结束出门清单。")
-        if show:
-            reply = f"清单里有{'、'.join(items)}。" if items else "清单现在是空的。"
-            return self._result(session, "task", reply)
-        if add:
-            item = add["prefix"] or add["suffix"]
-            if not self._valid_item(item):
-                return self._result(session, "task", "请一次说出一个具体物品。", clarify=True)
-            if item in items:
-                return self._result(session, "task", f"清单里已经有{item}。")
-            items.append(item)
-            return self._result(session, "task", f"已把{item}加到清单里。")
-
-        old, new = replace["old"], replace["new"]
-        if not self._valid_item(old) or not self._valid_item(new):
-            return self._result(session, "task", "请说清原物品和替换后的物品。", clarify=True)
-        if old not in items:
-            return self._result(session, "task", f"清单里没有{old}，请确认物品名称。", clarify=True)
-        if old == new:
-            return self._result(session, "task", f"清单里已经有{new}。")
-        if new in items:
-            return self._result(session, "task", f"清单里已经有{new}，请确认要怎样修改。", clarify=True)
-        items[items.index(old)] = new
-        return self._result(session, "task", f"已把{old}换成{new}。")
-
-    @staticmethod
-    def _valid_item(item: str) -> bool:
-        return 0 < len(item) <= 24 and item not in _AMBIGUOUS_ITEMS and not re.search(
-            r"[、,，;；:：。?!！？]|(?:和|以及).+|换成|改成", item,
         )
 
     @staticmethod
