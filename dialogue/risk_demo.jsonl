@@ -1,0 +1,8 @@
+{"session_id":"unknown","turn_id":"d-01","text":"创建出门清单"}
+{"session_id":"unknown","turn_id":"d-02","text":"添加冒者"}
+{"session_id":"unknown","turn_id":"d-03","text":"帽子"}
+{"session_id":"unknown","turn_id":"d-04","text":"清单里有什么"}
+{"session_id":"multiple","turn_id":"d-05","text":"创建出门清单"}
+{"session_id":"multiple","turn_id":"d-06","text":"添加帽子","candidates":["添加帽包","添加帽套"]}
+{"session_id":"multiple","turn_id":"d-07","text":"帽套"}
+{"session_id":"multiple","turn_id":"d-08","text":"清单里有什么"}

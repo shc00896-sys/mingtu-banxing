@@ -14,6 +14,15 @@ _ADD = re.compile(
 )
 _REPLACE = re.compile(r"(?:请|帮我)?(?:把|将)(?P<old>.+?)(?:换成|改成)(?P<new>.+)")
 
+# A deliberately small vocabulary for low-friction additions. Other items
+# can still be added after the dialogue confirms or repairs the item slot.
+COMMON_CHECKLIST_ITEMS = frozenset({
+    "钥匙", "手机", "钱包", "身份证", "公交卡", "门禁卡", "水杯", "水壶", "水瓶",
+    "纸巾", "湿巾", "雨伞", "雨衣", "雨伞袋", "外套", "帽子", "眼镜", "口罩",
+    "耳机", "充电器", "充电宝", "数据线", "书包", "背包", "手杖", "盲杖", "手电筒",
+    "笔", "笔记本", "作业", "书", "饭盒", "手套", "购物袋",
+})
+
 _AMBIGUOUS_ITEMS = {"它", "那个", "这个", "东西", "物品"}
 _CHECKLIST_TERMS = re.compile(r"清单|添加|加上|加进|加到|加个|换成|改成")
 _NON_COMMAND = re.compile(
@@ -31,6 +40,7 @@ class ChecklistPlan:
     operation: str | None = None
     after: tuple[str, ...] | None = None
     description: str = ""
+    item: str | None = None
 
 
 def is_non_command(raw: str, compact: str) -> bool:
@@ -76,7 +86,7 @@ def plan_checklist(items: tuple[str, ...] | None, text: str) -> ChecklistPlan | 
             return ChecklistPlan(f"清单里已经有{item}。")
         return ChecklistPlan(
             f"已把{item}加到清单里。", operation="add",
-            after=(*items, item), description=f"把{item}加到清单里",
+            after=(*items, item), description=f"把{item}加到清单里", item=item,
         )
 
     old, new = replace["old"], replace["new"]

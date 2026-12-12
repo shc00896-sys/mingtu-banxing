@@ -7,7 +7,9 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .checklist import ChecklistPlan, is_compound_change, is_non_command, plan_checklist
+from .checklist import (
+    COMMON_CHECKLIST_ITEMS, ChecklistPlan, is_compound_change, is_non_command, plan_checklist,
+)
 from .faq import DEFAULT_FAQ, FaqIndex
 
 _SLOW_COMMANDS = ("慢一点", "慢点", "说慢一点", "放慢语速", "用慢速")
@@ -27,7 +29,7 @@ _RATE_AND_REPEAT = re.compile(
 _GENTLE_EMOTIONS = {"anxious", "fear", "fearful", "sad", "angry", "frustrated", "紧张", "焦虑", "害怕", "难过", "生气", "沮丧"}
 
 
-CONFIRMATION_POLICIES = ("direct", "always", "selective")
+CONFIRMATION_POLICIES = ("direct", "always", "selective", "risk")
 _MAX_ALTERNATIVES = 3
 _RECENT_TURNS = 16
 _CONFIRM = {"确认", "确定", "是", "是的", "对", "对的"}
@@ -44,6 +46,7 @@ def _normalize(text: str) -> tuple[str, str]:
 class PendingEdit:
     before: tuple[str, ...] | None
     options: tuple[ChecklistPlan, ...]
+    ask_for_item: bool = False
 
 
 @dataclass
@@ -68,10 +71,12 @@ class DialogueEngine:
         emotion_threshold: float = 0.75,
         speaker_threshold: float = 0.85,
         confirmation_policy: str = "direct",
+        slot_recovery: bool = True,
     ):
         if confirmation_policy not in CONFIRMATION_POLICIES:
             raise ValueError(f"unknown confirmation policy: {confirmation_policy}")
         self.confirmation_policy = confirmation_policy
+        self.slot_recovery = slot_recovery
         if not self._confident(emotion_threshold, 0) or not self._confident(speaker_threshold, 0):
             raise ValueError("perception thresholds must be numbers between 0 and 1")
         self.faq = FaqIndex(faq_path)
@@ -195,7 +200,7 @@ class DialogueEngine:
         pending = session.pending_edit
         session.pending_edit = None
         if pending is not None:
-            resolution = self._resolve_pending(session, pending, compact, alternatives)
+            resolution = self._resolve_pending(session, pending, text, compact, alternatives)
             if resolution is not None:
                 return resolution
 
@@ -259,8 +264,16 @@ class DialogueEngine:
         if not options:
             return None
         if len(options) > 2:
+            if self.confirmation_policy == "risk" and self.slot_recovery and all(
+                plan.operation == "add" for plan in options
+            ):
+                return self._ask_edit(session, before, options, "multiple_items", ask_for_item=True)
             return self._result(session, "task", "我听到多种可能，请重新说出清单操作和物品。", clarify=True)
 
+        unfamiliar_add = (
+            self.confirmation_policy == "risk" and len(options) == 1
+            and options[0].operation == "add" and options[0].item not in COMMON_CHECKLIST_ITEMS
+        )
         if primary is None:
             reason = "alternative_only"
         elif len(options) > 1 or conflicts_with_write:
@@ -269,11 +282,27 @@ class DialogueEngine:
             reason = "all_writes"
         elif primary.operation in {"replace", "end"}:
             reason = "high_impact"
+        elif unfamiliar_add:
+            reason = "unfamiliar_item"
         else:
             return None
+        return self._ask_edit(
+            session, before, options, reason, ask_for_item=unfamiliar_add and self.slot_recovery,
+        )
 
-        session.pending_edit = PendingEdit(before, tuple(options))
-        if len(options) == 1:
+    def _ask_edit(
+        self, session: Session, before: tuple[str, ...] | None,
+        options: list[ChecklistPlan], reason: str, *, ask_for_item: bool = False,
+    ) -> dict:
+        session.pending_edit = PendingEdit(before, tuple(options), ask_for_item)
+        if ask_for_item and len(options) == 1:
+            reply = (
+                f"我听到的物品是{options[0].item}。"
+                "说确认，或直接说正确的物品名。也可以说取消。"
+            )
+        elif ask_for_item:
+            reply = "我没听清物品名。请只说要添加的物品，或者说取消。"
+        elif len(options) == 1:
             reply = f"你是要{options[0].description}吗？请说确认或取消。"
         else:
             first, second = options
@@ -283,27 +312,43 @@ class DialogueEngine:
             )
         result = self._result(session, "task", reply, clarify=True)
         result["confirmation"] = {"reason": reason, "options": [plan.description for plan in options]}
+        if ask_for_item:
+            result["confirmation"]["mode"] = "item"
         return result
 
     def _resolve_pending(
-        self, session: Session, pending: PendingEdit, compact: str, alternatives: tuple[str, ...],
+        self, session: Session, pending: PendingEdit, raw_text: str, compact: str,
+        alternatives: tuple[str, ...],
     ) -> dict | None:
         if compact in _CANCEL:
             return self._result(session, "task", "已取消本次修改。", clarify=True)
-        if compact not in _CONFIRM and compact not in _OPTION_NUMBERS:
+        plan = self._confirmation_plan(pending, compact)
+        if plan is None and compact not in _CONFIRM and compact not in _OPTION_NUMBERS:
             return None
-
-        index = self._confirmation_choice(compact, len(pending.options))
+        check_questions = self.confirmation_policy == "risk"
         if (
-            index is None or session.snapshot() != pending.before
+            plan is None or session.snapshot() != pending.before
+            or (check_questions and raw_text.rstrip().endswith(("?", "？")))
             or any(
-                self._confirmation_choice(candidate, len(pending.options)) != index
+                self._confirmation_plan(pending, candidate) != plan
+                or (check_questions and raw.rstrip().endswith(("?", "？")))
                 for raw in alternatives
                 if (candidate := _normalize(raw)[1])
             )
         ):
             return self._result(session, "task", "这次没有确认成功，请重新说出清单指令。", clarify=True)
-        return self._apply_plan(session, pending.options[index])
+        return self._apply_plan(session, plan)
+
+    def _confirmation_plan(self, pending: PendingEdit, text: str) -> ChecklistPlan | None:
+        if pending.ask_for_item:
+            if len(pending.options) == 1 and text in _CONFIRM:
+                return pending.options[0]
+            if text in COMMON_CHECKLIST_ITEMS or any(plan.item == text for plan in pending.options):
+                return plan_checklist(pending.before, f"添加{text}")
+            return None
+
+        index = self._confirmation_choice(text, len(pending.options))
+        return None if index is None else pending.options[index]
 
     @staticmethod
     def _confirmation_choice(text: str, option_count: int) -> int | None:

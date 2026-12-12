@@ -22,7 +22,10 @@ def _seed(engine: DialogueEngine, session_id: str, initial: list[str] | None) ->
 
 
 def evaluate(cases: list[dict], policy: str) -> dict:
-    engine = DialogueEngine(confirmation_policy=policy)
+    engine = DialogueEngine(
+        confirmation_policy="risk" if policy == "risk_no_slot" else policy,
+        slot_recovery=policy != "risk_no_slot",
+    )
     trials = []
     for case in cases:
         session_id = case["id"]
@@ -37,7 +40,9 @@ def evaluate(cases: list[dict], policy: str) -> dict:
         selection = None
         if confirmation:
             options = confirmation["options"]
-            if case["answer"] not in options:
+            if confirmation.get("mode") == "item" and case.get("repair_text"):
+                selection = case["repair_text"]
+            elif case["answer"] not in options:
                 selection = "取消"
             elif len(options) == 1:
                 selection = "确认"
@@ -51,7 +56,7 @@ def evaluate(cases: list[dict], policy: str) -> dict:
             "expected": expected, "wrong_writes": wrong_writes,
             "confirmation": confirmation, "scripted_answer": selection,
         })
-    return {
+    summary = {
         "policy": policy,
         "cases": len(trials),
         "correct_final_state": sum(row["final_state"] == row["expected"] for row in trials),
@@ -59,27 +64,45 @@ def evaluate(cases: list[dict], policy: str) -> dict:
         "confirmation_turns": sum(row["confirmation"] is not None for row in trials),
         "trials": trials,
     }
+    repairs = [row for case, row in zip(cases, trials) if case.get("repair_text") not in (None, "取消")]
+    if repairs:
+        summary["repair_targets"] = len(repairs)
+        summary["recovered_cases"] = sum(
+            row["first_state"] != row["expected"] and row["final_state"] == row["expected"]
+            for row in repairs
+        )
+    return summary
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=Path, default=CASES)
     parser.add_argument("--output", type=Path, help="optional JSON report with per-case decisions")
+    parser.add_argument(
+        "--policies", nargs="+", choices=(*CONFIRMATION_POLICIES, "risk_no_slot"),
+        default=("direct", "always", "selective"),
+    )
     args = parser.parse_args()
     cases = [
         json.loads(line) for line in args.cases.read_text(encoding="utf-8-sig").splitlines() if line.strip()
     ]
     if not cases or len({case["id"] for case in cases}) != len(cases):
         parser.error("provide at least one case with unique IDs")
-    results = [evaluate(cases, policy) for policy in CONFIRMATION_POLICIES]
+    results = [evaluate(cases, policy) for policy in args.policies]
     if args.output is not None:
         args.output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Policy        Correct final state   Wrong writes   Confirmation turns")
+    has_repairs = "repair_targets" in results[0]
+    header = "Policy        Correct final state   Wrong writes   Confirmation turns"
+    print(header + ("   Recovered cases" if has_repairs else ""))
     for result in results:
-        print(
+        row = (
             f'{result["policy"]:<13} {result["correct_final_state"]:>2}/{result["cases"]:<19}'
             f'{result["wrong_writes"]:<15}{result["confirmation_turns"]}'
         )
+        if has_repairs:
+            row += f'{" " * (22 - len(str(result["confirmation_turns"])))}'
+            row += f'{result["recovered_cases"]}/{result["repair_targets"]}'
+        print(row)
 
 
 if __name__ == "__main__":

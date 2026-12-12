@@ -133,6 +133,59 @@ result = engine.handle_request({
 
 [文本样例](demo.jsonl)包含 12 轮，覆盖清单、重读、FAQ、未命中、空转写和同一句话的中性与温和回复对照。样例中的感知结果是预设数据。
 
+## 12 月 12 日改进：风险联合决策与物品追问
+
+NAACL Findings 2025 的 *Clarify When Necessary* 用候选意图的不确定性估计追问价值。本模块借鉴在候选意图分歧时澄清的思路，把判断落在清单写入效果、操作影响和物品词表覆盖上。当前决策使用可复查的规则，沿用 ASR 给出的转写和候选。[论文原文](https://aclanthology.org/2025.findings-naacl.306/)
+
+- **单候选物品存疑。** 启用 `risk` 后，新增物品词表覆盖以外的物品时先回读。用户可以确认原物品、直接补一个常用物品名，或者取消。例中「添加冒者」先询问，用户说「帽子」后才写入。
+- **多个候选只在物品上有分歧。** 超过两个候选都表示添加物品时，只追问物品名。接受明确的候选物品或常用物品，复核清单快照。有取消、超时、疑问或确认候选冲突时，按会话清除待确认动作。
+- **兼容原入口。** A 可为本轮联调显式创建 `DialogueEngine(confirmation_policy="risk")`。原策略和缺省行为仍可按原命令使用。新追问保留 `status=clarify` 和 `reply_text`，在 `confirmation.mode` 为 `item` 时表示希望用户只说物品名。A 继续用同一 `session_id` 交付下一轮，并传递识别失败状态。
+
+```sh
+python -B -m dialogue --confirmation-policy risk dialogue/risk_demo.jsonl
+python -B -m dialogue.evaluate_confirmation --cases data/dialogue/risk_cases.jsonl --policies direct always selective risk_no_slot risk --output risk-results.json
+python -B -m dialogue.evaluate_confirmation --cases data/dialogue/risk_regression_cases.jsonl --policies direct always selective risk_no_slot risk
+```
+
+### 新旧处理路径
+
+```mermaid
+flowchart TD
+    A["接收转写和候选，在清单快照上试算"] --> B{"只有一个物品候选且超出常用词表？"}
+    B -->|是| C["回读物品，请用户确认或只补物品名"]
+    B -->|否| D{"多个候选都在添加物品？"}
+    D -->|超过两个| E["只追问物品名"]
+    D -->|其他| F["沿用原选择性确认"]
+    C --> G["核对下一轮回答和快照"]
+    E --> G
+    G -->|明确| H["提交物品变更"]
+    G -->|取消、疑问或识别失败| I["清除待确认动作"]
+```
+
+原选择性确认会直接执行无候选分歧的合法添加，超过两个写入方案时要求用户重说。新版在这两处加入物品回读或物品级追问。
+
+### 新增转写案例和消融
+
+对同一批 [18 个新增案例](../data/dialogue/risk_cases.jsonl) 使用相同的初始清单、首选转写、候选和预期状态。确认回复按策略提示由脚本回放。`risk_no_slot` 保留风险规则，将物品级追问换回原确认或重说方式。
+
+| 策略 | 最终清单正确 | 错误写入 | 额外确认 | 标注纠错案例恢复 |
+| --- | ---: | ---: | ---: | ---: |
+| 直接执行 | 9/18 | 8 | 0 | 0/4 |
+| 每次都确认 | 14/18 | 0 | 12 | 0/4 |
+| 原选择性确认 | 13/18 | 3 | 5 | 0/4 |
+| 风险规则去掉物品级追问 | 14/18 | 1 | 8 | 0/4 |
+| 风险规则与物品级追问 | 17/18 | 1 | 10 | 3/4 |
+
+![D 岗风险联合决策和物品级追问的对照结果](figures/risk-comparison.png)
+
+[新增案例逐例结果](../data/dialogue/risk_results.json) · [组长提出的两条失败用例及标注](../data/dialogue/risk_regression_cases.jsonl) · [两条用例的回归结果](../data/dialogue/risk_regression_results.json)
+
+「帽子」和「帽套」两条指定用例均在不误写的情况下恢复。新增案例中还有一条常用物品误写，单条「水壶」转写本身符合规则，缺少能区分「水杯」的证据。新增案例和指定用例均为转写回放，真实语音中的纠错恢复率仍待另测。
+
+### 设备证据与联调
+
+组长留档的 Raspberry Pi 4 Model B Rev 1.2 在旧提交 `462c8f6` 上通过了 9/9 轮脚本文本输入和耳机播放。两次替换请求都先保留「水杯、钥匙」，取消后不变，确认后成为「雨伞、钥匙」。本次在 Windows 用同一脚本复核 `risk` 的 D 输出，9/9 轮与设备日志一致，涵盖待确认状态、清单、回复和播报字段。新策略的设备运行仍需用上面的演示与同一板端脚本验证。
+
 ## 语音预演口令
 
 先说「火车站有轮椅吗」检验 FAQ，然后在同一会话依次说「创建出门清单」「把水杯加到清单里」「清单里有什么」「请用慢速再说一次」。最后一轮应返回 `action=repeat`、`speech_rate=slow` 和 `repeat_text=清单里有水杯。`。也可以分两轮说「放慢语速」和「请再说一次」。
