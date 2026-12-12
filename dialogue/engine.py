@@ -35,6 +35,9 @@ _RECENT_TURNS = 16
 _CONFIRM = {"确认", "确定", "是", "是的", "对", "对的"}
 _CANCEL = {"取消", "不", "不是", "否", "不对", "不用了", "不确认"}
 _OPTION_NUMBERS = {"第一项": 0, "第一种": 0, "第二项": 1, "第二种": 1}
+# Same-tone characters observed in the board recordings. Use spoken hints to
+# distinguish the spellings when the confirmation is read by TTS.
+_ITEM_HOMOPHONE_GROUPS = ({"帽": "帽子的帽", "冒": "冒险的冒"},)
 
 
 def _normalize(text: str) -> tuple[str, str]:
@@ -42,11 +45,26 @@ def _normalize(text: str) -> tuple[str, str]:
     return utterance, re.sub(r"\s+", "", utterance)
 
 
+def _item_homophone_hint(heard: str, item: str) -> str | None:
+    if len(heard) != len(item):
+        return None
+    differences = [(a, b) for a, b in zip(heard, item) if a != b]
+    if len(differences) != 1:
+        return None
+    heard_character, item_character = differences[0]
+    return next(
+        (group[item_character] for group in _ITEM_HOMOPHONE_GROUPS
+         if heard_character in group and item_character in group),
+        None,
+    )
+
+
 @dataclass(frozen=True)
 class PendingEdit:
     before: tuple[str, ...] | None
     options: tuple[ChecklistPlan, ...]
     ask_for_item: bool = False
+    require_explicit_confirmation: bool = False
 
 
 @dataclass
@@ -293,9 +311,14 @@ class DialogueEngine:
     def _ask_edit(
         self, session: Session, before: tuple[str, ...] | None,
         options: list[ChecklistPlan], reason: str, *, ask_for_item: bool = False,
+        item_hint: str | None = None,
     ) -> dict:
-        session.pending_edit = PendingEdit(before, tuple(options), ask_for_item)
-        if ask_for_item and len(options) == 1:
+        session.pending_edit = PendingEdit(
+            before, tuple(options), ask_for_item, require_explicit_confirmation=item_hint is not None,
+        )
+        if item_hint is not None:
+            reply = f"你说的是{options[0].item}吗？是{item_hint}。请说确认或取消。"
+        elif ask_for_item and len(options) == 1:
             reply = (
                 f"我听到的物品是{options[0].item}。"
                 "说确认，或直接说正确的物品名。也可以说取消。"
@@ -324,7 +347,7 @@ class DialogueEngine:
             return self._result(session, "task", "已取消本次修改。", clarify=True)
         plan = self._confirmation_plan(pending, compact)
         if plan is None and compact not in _CONFIRM and compact not in _OPTION_NUMBERS:
-            return None
+            return self._recover_item_homophone(session, pending, raw_text, compact, alternatives)
         check_questions = self.confirmation_policy == "risk"
         if (
             plan is None or session.snapshot() != pending.before
@@ -339,7 +362,35 @@ class DialogueEngine:
             return self._result(session, "task", "这次没有确认成功，请重新说出清单指令。", clarify=True)
         return self._apply_plan(session, plan)
 
+    def _recover_item_homophone(
+        self, session: Session, pending: PendingEdit, raw_text: str, compact: str,
+        alternatives: tuple[str, ...],
+    ) -> dict | None:
+        if (
+            not pending.ask_for_item or len(pending.options) < 2
+            or session.snapshot() != pending.before or raw_text.rstrip().endswith(("?", "？"))
+        ):
+            return None
+        matches = [
+            (plan, hint) for plan in pending.options
+            if plan.item is not None and (hint := _item_homophone_hint(compact, plan.item))
+        ]
+        if not matches:
+            return None
+        if len(matches) == 1:
+            plan, hint = matches[0]
+            if all(
+                candidate in (compact, plan.item) and not raw.rstrip().endswith(("?", "？"))
+                for raw in alternatives if (candidate := _normalize(raw)[1])
+            ):
+                return self._ask_edit(session, pending.before, [plan], "item_homophone", item_hint=hint)
+        return self._result(
+            session, "task", "我还不能确定物品名，请重新说出添加指令。", clarify=True,
+        )
+
     def _confirmation_plan(self, pending: PendingEdit, text: str) -> ChecklistPlan | None:
+        if pending.require_explicit_confirmation and text not in _CONFIRM:
+            return None
         if pending.ask_for_item:
             if len(pending.options) == 1 and text in _CONFIRM:
                 return pending.options[0]
