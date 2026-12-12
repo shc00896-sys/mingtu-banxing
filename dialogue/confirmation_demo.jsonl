@@ -1,0 +1,7 @@
+{"session_id":"demo-confirm","turn_id":"01","text":"创建出门清单"}
+{"session_id":"demo-confirm","turn_id":"02","text":"添加水湖","candidates":[{"text":"添加水湖","score":-4.1},{"text":"添加水壶","score":-4.8}]}
+{"session_id":"demo-confirm","turn_id":"03","text":"第二项"}
+{"session_id":"demo-confirm","turn_id":"04","text":"清单里有什么"}
+{"session_id":"demo-confirm","turn_id":"05","text":"结束清单"}
+{"session_id":"demo-confirm","turn_id":"06","text":"取消"}
+{"session_id":"demo-confirm","turn_id":"07","text":"请用慢速再说一次"}
