@@ -1,0 +1,32 @@
+{
+  "created_at_utc": "2026-12-13T00:20:53.453649+00:00",
+  "baseline_commit": "22559eb28bbe76b84886947c25078c8fcfa145b5",
+  "method": "normal native batch once, keyword PCM WSOLA 1.35; context unchanged",
+  "ratio_selection": "fixed design prior, not optimized on listeners or final test",
+  "hypothesis": "key-slot recall may improve; untested in humans",
+  "primary_conditions": [
+    "normal",
+    "slow",
+    "budget",
+    "keyword"
+  ],
+  "ablation": "same base PCM and pauses, remove keyword time editing",
+  "counts": {
+    "development": 8,
+    "test": 24
+  },
+  "sha256": {
+    "tts/keyword.py": "7ec3300c8fddb06c64f61e7c08ec8cb62c8d4d87957826fb2b1d9f20c8ffdbfc",
+    "tts/stretch.py": "8d9326fb466a6dd4b9d9fa9b85ec1fb80b4ca12116aaca815a7375e2d8b8a537",
+    "tts/task_plan.py": "c0672dc23bceadccddd0ee85523729c39e8c679ef3ffec18d4f6983239c20ea0",
+    "tts/task_render.py": "c8870628db96b3e0ede129fffe252cdfc94cb5e0de1fc3300736ec928afbf78b",
+    "tts/duration.py": "1b84c4d450d853a1363b35bb141c18aa04285eaeb05fde871ed5efa2343fded5",
+    "tts/data/duration_model.json": "b8ac0377a4bf2361107b717f84fc40eb07473684c113124652882a0fa3d4d4ee",
+    "experiments/final_tts_20261213/evaluate.py": "ceb4af65973801e2f87721fd38a1bfebfd1064b7415cc9c0148a082e0c74889f"
+  },
+  "test_sha256": "3c139b793a7013e3117449d313b6ca59cec51b73aeb878fc4c8b6769c4c0d686",
+  "development_sha256": "7edc5ec49ca878c4564b96f34b5d8c12f4504df6bed5ecb576fe5b415095b54c",
+  "human_participants": 0,
+  "human_accuracy": null,
+  "clarity": null
+}

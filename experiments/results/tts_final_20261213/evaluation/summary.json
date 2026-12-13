@@ -1,0 +1,81 @@
+{
+  "cases": 24,
+  "primary_conditions": {
+    "normal": {
+      "n": 24,
+      "mean_audio_s": 5.079275,
+      "median_processing_ms": 679.723,
+      "mean_processing_ms": 771.1266666666667,
+      "scope": "primary-cold"
+    },
+    "slow": {
+      "n": 24,
+      "mean_audio_s": 7.425941666666667,
+      "median_processing_ms": 818.135,
+      "mean_processing_ms": 909.190625,
+      "scope": "primary-cold"
+    },
+    "budget": {
+      "n": 24,
+      "mean_audio_s": 7.4186,
+      "median_processing_ms": 1522.6109999999999,
+      "mean_processing_ms": 1498.8687083333334,
+      "scope": "primary-cold"
+    },
+    "keyword": {
+      "n": 24,
+      "mean_audio_s": 7.4695,
+      "median_processing_ms": 1382.461,
+      "mean_processing_ms": 1413.642,
+      "scope": "primary-cold"
+    },
+    "ablation-no-stretch": {
+      "n": 24,
+      "mean_audio_s": 6.394541666666667,
+      "median_processing_ms": 249.454,
+      "mean_processing_ms": 251.58204166666667,
+      "scope": "paired-base-warm-not-cold-benchmark"
+    },
+    "keyword-warm": {
+      "n": 24,
+      "mean_audio_s": 7.4695,
+      "median_processing_ms": 495.7635,
+      "mean_processing_ms": 490.22520833333334,
+      "scope": "warm-cache-repeat"
+    }
+  },
+  "human_participants": 0,
+  "human_accuracy": null,
+  "human_clarity": null,
+  "new_keyword_policy_tested_on_pi": false,
+  "ablation_base_pcm_identical": true,
+  "warm_repeat_wav_identical": true,
+  "samples_per_condition": 24,
+  "generated_result_wavs": 148,
+  "by_task": {
+    "checklist": {
+      "normal": 4.791166666666667,
+      "slow": 6.791916666666666,
+      "budget": 6.77135,
+      "keyword": 6.352233333333333
+    },
+    "phone": {
+      "normal": 5.24965,
+      "slow": 8.001233333333333,
+      "budget": 9.588083333333334,
+      "keyword": 8.544516666666667
+    },
+    "steps": {
+      "normal": 6.6230166666666666,
+      "slow": 9.699666666666667,
+      "budget": 7.87755,
+      "keyword": 9.777083333333334
+    },
+    "time": {
+      "normal": 3.6532666666666667,
+      "slow": 5.21095,
+      "budget": 5.437416666666667,
+      "keyword": 5.204166666666667
+    }
+  }
+}

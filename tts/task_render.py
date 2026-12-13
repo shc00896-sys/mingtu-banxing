@@ -40,6 +40,7 @@ class ReplayIndex:
         fields = ["unit_id", "text", "kind", "critical", "scale", "pause_ms", "start_char", "end_char"]
         item = {"units": [{k: u[k] for k in fields} for u in plan["units"]],
                 "source_plan_sha256": plan["plan_sha256"], "base_rate": plan["base_rate"], "task_type": plan["task_type"]}
+        item['render_method'] = plan.get('render_method', 'native')
         size = len(json.dumps(item, ensure_ascii=False).encode())
         if size > self.max_bytes:
             return False
@@ -77,6 +78,7 @@ class TaskRenderer:
             raise ValueError("task synthesis requires an explicitly scale-capable backend (piper-cli)")
         self.output_dir, self.backend, self.gain = Path(output_dir).resolve(), backend, gain
         self.cache = SegmentCache(_ScaledAdapter(backend), cache_size)
+        self.keyword_cache = SegmentCache(_ScaledAdapter(backend), cache_size)
         self.index = ReplayIndex()
 
     def render(self, plan, *, turn_id=None, session_id=None):
@@ -102,16 +104,24 @@ class TaskRenderer:
             with tempfile.TemporaryDirectory(prefix=".task-", dir=self.output_dir) as d:
                 folder = Path(d)
                 groups = OrderedDict()
+                keyword = plan.get('render_method') == 'wsola-v1'
                 for i, u in enumerate(plan["units"]):
-                    groups.setdefault(u["scale"], []).append(i)
+                    groups.setdefault(1.0 if keyword else u["scale"], []).append(i)
                 details = [None] * len(plan["units"])
                 group_results = []
                 for group_number, (scale, indexes) in enumerate(groups.items()):
                     work = folder / f"group-{group_number}"
                     work.mkdir()
-                    batch = self.cache.synthesize_batch([plan["units"][i] for i in indexes], work, scale)
+                    active_cache = self.keyword_cache if keyword else self.cache
+                    batch = active_cache.synthesize_batch([plan["units"][i] for i in indexes], work, scale)
                     for local_index, index in enumerate(indexes):
-                        (work / f"part-{local_index}.wav").replace(folder / f"part-{index}.wav")
+                        source = work / f"part-{local_index}.wav"
+                        target = folder / f"part-{index}.wav"
+                        if keyword:
+                            from .stretch import stretch_wav
+                            batch[local_index].update(stretch_wav(source, target, plan['units'][index]['scale']))
+                        else:
+                            source.replace(target)
                         details[index] = batch[local_index]
                     group_results.append({"scale": scale, "units": len(indexes),
                                           "cache_hits": sum(bool(x.get("cache_hit")) for x in batch),
@@ -149,7 +159,7 @@ class TaskRenderer:
             result.update(status="ok", audio=str(destination), **info, sha256=digest, units=timeline,
                           scale_groups=group_results, cache_hits=sum(x["cache_hits"] for x in group_results),
                           cache_misses=sum(x["cache_misses"] for x in group_results),
-                          cache_storage_bytes=self.cache.bytes_used,
+                          cache_storage_bytes=(self.keyword_cache if keyword else self.cache).bytes_used,
                           native_groups_with_misses=sum(x["cache_misses"] > 0 for x in group_results),
                           actual_within_budget=actual_duration <= plan["budget_s"],
                           actual_budget_excess_s=max(0, actual_duration - plan["budget_s"]),
@@ -181,5 +191,12 @@ class TaskRenderer:
                 "conservative_total_s": budget, "proxy_utility": 0, "utility_is_heuristic": True,
                 "human_comprehension_validated": False, "replay_source_turn_id": source_turn_id,
                 "replay_unit_ids": unit_ids, "replay_source_plan_sha256": source["source_plan_sha256"], **predictor.identity()}
+        if source['render_method'] == 'wsola-v1':
+            plan['render_method'] = 'wsola-v1'
+            for u in units:
+                u['predicted_duration_s'] = predictor.predict(u['text'],1)*u['scale']
+                u['conservative_duration_s'] = predictor.upper(u['text'],1)*u['scale']
+            plan['predicted_total_s'] = sum(u['predicted_duration_s']+u['pause_ms']/1000 for u in units)
+            plan['budget_s'] = plan['conservative_total_s'] = sum(u['conservative_duration_s']+u['pause_ms']/1000 for u in units)
         plan["plan_sha256"] = hashlib.sha256(json.dumps(plan, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         return plan

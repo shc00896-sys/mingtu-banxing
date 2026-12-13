@@ -1,2 +1,7 @@
 /scripts/*.sh text eol=lf
 /tts/duration.py -text
+/tts/keyword.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/tts/stretch.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/tts/task_plan.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/tts/task_render.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/experiments/final_tts_20261213/evaluate.py -text whitespace=trailing-space,space-before-tab,cr-at-eol

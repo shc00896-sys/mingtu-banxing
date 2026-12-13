@@ -7,7 +7,7 @@ import re
 from .duration import DurationPredictor
 from .text import normalize
 
-TASKS = {"general", "phone", "checklist", "steps", "confirmation", "service"}
+TASKS = {"general", "phone", "checklist", "steps", "confirmation", "service", "time"}
 CRITICAL_KINDS = {"phone_group", "item", "step", "old_value", "new_value", "condition", "action", "status"}
 
 
@@ -16,6 +16,7 @@ def _speakable(text):
 
 
 def task_units(text, task_type=None, supplied=None):
+    from .keyword import has_time, spoken_time, time_pieces
     if not isinstance(text, str) or not text.strip() or len(text) > 4000:
         raise ValueError("task text must contain 1 to 4000 characters")
     canonical = normalize(text)
@@ -25,9 +26,12 @@ def task_units(text, task_type=None, supplied=None):
         task_type = ("phone" if re.search("电话|热线|号码", canonical) else
                      "steps" if re.search("第[一二三四五六七八九十百0-9]+步", canonical) else
                      "confirmation" if re.search("换成|改成|替换为", canonical) else
-                     "checklist" if "清单" in canonical and "、" in canonical else "service")
+                     "checklist" if "清单" in canonical and "、" in canonical else
+                     "time" if has_time(canonical) else "service")
     if task_type not in TASKS:
         raise ValueError("unsupported task_type")
+    if task_type == 'time':
+        canonical = spoken_time(canonical)
     pieces = []
 
     def add(value, kind="context", critical=False, unit_id=None):
@@ -51,6 +55,8 @@ def task_units(text, task_type=None, supplied=None):
             if not _speakable(u["text"]):
                 raise ValueError("supplied units must be speakable")
             pieces.append({"unit_id": ident, "text": u["text"], "kind": kind, "critical": u.get("critical", False)})
+    elif task_type == 'time':
+        pieces = time_pieces(canonical)
     elif task_type == "phone":
         last, number = 0, 0
         for match in re.finditer(r"[零一二三四五六七八九幺〇0-9]{3,}", canonical):
@@ -117,27 +123,33 @@ def _pause(unit, last):
 
 def make_plan(text, *, task_type=None, units=None, policy="budget", budget_s=None,
               predictor=None, base_rate="normal"):
-    if policy not in {"budget", "semantic", "uniform-normal", "uniform-slow"}:
+    from .keyword import KEYWORD_RATIO, KEYWORD_VERSION, keyword_units
+    keyword = policy in {'keyword', 'keyword-no-stretch'}
+    if policy not in {"budget", "semantic", "uniform-normal", "uniform-slow", 'keyword', 'keyword-no-stretch'}:
         raise ValueError("unsupported prosody policy")
     if base_rate not in {"normal", "slow"}:
         raise ValueError("base_rate must be normal or slow")
     if budget_s is not None and (isinstance(budget_s, bool) or not isinstance(budget_s, (int, float)) or not math.isfinite(budget_s) or not 0 < budget_s <= 120):
         raise ValueError("budget_s must be finite, positive and at most 120 seconds")
     canonical, kind, prepared = task_units(text, task_type, units)
+    if keyword and units is None:
+        prepared = keyword_units(prepared, kind)
     predictor = predictor or DurationPredictor()
     options = []
     for i, unit in enumerate(prepared):
         pause = _pause(unit, i == len(prepared) - 1)
         if policy == "uniform-slow" or base_rate == "slow":
             scales = [2.0]
-        elif policy in {"semantic", "uniform-normal"}:
+        elif policy == 'keyword':
+            scales = [KEYWORD_RATIO if unit['critical'] else 1.0]
+        elif policy in {"semantic", "uniform-normal", 'keyword-no-stretch'}:
             scales = [1.0]
         else:
             scales = [1.0, 1.35, 2.0] if unit["critical"] else [1.0]
         candidates = []
         for scale in scales:
-            predicted = predictor.predict(unit["text"], scale)
-            upper = predictor.upper(unit["text"], scale)
+            predicted = predictor.predict(unit["text"], 1)*scale if keyword else predictor.predict(unit["text"], scale)
+            upper = predictor.upper(unit["text"], 1)*scale if keyword else predictor.upper(unit["text"], scale)
             # Utility is an explicit design prior, not a learned intelligibility score.
             weight = 3 if unit["kind"] in {"phone_group", "old_value", "new_value", "condition"} else 2
             utility = weight * ({1.0: 0, 1.35: 1, 2.0: 1.12}[scale]) if unit["critical"] else 0
@@ -185,5 +197,8 @@ def make_plan(text, *, task_type=None, units=None, policy="budget", budget_s=Non
               "conservative_total_s": sum(c["conservative_duration_s"] + c["pause_ms"]/1000 for c in chosen),
               "proxy_utility": score, "utility_is_heuristic": True,
               "human_comprehension_validated": False, **predictor.identity()}
+    if keyword:
+        result.update(render_method='wsola-v1', keyword_version=KEYWORD_VERSION,
+                      keyword_ratio=KEYWORD_RATIO, duration_estimation='normal_native_prediction_times_stretch_ratio')
     result["plan_sha256"] = hashlib.sha256(json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return result
