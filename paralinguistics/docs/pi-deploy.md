@@ -47,6 +47,26 @@ python -B -m paralinguistics.perceive --model-dir ~/mingtu-c-model 测试.wav
 
 ## 3. 耗时与内存实测
 
+### 一条命令出完整报告（交给组长用）
+
+在板子上跑一次，把生成的 JSON 发回给 C（不含任何个人数据，只有机器信息、
+模型哈希、耗时和登记编号）：
+
+```bash
+python -B -m paralinguistics.scripts.pi_report \
+  --model-dir ~/mingtu-c-model \
+  --recordings ~/mingtu-c-model/录音 \
+  --speaker-registry ~/mingtu-c-model/speakers.json \
+  --speaker-model ~/mingtu-c-model/wespeaker_zh_cnceleb_resnet34.onnx \
+  --out ~/mingtu-c-model/pi-report.json
+```
+
+它会做四件事：收集环境（板型、架构、内核、Python/onnxruntime/numpy 版本、内存）、
+校验三个模型文件的 SHA-256、检查注册表后端与前端指纹、分别用 1 线程和 4 线程测
+加载耗时/预热后中位耗时/峰值内存（默认取录音目录前 3 条），最后跑一条端到端
+`perceive` 作为连通性证明。输出末尾每个线程给一行 markdown，直接填下表。
+
+
 用 `scripts/bench_latency.py` 在**目标设备**上跑一遍（先 mac 再板子，同一批 WAV）：
 
 ```bash

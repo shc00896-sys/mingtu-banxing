@@ -141,8 +141,10 @@ frame_shift=10, dither=0, window_type="hamming", use_energy=False)`——也就�
    音色本来就接近，属于数据本身的难点，不是前端问题；
 3. 用登记模板识别时访客最高 0.6415，仍远低于阈值 0.85，2 位登记用户都能被正确叫出名字。
 
-> 注册表现在记录 `frontend` 指纹，旧 `speakers.json` 会报 `Registry feature frontend mismatch`，
-> 需要重新 `enroll`。下面 12 月 2 日那张表已补上官方前端的复测行。
+> 注册表记录的 `frontend` 指纹由 `speaker.FBANK_PARAMS`（窗型、采样率、边沿处理等）派生，
+> 参数一改指纹就变，旧 `speakers.json` 会明确报 `Registry feature frontend mismatch`，
+> `scripts/refresh_speaker_eval.py` 会自动把旧文件备份成 `.bak` 并重新登记。
+> 下面 12 月 2 日那张表已补上官方前端的复测行。
 
 ### 阈值扫描与评估报告
 
@@ -200,7 +202,8 @@ python -B -m paralinguistics.scripts.refresh_speaker_eval \
 
 结论与步骤见 [`docs/pi-deploy.md`](docs/pi-deploy.md)：64 位系统 + Python 3.11/3.12 可行
 （onnxruntime 1.32.0 有 aarch64 wheel），32 位 armhf 没有可用 wheel。
-耗时与峰值内存用 `scripts/bench_latency.py` 在板上实测后回填该文档的表格：
+耗时与峰值内存：在板子上跑 `scripts/pi_report.py` 一条命令即可（环境、模型校验、1/4 线程耗时、
+峰值内存、端到端连通性一起出结果，输出 JSON 回传给 C）。单次测量用 `scripts/bench_latency.py`：
 
 ```bash
 python -B -m paralinguistics.scripts.bench_latency \

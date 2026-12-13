@@ -100,8 +100,20 @@ def main():
     if not tests and not guests:
         parser.exit(1, f"{args.recordings} 里没有 *_test_*.wav 或 guest_*.wav\n")
 
-    registry = SpeakerRegistry(args.registry, model_path=args.speaker_model,
+    def load_registry():
+        return SpeakerRegistry(args.registry, model_path=args.speaker_model,
                                num_threads=args.threads)
+
+    try:
+        registry = load_registry()
+    except ValueError as exc:
+        # 旧后端或旧声纹前端建的注册表：模板不可比，备份后重建
+        if args.dry_run:
+            parser.exit(1, f"注册表与当前配置不兼容，且不能用 --dry-run：{exc}\n")
+        backup = args.registry.with_suffix(args.registry.suffix + ".bak")
+        args.registry.replace(backup)
+        print(f"注册表与当前前端不兼容，已备份到 {backup}\n  ({exc})", file=sys.stderr)
+        registry = load_registry()
     if not args.dry_run:
         if not enroll:
             parser.exit(1, "没有 *_enroll_*.wav，无法重新登记\n")

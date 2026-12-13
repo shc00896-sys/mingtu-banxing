@@ -1,6 +1,7 @@
 """Offline speaker enrollment and verification using local voiceprint templates."""
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -15,7 +16,24 @@ SAMPLE_RATE = 16000
 MIN_SAMPLES = SAMPLE_RATE // 5
 
 
-FRONTEND_NAME = "kaldi-fbank80-povey-nosnip-v1"
+# WeSpeaker 官方 infer_onnx.py:compute_fbank 的参数（Hamming、Nyquist、snip_edges）
+FBANK_PARAMS = {
+    "num_bins": 80,
+    "frame_length_ms": 25.0,
+    "frame_shift_ms": 10.0,
+    "low_freq": 20.0,
+    "high_freq": None,
+    "window": "hamming",
+    "preemph": 0.97,
+    "remove_dc_offset": True,
+    "snip_edges": True,
+    "int16_scale": True,
+}
+# 指纹由参数派生：改任一参数（窗型、采样率、边沿处理…）都会让旧模板明确失效
+_FRONTEND_HASH = hashlib.sha1(
+    json.dumps(FBANK_PARAMS, sort_keys=True).encode("utf-8")
+).hexdigest()[:8]
+FRONTEND_NAME = f"kaldi-fbank80-hamming-{_FRONTEND_HASH}"
 MFCC_BACKEND_NAME = "mfcc-40d"
 
 
@@ -87,7 +105,7 @@ def extract_fbank80(waveform):
     """
     if waveform.size < MIN_SAMPLES or np.ptp(waveform) == 0:
         return None
-    features = kaldi_log_fbank(waveform, sample_rate=SAMPLE_RATE, num_bins=80, int16_scale=True)
+    features = kaldi_log_fbank(waveform, sample_rate=SAMPLE_RATE, **FBANK_PARAMS)
     if features.shape[0] == 0:
         return None
     return subtract_mean(features)
