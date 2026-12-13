@@ -1,6 +1,13 @@
 # C 岗 · 副语言感知
 
-负责人为 `onlysonder`。当前交付为电脑端离线情绪识别。C 从 B 的同一段录音读取情绪，A 把结果作为 `perception` 交给 D。说话人登记和访客比对待补，首版发送未知身份并使用通用称呼。[项目规划](../docs/plans/2026-11-30-mingtu-banxing.md)
+负责人为 `onlysonder`。C 从 B 的同一段录音同时给出情绪和说话人身份，A 把结果作为 `perception` 交给 D；未登记或置信度不足时回退 `unknown`，D 用中性措辞和通用称呼。[项目规划](../docs/plans/2026-11-30-mingtu-banxing.md)
+
+| 计划节点 | 要求 | 状态 |
+|---|---|---|
+| 12/4 | 推理接口 + 带标签样例，确认采样率/时长 | ✅ `perceive.predict()`；样例见 `data/paralinguistics/` 与 `scripts/fetch_demo_samples.py` |
+| 12/8 | 情绪交 D、两种回复策略、低置信度返回未知 | ✅ 阈值 0.75、`unknown` 回退；与 D 已联调（见 12/1 表） |
+| 12/12 | 声纹登记 + 访客回退，报告两模型耗时 | ⚠️ 登记/回退已完成并实测；**树莓派耗时待补**（见 `docs/pi-deploy.md`） |
+| 交付 | `paralinguistics/`、模型与配置说明、评估结果 | ✅ 本文 + `docs/pi-deploy.md` + 12/2、12/12 实测表 |
 
 ## 安装与复跑
 
@@ -25,6 +32,13 @@ for file in emotion2vec_plus_base.onnx labels.txt SHA256SUMS; do
     -o "$runtime_dir/$file"
 done
 (cd "$runtime_dir" && shasum -a 256 -c SHA256SUMS)
+
+# 声纹模型（25 MB）：WeSpeaker 中文 ResNet34
+curl -fL "https://huggingface.co/Wespeaker/wespeaker-cnceleb-resnet34-LM/resolve/main/cnceleb_resnet34_LM.onnx" \
+  -o "$runtime_dir/wespeaker_zh_cnceleb_resnet34.onnx"
+# 校验值（报告里写死这行，换模型时一起更新）
+#   emotion2vec_plus_base.onnx           218bb55eae31380df218724a27d78c94f8a91bc2bce0d530d3a6afc173f1f9ee
+#   wespeaker_zh_cnceleb_resnet34.onnx   e7584940aeac8d5512d875e58ce6c09ba4ddad65d8128e1dac0d93aadd087ebb
 
 sample_dir="$runtime_dir/demo"
 mkdir -p "$sample_dir"
@@ -59,6 +73,8 @@ reply = dialogue.handle_request({
 - `emotion_confidence` 是模型最高类别的原始 softmax 分数，尚未在组内数据上校准。`model_emotion` 保留阈值处理前的类别供排查。空录音、数字静音、恒定音频或不足 200 ms 的录音直接返回 `unknown`，分数为 `null`。格式不符或文件损坏会报错。
 - `speaker` 与 `speaker_confidence`：未传入 `--speaker-registry` 时固定返回 `"unknown"` 与 `null`；传入本地声纹库后，`Emotion2VecPerception` 会同步做说话人比对（默认阈值 `0.85`，与 D 岗 `speaker_threshold` 对齐），低于阈值时回退为 `"unknown"`。`latency_ms` 包含读取 WAV 和执行推理，模型加载另计。[D 岗接口版本](https://github.com/shc00896-sys/mingtu-banxing/blob/58deb80c2de5cd03f04cee718855a7f3a252bdcc/dialogue/README.md#c-岗感知字段)
 
+- 和 B 的交接：B 的每轮事件里有 `turn_id`、`audio`（原 WAV 路径）、`text`、`status`，C 直接读同一个 `audio`；只在 `status == "ok"` 时调用，其余状态传 `perception=None` 给 D。音频约定与 B 一致：16 kHz、单声道、16 位 PCM，其它格式会报错而不是静默重采样。
+- 固定返回值联调：`data/paralinguistics/perception_cases.jsonl` 是 13 条真实推理结果（含 calm/anxious 两种语气、两位登记用户与访客），A 在板端模型没跑通前可以直接用它串主控和演示页，D 也能离线回放。
 - 与 D 的标签对齐：D 的温和分支认 `anxious` / `fear` / `fearful` / `sad` / `angry` / `frustrated`，
   其余按中性处理。C 现在输出 emotion2vec 的九类，**焦急语气会落到 `sad`**（12 月 2 日实测），
   已能触发温和回复；如果以后要单独上报 `anxious`，需要和 D 再对一次标签表。
@@ -91,7 +107,7 @@ python -B -m paralinguistics.evaluate --manifest manifest.csv \
   --sweep --report-md eval-report.md --details
 
 # 5. 运行离线单元测试
-python -B -m unittest paralinguistics.test_perceive paralinguistics.test_frontend -v
+python -B -m unittest paralinguistics.test_perceive paralinguistics.test_frontend paralinguistics.test_contract -v
 ```
 
 如果本地已下载 WeSpeaker 中文声纹模型 `wespeaker_zh_cnceleb_resnet34.onnx`（25.3 MB），在 `enroll`、`perceive` 和 `evaluate` 命令中加上 `--speaker-model "$runtime_dir/wespeaker_zh_cnceleb_resnet34.onnx"` 即可启用 ONNX 声纹嵌入。
