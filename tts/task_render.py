@@ -78,7 +78,10 @@ class TaskRenderer:
             raise ValueError("task synthesis requires an explicitly scale-capable backend (piper-cli)")
         self.output_dir, self.backend, self.gain = Path(output_dir).resolve(), backend, gain
         self.cache = SegmentCache(_ScaledAdapter(backend), cache_size)
-        self.keyword_cache = SegmentCache(_ScaledAdapter(backend), cache_size)
+        # Share the previous 8 MiB keyword budget between native and edited WAVs.
+        self.keyword_cache = SegmentCache(_ScaledAdapter(backend), cache_size, max_bytes=4*1024*1024)
+        from .stretch import StretchCache
+        self.stretch_cache = StretchCache(cache_size)
         self.index = ReplayIndex()
 
     def render(self, plan, *, turn_id=None, session_id=None):
@@ -118,8 +121,7 @@ class TaskRenderer:
                         source = work / f"part-{local_index}.wav"
                         target = folder / f"part-{index}.wav"
                         if keyword:
-                            from .stretch import stretch_wav
-                            batch[local_index].update(stretch_wav(source, target, plan['units'][index]['scale']))
+                            batch[local_index].update(self.stretch_cache.render(source, target, plan['units'][index]['scale']))
                         else:
                             source.replace(target)
                         details[index] = batch[local_index]
@@ -160,6 +162,8 @@ class TaskRenderer:
                           scale_groups=group_results, cache_hits=sum(x["cache_hits"] for x in group_results),
                           cache_misses=sum(x["cache_misses"] for x in group_results),
                           cache_storage_bytes=(self.keyword_cache if keyword else self.cache).bytes_used,
+                          stretch_cache_hits=sum(bool(x.get('stretch_cache_hit')) for x in details),
+                          stretch_cache_storage_bytes=self.stretch_cache.bytes_used,
                           native_groups_with_misses=sum(x["cache_misses"] > 0 for x in group_results),
                           actual_within_budget=actual_duration <= plan["budget_s"],
                           actual_budget_excess_s=max(0, actual_duration - plan["budget_s"]),

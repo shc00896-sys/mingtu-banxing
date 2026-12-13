@@ -4,11 +4,12 @@ import math
 import tempfile
 import unittest
 import wave
+from unittest.mock import patch
 from pathlib import Path
 
 from tts import SpeechSynthesizer
 from tts.keyword import spoken_time
-from tts.stretch import stretch_pcm
+from tts.stretch import stretch_pcm, StretchCache, stretch_wav
 from tts.task_plan import make_plan, task_units
 from test_task_prosody import Predictor
 
@@ -81,9 +82,51 @@ class KeywordTest(unittest.TestCase):
             b=e.repeat_units(session_id='s',source_turn_id='one',unit_ids=['item-2'],turn_id='two')
             self.assertEqual(b['status'],'ok')
             self.assertEqual(b['cache_misses'],0)
+            self.assertEqual(b['stretch_cache_hits'],1)
+            self.assertEqual(b['units'][0]['stretch_ms'],0)
             self.assertEqual(len(backend.calls),1)
             u=next(u for u in a['units'] if u['unit_id']=='item-2')
             with wave.open(a['audio'],'rb') as f:
                 f.setpos(u['start_frame']);piece=f.readframes(u['content_end_frame']-u['start_frame'])
             with wave.open(b['audio'],'rb') as f:self.assertEqual(piece,f.readframes(f.getnframes()))
             self.assertEqual(hashlib.sha256(Path(b['audio']).read_bytes()).hexdigest(),b['sha256'])
+
+    def test_warm_keyword_and_replay_skip_dsp_without_changing_pcm(self):
+        with tempfile.TemporaryDirectory() as d:
+            backend=ToneBackend();e=SpeechSynthesizer(d,backend=backend,cache_size=16)
+            with patch('tts.stretch.stretch_wav',wraps=stretch_wav) as edit:
+                a=e.synthesize_task('取件时间是09:05，请记住。',policy='keyword',session_id='s',turn_id='cold')
+                calls=edit.call_count
+                b=e.synthesize_task('取件时间是09:05，请记住。',policy='keyword',session_id='s',turn_id='warm')
+                self.assertEqual((a['status'],b['status']),('ok','ok'))
+                self.assertGreater(calls,0);self.assertEqual(edit.call_count,calls)
+                self.assertEqual(a['sha256'],b['sha256'])
+                self.assertEqual(b['stretch_cache_hits'],len(b['units']))
+                self.assertLessEqual(e._task_renderer.keyword_cache.max_bytes+e._task_renderer.stretch_cache.max_bytes,8*1024*1024)
+
+    def test_editor_cache_distinguishes_ratio_source_and_evicts_by_bytes(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder=Path(d);backend=ToneBackend()
+            backend.synthesize_scaled_batch([{'text':'九点零五分'}],folder,1)
+            source=folder/'part-0.wav';dest=folder/'edited.wav'
+            cache=StretchCache(2,max_bytes=20000)
+            a=cache.render(source,dest,1.15);self.assertFalse(a['stretch_cache_hit'])
+            b=cache.render(source,dest,1.15);self.assertTrue(b['stretch_cache_hit'])
+            c=cache.render(source,dest,1.35);self.assertFalse(c['stretch_cache_hit'])
+            self.assertLessEqual(cache.bytes_used,20000)
+            self.assertFalse(cache.render(source,dest,1.15)['stretch_cache_hit'])
+            backend.synthesize_scaled_batch([{'text':'九点零五分整'}],folder,1)
+            self.assertFalse(cache.render(source,dest,1.35)['stretch_cache_hit'])
+
+    def test_disabled_editor_cache_retains_nothing_and_invalid_input_not_cached(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);ToneBackend().synthesize_scaled_batch([{'text':'九点'}],p,1)
+            cache=StretchCache(0)
+            for _ in range(2):self.assertFalse(cache.render(p/'part-0.wav',p/'out.wav',1.35)['stretch_cache_hit'])
+            self.assertEqual(cache.bytes_used,0)
+            cache=StretchCache(2);cache.render(p/'part-0.wav',p/'out.wav',1)
+            for ratio in [True,float('nan'),0,2.1]:
+                with self.assertRaises(ValueError):cache.render(p/'part-0.wav',p/'out.wav',ratio)
+            cache=StretchCache(2);(p/'bad.wav').write_bytes(b'not a wave')
+            with self.assertRaises((wave.Error,EOFError)):cache.render(p/'bad.wav',p/'out.wav',1.35)
+            self.assertEqual(cache.bytes_used,0)

@@ -1,0 +1,797 @@
+{
+  "native_batch_ms": 1924.854,
+  "native_files": 20,
+  "repeat_control_identical": true,
+  "comparison_wav": 16,
+  "phonemizer_exit_code": 0,
+  "runs": [
+    {
+      "case": "phone",
+      "candidate": "A",
+      "audio": "audio/phone-A.wav",
+      "sha256": "f28113d7f9e27b8780579d1e7310bb13307802759e7a62ed3c4fede6d4924078",
+      "postprocessing_ms": 43.874,
+      "base_files_sha256": {
+        "base/phone-full.wav": "1bd5ab3ee7134aad45fc329d2877c0b86eb25d4da6ce15ae7ccc4b77f87cd7d8"
+      },
+      "units": [],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 72960,
+      "duration_s": 3.3088,
+      "peak": 24575,
+      "rms": 4441.248
+    },
+    {
+      "case": "phone",
+      "candidate": "B",
+      "audio": "audio/phone-B.wav",
+      "sha256": "bf7b61a8c2a82f2b57ce9334f684600bdbac0189f2f035cb27385abd6152e103",
+      "postprocessing_ms": 85.424,
+      "base_files_sha256": {
+        "base/phone-unit-0.wav": "16eae537f15c6b70c1d0a0479ba52fc5090aaed4a1190ecdc5888357ccef4c19",
+        "base/phone-unit-1.wav": "aa1510d0f6db95957c84ec05cfacc82f1bdb649afe7cff391dd03494ad24b6c2",
+        "base/phone-unit-2.wav": "1c50e25336f5861f4ec10110f69070ee07764ee3b02130f6b6547d25da4d7ac0",
+        "base/phone-unit-3.wav": "66f58a5d9d23b413171e2043df9700a812c70982f46c2545a3c3ef34b7b984bf"
+      },
+      "units": [
+        {
+          "unit_id": "unit-1",
+          "text": "测试联系电话是",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 32512,
+          "unstretched_pcm_sha256": "659429f853375e8450ac5428d0e9eac0a4dd96b57da54ea84aec9d63edfd5b00",
+          "stretched_frames": 32512,
+          "stretch_ms": 5.861
+        },
+        {
+          "unit_id": "number-1",
+          "text": "一五九",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 18688,
+          "unstretched_pcm_sha256": "83c485e9367972d6ed84433f8ed6f83a088e37e60a141ebeea3fc0abe412ac78",
+          "stretched_frames": 18688,
+          "stretch_ms": 5.822
+        },
+        {
+          "unit_id": "number-2",
+          "text": "七三八四",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 29184,
+          "unstretched_pcm_sha256": "e13f147ae37ee82f53bb4ccf1182762f06b20949990df8078bc0530ff680c0cb",
+          "stretched_frames": 29184,
+          "stretch_ms": 12.565
+        },
+        {
+          "unit_id": "number-3",
+          "text": "零一二三。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 27392,
+          "unstretched_pcm_sha256": "544c5ecf45d02bd760bcfe69703c9c493b19b6a0c239f02375c62a6a1e8d6909",
+          "stretched_frames": 27392,
+          "stretch_ms": 5.371
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 119683,
+      "duration_s": 5.4278,
+      "peak": 24575,
+      "rms": 4329.403
+    },
+    {
+      "case": "phone",
+      "candidate": "C",
+      "audio": "audio/phone-C.wav",
+      "sha256": "3daa90adfdb400bad626b28409b98e3ab388a6b6ef8e47e78c05bfaff990d92c",
+      "postprocessing_ms": 341.633,
+      "base_files_sha256": {
+        "base/phone-unit-0.wav": "16eae537f15c6b70c1d0a0479ba52fc5090aaed4a1190ecdc5888357ccef4c19",
+        "base/phone-unit-1.wav": "aa1510d0f6db95957c84ec05cfacc82f1bdb649afe7cff391dd03494ad24b6c2",
+        "base/phone-unit-2.wav": "1c50e25336f5861f4ec10110f69070ee07764ee3b02130f6b6547d25da4d7ac0",
+        "base/phone-unit-3.wav": "66f58a5d9d23b413171e2043df9700a812c70982f46c2545a3c3ef34b7b984bf"
+      },
+      "units": [
+        {
+          "unit_id": "unit-1",
+          "text": "测试联系电话是",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 32512,
+          "unstretched_pcm_sha256": "659429f853375e8450ac5428d0e9eac0a4dd96b57da54ea84aec9d63edfd5b00",
+          "stretched_frames": 32512,
+          "stretch_ms": 22.551
+        },
+        {
+          "unit_id": "number-1",
+          "text": "一五九",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 18688,
+          "unstretched_pcm_sha256": "83c485e9367972d6ed84433f8ed6f83a088e37e60a141ebeea3fc0abe412ac78",
+          "stretched_frames": 25229,
+          "stretch_ms": 75.367
+        },
+        {
+          "unit_id": "number-2",
+          "text": "七三八四",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 29184,
+          "unstretched_pcm_sha256": "e13f147ae37ee82f53bb4ccf1182762f06b20949990df8078bc0530ff680c0cb",
+          "stretched_frames": 39398,
+          "stretch_ms": 94.556
+        },
+        {
+          "unit_id": "number-3",
+          "text": "零一二三。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 27392,
+          "unstretched_pcm_sha256": "544c5ecf45d02bd760bcfe69703c9c493b19b6a0c239f02375c62a6a1e8d6909",
+          "stretched_frames": 36979,
+          "stretch_ms": 83.293
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 146025,
+      "duration_s": 6.6224,
+      "peak": 24575,
+      "rms": 4427.77
+    },
+    {
+      "case": "phone",
+      "candidate": "D",
+      "audio": "audio/phone-D.wav",
+      "sha256": "2408bf1f17e1ee59c4a3d9a108bda1d826c0bf781caee44b00d2d06c1e5946ab",
+      "postprocessing_ms": 253.124,
+      "base_files_sha256": {
+        "base/phone-unit-0.wav": "16eae537f15c6b70c1d0a0479ba52fc5090aaed4a1190ecdc5888357ccef4c19",
+        "base/phone-unit-1.wav": "aa1510d0f6db95957c84ec05cfacc82f1bdb649afe7cff391dd03494ad24b6c2",
+        "base/phone-unit-2.wav": "1c50e25336f5861f4ec10110f69070ee07764ee3b02130f6b6547d25da4d7ac0",
+        "base/phone-unit-3.wav": "66f58a5d9d23b413171e2043df9700a812c70982f46c2545a3c3ef34b7b984bf"
+      },
+      "units": [
+        {
+          "unit_id": "unit-1",
+          "text": "测试联系电话是",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 32512,
+          "unstretched_pcm_sha256": "659429f853375e8450ac5428d0e9eac0a4dd96b57da54ea84aec9d63edfd5b00",
+          "stretched_frames": 32512,
+          "stretch_ms": 5.732
+        },
+        {
+          "unit_id": "number-1",
+          "text": "一五九",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 18688,
+          "unstretched_pcm_sha256": "83c485e9367972d6ed84433f8ed6f83a088e37e60a141ebeea3fc0abe412ac78",
+          "stretched_frames": 21491,
+          "stretch_ms": 48.699
+        },
+        {
+          "unit_id": "number-2",
+          "text": "七三八四",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 29184,
+          "unstretched_pcm_sha256": "e13f147ae37ee82f53bb4ccf1182762f06b20949990df8078bc0530ff680c0cb",
+          "stretched_frames": 33562,
+          "stretch_ms": 73.476
+        },
+        {
+          "unit_id": "number-3",
+          "text": "零一二三。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 27392,
+          "unstretched_pcm_sha256": "544c5ecf45d02bd760bcfe69703c9c493b19b6a0c239f02375c62a6a1e8d6909",
+          "stretched_frames": 31501,
+          "stretch_ms": 68.506
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 130973,
+      "duration_s": 5.9398,
+      "peak": 24575,
+      "rms": 4366.76
+    },
+    {
+      "case": "checklist",
+      "candidate": "A",
+      "audio": "audio/checklist-A.wav",
+      "sha256": "3899103a4622263f006336986b6f70a2500f6cbee564f9fe410498bf5226296f",
+      "postprocessing_ms": 43.949,
+      "base_files_sha256": {
+        "base/checklist-full.wav": "2b83532d0897745e1e8a238e4c5e6b98fd00f07ef442d641070f79b788013d9f"
+      },
+      "units": [],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 39936,
+      "duration_s": 1.8112,
+      "peak": 24575,
+      "rms": 4215.543
+    },
+    {
+      "case": "checklist",
+      "candidate": "B",
+      "audio": "audio/checklist-B.wav",
+      "sha256": "a7ecfffd0e9ba2a90ffe3027c66ed9a248bcf00da77804d1134d07f7539f3a3b",
+      "postprocessing_ms": 75.551,
+      "base_files_sha256": {
+        "base/checklist-unit-0.wav": "a3831987dca816224865195e50fb6a90443c033713c9831c28f6065800c8b84f",
+        "base/checklist-unit-1.wav": "af9b46a7e17eecda0e0d0704597ec994a8e2ad7cccd2fb69509a44d2556cc55c",
+        "base/checklist-unit-2.wav": "88c92a66617ab26dc83699e5f5aa3326fa32c8d41c3a291eca3e575e28dcbe5a",
+        "base/checklist-unit-3.wav": "2a2d643e31e6b44eac6f3d5bd345f4d67c25c723bfc99b6c4b3a00e8fbd57b02"
+      },
+      "units": [
+        {
+          "unit_id": "intro",
+          "text": "清单里有",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 18432,
+          "unstretched_pcm_sha256": "b4a30691aeff8f3c307c4f4ccb5231659e45a151596bd033d902f57aeb0038e5",
+          "stretched_frames": 18432,
+          "stretch_ms": 6.386
+        },
+        {
+          "unit_id": "item-1",
+          "text": "钥匙、",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 18432,
+          "unstretched_pcm_sha256": "e2a0ffeed353d17c89f836164416bf976487727aa1415057bc043d261e3237ee",
+          "stretched_frames": 18432,
+          "stretch_ms": 6.023
+        },
+        {
+          "unit_id": "item-2",
+          "text": "水杯、",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 15360,
+          "unstretched_pcm_sha256": "93ef49084969f28e50284b39ec4e2b8a520f5dcea882ebecdaed19e54147570f",
+          "stretched_frames": 15360,
+          "stretch_ms": 6.307
+        },
+        {
+          "unit_id": "item-3",
+          "text": "雨伞。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 16640,
+          "unstretched_pcm_sha256": "fbde474f07b7dadd3a3de9f2249ffdee7eefec71b641e5e519a60795fd0b4dbf",
+          "stretched_frames": 16640,
+          "stretch_ms": 6.322
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 82535,
+      "duration_s": 3.7431,
+      "peak": 24575,
+      "rms": 4035.477
+    },
+    {
+      "case": "checklist",
+      "candidate": "C",
+      "audio": "audio/checklist-C.wav",
+      "sha256": "353aa14f07db2946b8d7eaf125c1582c42af92f0cfc91715ac1bc5d0b1ceb1c9",
+      "postprocessing_ms": 299.792,
+      "base_files_sha256": {
+        "base/checklist-unit-0.wav": "a3831987dca816224865195e50fb6a90443c033713c9831c28f6065800c8b84f",
+        "base/checklist-unit-1.wav": "af9b46a7e17eecda0e0d0704597ec994a8e2ad7cccd2fb69509a44d2556cc55c",
+        "base/checklist-unit-2.wav": "88c92a66617ab26dc83699e5f5aa3326fa32c8d41c3a291eca3e575e28dcbe5a",
+        "base/checklist-unit-3.wav": "2a2d643e31e6b44eac6f3d5bd345f4d67c25c723bfc99b6c4b3a00e8fbd57b02"
+      },
+      "units": [
+        {
+          "unit_id": "intro",
+          "text": "清单里有",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 18432,
+          "unstretched_pcm_sha256": "b4a30691aeff8f3c307c4f4ccb5231659e45a151596bd033d902f57aeb0038e5",
+          "stretched_frames": 18432,
+          "stretch_ms": 16.922
+        },
+        {
+          "unit_id": "item-1",
+          "text": "钥匙、",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 18432,
+          "unstretched_pcm_sha256": "e2a0ffeed353d17c89f836164416bf976487727aa1415057bc043d261e3237ee",
+          "stretched_frames": 24883,
+          "stretch_ms": 88.587
+        },
+        {
+          "unit_id": "item-2",
+          "text": "水杯、",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 15360,
+          "unstretched_pcm_sha256": "93ef49084969f28e50284b39ec4e2b8a520f5dcea882ebecdaed19e54147570f",
+          "stretched_frames": 20736,
+          "stretch_ms": 54.486
+        },
+        {
+          "unit_id": "item-3",
+          "text": "雨伞。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 16640,
+          "unstretched_pcm_sha256": "fbde474f07b7dadd3a3de9f2249ffdee7eefec71b641e5e519a60795fd0b4dbf",
+          "stretched_frames": 22464,
+          "stretch_ms": 48.565
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 100186,
+      "duration_s": 4.5436,
+      "peak": 24575,
+      "rms": 4090.648
+    },
+    {
+      "case": "checklist",
+      "candidate": "D",
+      "audio": "audio/checklist-D.wav",
+      "sha256": "736131b052a0c207da2e0e2bcfe8b5c4949898b82763bf15ab32292d9a19ae43",
+      "postprocessing_ms": 395.259,
+      "base_files_sha256": {
+        "base/checklist-unit-0.wav": "a3831987dca816224865195e50fb6a90443c033713c9831c28f6065800c8b84f",
+        "base/checklist-unit-1.wav": "af9b46a7e17eecda0e0d0704597ec994a8e2ad7cccd2fb69509a44d2556cc55c",
+        "base/checklist-unit-2.wav": "88c92a66617ab26dc83699e5f5aa3326fa32c8d41c3a291eca3e575e28dcbe5a",
+        "base/checklist-unit-3.wav": "2a2d643e31e6b44eac6f3d5bd345f4d67c25c723bfc99b6c4b3a00e8fbd57b02"
+      },
+      "units": [
+        {
+          "unit_id": "intro",
+          "text": "清单里有",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 18432,
+          "unstretched_pcm_sha256": "b4a30691aeff8f3c307c4f4ccb5231659e45a151596bd033d902f57aeb0038e5",
+          "stretched_frames": 18432,
+          "stretch_ms": 19.034
+        },
+        {
+          "unit_id": "item-1",
+          "text": "钥匙、",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 18432,
+          "unstretched_pcm_sha256": "e2a0ffeed353d17c89f836164416bf976487727aa1415057bc043d261e3237ee",
+          "stretched_frames": 21197,
+          "stretch_ms": 53.628
+        },
+        {
+          "unit_id": "item-2",
+          "text": "水杯、",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 15360,
+          "unstretched_pcm_sha256": "93ef49084969f28e50284b39ec4e2b8a520f5dcea882ebecdaed19e54147570f",
+          "stretched_frames": 17664,
+          "stretch_ms": 71.172
+        },
+        {
+          "unit_id": "item-3",
+          "text": "雨伞。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 16640,
+          "unstretched_pcm_sha256": "fbde474f07b7dadd3a3de9f2249ffdee7eefec71b641e5e519a60795fd0b4dbf",
+          "stretched_frames": 19136,
+          "stretch_ms": 72.337
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 90100,
+      "duration_s": 4.0862,
+      "peak": 24575,
+      "rms": 4039.276
+    },
+    {
+      "case": "time",
+      "candidate": "A",
+      "audio": "audio/time-A.wav",
+      "sha256": "21fe1bee24775731a9d9ba47d8a1284cebd24811aa557df403b1e335d8890f21",
+      "postprocessing_ms": 34.775,
+      "base_files_sha256": {
+        "base/time-full.wav": "33c77acf6be74bed0dd3bdf1aa3ffde3350667b6414f2bb8314f1152b56af538"
+      },
+      "units": [],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 58880,
+      "duration_s": 2.6703,
+      "peak": 24575,
+      "rms": 4313.576
+    },
+    {
+      "case": "time",
+      "candidate": "B",
+      "audio": "audio/time-B.wav",
+      "sha256": "e5c1c5231c1646d54793189993421b34229c3c3563c8818e63dbf883e72483a3",
+      "postprocessing_ms": 194.192,
+      "base_files_sha256": {
+        "base/time-unit-0.wav": "6b1846d807266d405c4d245d2ba64b005fd7297c142f0d3a639a3c537fa5eac5",
+        "base/time-unit-1.wav": "bd6f5f2bd2d270f2322bd5a66215eec60cc0556a45bfbeda5870d57db849d013",
+        "base/time-unit-2.wav": "f8bd136d33963ce9b624097cdd2a08252ca2cae2a5db4411ddce2d0c4bca2fa6"
+      },
+      "units": [
+        {
+          "unit_id": "time-context-1",
+          "text": "预约取件时间是",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 31488,
+          "unstretched_pcm_sha256": "0d06ed524c22998167ceeab4c9c81aa5278d980e0c07d5372b875295af00456f",
+          "stretched_frames": 31488,
+          "stretch_ms": 32.464
+        },
+        {
+          "unit_id": "time-1",
+          "text": "九点零五分",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 24576,
+          "unstretched_pcm_sha256": "8d72f2d255bd39873ca9a4ac02f4f82a87053084b5324705cebae5c45195f9cb",
+          "stretched_frames": 24576,
+          "stretch_ms": 29.956
+        },
+        {
+          "unit_id": "time-tail",
+          "text": ",请记住。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 19200,
+          "unstretched_pcm_sha256": "f763e11faf2054d7a8c35945c2582299ff1e6b90600e2d22b5569c5582961673",
+          "stretched_frames": 19200,
+          "stretch_ms": 10.092
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 83202,
+      "duration_s": 3.7733,
+      "peak": 24575,
+      "rms": 4865.569
+    },
+    {
+      "case": "time",
+      "candidate": "C",
+      "audio": "audio/time-C.wav",
+      "sha256": "bb9e9260e8a488eae98670fb62ff887ce15e2717ba1daca0cee757646cc468de",
+      "postprocessing_ms": 169.609,
+      "base_files_sha256": {
+        "base/time-unit-0.wav": "6b1846d807266d405c4d245d2ba64b005fd7297c142f0d3a639a3c537fa5eac5",
+        "base/time-unit-1.wav": "bd6f5f2bd2d270f2322bd5a66215eec60cc0556a45bfbeda5870d57db849d013",
+        "base/time-unit-2.wav": "f8bd136d33963ce9b624097cdd2a08252ca2cae2a5db4411ddce2d0c4bca2fa6"
+      },
+      "units": [
+        {
+          "unit_id": "time-context-1",
+          "text": "预约取件时间是",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 31488,
+          "unstretched_pcm_sha256": "0d06ed524c22998167ceeab4c9c81aa5278d980e0c07d5372b875295af00456f",
+          "stretched_frames": 31488,
+          "stretch_ms": 22.775
+        },
+        {
+          "unit_id": "time-1",
+          "text": "九点零五分",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 24576,
+          "unstretched_pcm_sha256": "8d72f2d255bd39873ca9a4ac02f4f82a87053084b5324705cebae5c45195f9cb",
+          "stretched_frames": 33178,
+          "stretch_ms": 89.421
+        },
+        {
+          "unit_id": "time-tail",
+          "text": ",请记住。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 19200,
+          "unstretched_pcm_sha256": "f763e11faf2054d7a8c35945c2582299ff1e6b90600e2d22b5569c5582961673",
+          "stretched_frames": 19200,
+          "stretch_ms": 7.164
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 91804,
+      "duration_s": 4.1634,
+      "peak": 24575,
+      "rms": 4789.773
+    },
+    {
+      "case": "time",
+      "candidate": "D",
+      "audio": "audio/time-D.wav",
+      "sha256": "6fd24b096271e89e6aa2a6198f5345eef560e068b46c69965f18f1b6f610c4cb",
+      "postprocessing_ms": 216.427,
+      "base_files_sha256": {
+        "base/time-unit-0.wav": "6b1846d807266d405c4d245d2ba64b005fd7297c142f0d3a639a3c537fa5eac5",
+        "base/time-unit-1.wav": "bd6f5f2bd2d270f2322bd5a66215eec60cc0556a45bfbeda5870d57db849d013",
+        "base/time-unit-2.wav": "f8bd136d33963ce9b624097cdd2a08252ca2cae2a5db4411ddce2d0c4bca2fa6"
+      },
+      "units": [
+        {
+          "unit_id": "time-context-1",
+          "text": "预约取件时间是",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 31488,
+          "unstretched_pcm_sha256": "0d06ed524c22998167ceeab4c9c81aa5278d980e0c07d5372b875295af00456f",
+          "stretched_frames": 31488,
+          "stretch_ms": 4.422
+        },
+        {
+          "unit_id": "time-1",
+          "text": "九点零五分",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 24576,
+          "unstretched_pcm_sha256": "8d72f2d255bd39873ca9a4ac02f4f82a87053084b5324705cebae5c45195f9cb",
+          "stretched_frames": 28262,
+          "stretch_ms": 94.111
+        },
+        {
+          "unit_id": "time-tail",
+          "text": ",请记住。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 19200,
+          "unstretched_pcm_sha256": "f763e11faf2054d7a8c35945c2582299ff1e6b90600e2d22b5569c5582961673",
+          "stretched_frames": 19200,
+          "stretch_ms": 6.819
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 86888,
+      "duration_s": 3.9405,
+      "peak": 24575,
+      "rms": 4839.601
+    },
+    {
+      "case": "steps",
+      "candidate": "A",
+      "audio": "audio/steps-A.wav",
+      "sha256": "fb617b0928c48331b73fc0027a2f558c992ff39c19a10a63e84810ce7fc5f1f1",
+      "postprocessing_ms": 87.709,
+      "base_files_sha256": {
+        "base/steps-full.wav": "0cb1bab6644e97e3f4a1d37a9b95576222a799f32180cf89ef10ad68035d0de5"
+      },
+      "units": [],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 68864,
+      "duration_s": 3.1231,
+      "peak": 24575,
+      "rms": 5195.861
+    },
+    {
+      "case": "steps",
+      "candidate": "B",
+      "audio": "audio/steps-B.wav",
+      "sha256": "225a55dabcbb61581accb5869a60d4e4d151233029a24422785dcf5b8b8c5f31",
+      "postprocessing_ms": 103.625,
+      "base_files_sha256": {
+        "base/steps-unit-0.wav": "6c68a5813043fe9f48987a3b558d275f50e40eb6e828c85ada314241988f1a5e",
+        "base/steps-unit-1.wav": "e6dc2d63bf3eff318ab2c7c0a0a8c7ae68c52e7ad55144bee8566f3008c6ef68",
+        "base/steps-unit-2.wav": "6ef2b7afe1c8d6725db3428e3a87ed4efa654c88b24cbd08fc5dd74f499f6df9",
+        "base/steps-unit-3.wav": "56bb04de90f1288096ff0ecf5b70341d4c2c049deb178a1a274adee8e9cdff60"
+      },
+      "units": [
+        {
+          "unit_id": "step-1-marker",
+          "text": "第一步,",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 13312,
+          "unstretched_pcm_sha256": "27eba5a732546d119371483da664f4d0ae41a21217b630a3e4c50c13d275aafc",
+          "stretched_frames": 13312,
+          "stretch_ms": 6.924
+        },
+        {
+          "unit_id": "step-1",
+          "text": "打开语音菜单。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 29184,
+          "unstretched_pcm_sha256": "a22b414eb984e0760a7c024ddb04e6b12714b2ba89e3d25a9b161d63ca00ac47",
+          "stretched_frames": 29184,
+          "stretch_ms": 6.863
+        },
+        {
+          "unit_id": "step-2-marker",
+          "text": "第二步,",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 17920,
+          "unstretched_pcm_sha256": "5bbb61058007c71847186b21d03a60d5138ae58957439a27f8b0e91bd86977e5",
+          "stretched_frames": 17920,
+          "stretch_ms": 5.929
+        },
+        {
+          "unit_id": "step-2",
+          "text": "保存设置。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 21504,
+          "unstretched_pcm_sha256": "59b237d4fb32a8305a422ac88e040f3e3e079381c4696ee4426929c5040bbdef",
+          "stretched_frames": 21504,
+          "stretch_ms": 5.325
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 97796,
+      "duration_s": 4.4352,
+      "peak": 24575,
+      "rms": 4253.532
+    },
+    {
+      "case": "steps",
+      "candidate": "C",
+      "audio": "audio/steps-C.wav",
+      "sha256": "d1c382d03d430563e0272324e7823ac1466087b2eedd76191f5becc0932d04ff",
+      "postprocessing_ms": 276.51,
+      "base_files_sha256": {
+        "base/steps-unit-0.wav": "6c68a5813043fe9f48987a3b558d275f50e40eb6e828c85ada314241988f1a5e",
+        "base/steps-unit-1.wav": "e6dc2d63bf3eff318ab2c7c0a0a8c7ae68c52e7ad55144bee8566f3008c6ef68",
+        "base/steps-unit-2.wav": "6ef2b7afe1c8d6725db3428e3a87ed4efa654c88b24cbd08fc5dd74f499f6df9",
+        "base/steps-unit-3.wav": "56bb04de90f1288096ff0ecf5b70341d4c2c049deb178a1a274adee8e9cdff60"
+      },
+      "units": [
+        {
+          "unit_id": "step-1-marker",
+          "text": "第一步,",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 13312,
+          "unstretched_pcm_sha256": "27eba5a732546d119371483da664f4d0ae41a21217b630a3e4c50c13d275aafc",
+          "stretched_frames": 13312,
+          "stretch_ms": 21.329
+        },
+        {
+          "unit_id": "step-1",
+          "text": "打开语音菜单。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 29184,
+          "unstretched_pcm_sha256": "a22b414eb984e0760a7c024ddb04e6b12714b2ba89e3d25a9b161d63ca00ac47",
+          "stretched_frames": 39398,
+          "stretch_ms": 97.388
+        },
+        {
+          "unit_id": "step-2-marker",
+          "text": "第二步,",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 17920,
+          "unstretched_pcm_sha256": "5bbb61058007c71847186b21d03a60d5138ae58957439a27f8b0e91bd86977e5",
+          "stretched_frames": 17920,
+          "stretch_ms": 6.282
+        },
+        {
+          "unit_id": "step-2",
+          "text": "保存设置。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.35,
+          "unstretched_frames": 21504,
+          "unstretched_pcm_sha256": "59b237d4fb32a8305a422ac88e040f3e3e079381c4696ee4426929c5040bbdef",
+          "stretched_frames": 29030,
+          "stretch_ms": 90.96
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 115536,
+      "duration_s": 5.2397,
+      "peak": 24575,
+      "rms": 4192.06
+    },
+    {
+      "case": "steps",
+      "candidate": "D",
+      "audio": "audio/steps-D.wav",
+      "sha256": "2d252eb4f017c90e8be70fe1d67580e87929498abb76561c5647194fa1966011",
+      "postprocessing_ms": 242.733,
+      "base_files_sha256": {
+        "base/steps-unit-0.wav": "6c68a5813043fe9f48987a3b558d275f50e40eb6e828c85ada314241988f1a5e",
+        "base/steps-unit-1.wav": "e6dc2d63bf3eff318ab2c7c0a0a8c7ae68c52e7ad55144bee8566f3008c6ef68",
+        "base/steps-unit-2.wav": "6ef2b7afe1c8d6725db3428e3a87ed4efa654c88b24cbd08fc5dd74f499f6df9",
+        "base/steps-unit-3.wav": "56bb04de90f1288096ff0ecf5b70341d4c2c049deb178a1a274adee8e9cdff60"
+      },
+      "units": [
+        {
+          "unit_id": "step-1-marker",
+          "text": "第一步,",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 13312,
+          "unstretched_pcm_sha256": "27eba5a732546d119371483da664f4d0ae41a21217b630a3e4c50c13d275aafc",
+          "stretched_frames": 13312,
+          "stretch_ms": 30.633
+        },
+        {
+          "unit_id": "step-1",
+          "text": "打开语音菜单。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 29184,
+          "unstretched_pcm_sha256": "a22b414eb984e0760a7c024ddb04e6b12714b2ba89e3d25a9b161d63ca00ac47",
+          "stretched_frames": 33562,
+          "stretch_ms": 78.398
+        },
+        {
+          "unit_id": "step-2-marker",
+          "text": "第二步,",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1,
+          "unstretched_frames": 17920,
+          "unstretched_pcm_sha256": "5bbb61058007c71847186b21d03a60d5138ae58957439a27f8b0e91bd86977e5",
+          "stretched_frames": 17920,
+          "stretch_ms": 6.053
+        },
+        {
+          "unit_id": "step-2",
+          "text": "保存设置。",
+          "duration_editor": "pcm16-wsola-v1",
+          "stretch_ratio": 1.15,
+          "unstretched_frames": 21504,
+          "unstretched_pcm_sha256": "59b237d4fb32a8305a422ac88e040f3e3e079381c4696ee4426929c5040bbdef",
+          "stretched_frames": 24730,
+          "stretch_ms": 74.202
+        }
+      ],
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 105400,
+      "duration_s": 4.78,
+      "peak": 24575,
+      "rms": 4224.42
+    }
+  ],
+  "naturalness_improved": null,
+  "tone_corrected": null,
+  "physical_pi": false,
+  "human_participants": 0,
+  "limits": "A vs B is a segmentation/context diagnostic. B/C/D share exact PCM and pauses. No human scores, no production-default change."
+}

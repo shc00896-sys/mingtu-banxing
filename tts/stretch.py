@@ -9,13 +9,45 @@ import math
 import sys
 import time
 import wave
+from collections import OrderedDict
+from copy import deepcopy
 
 VERSION = 'pcm16-wsola-v1'
 
 
-def stretch_pcm(raw, sample_rate, ratio):
+def _validate_ratio(ratio):
     if isinstance(ratio, bool) or not isinstance(ratio, (int, float)) or not math.isfinite(ratio) or not 1 <= ratio <= 2:
         raise ValueError('stretch ratio must be finite and in [1,2]')
+
+
+class StretchCache:
+    """Bounded post-edit WAV cache, keyed by exact source bytes and ratio."""
+    def __init__(self, capacity, *, max_bytes=4*1024*1024):
+        self.capacity,self.max_bytes=capacity,max_bytes
+        self.entries=OrderedDict();self.bytes_used=0
+
+    def render(self, source, destination, ratio):
+        _validate_ratio(ratio)
+        if not self.capacity:
+            return {**stretch_wav(source,destination,ratio),'stretch_cache_hit':False}
+        key=(hashlib.sha256(source.read_bytes()).hexdigest(),ratio,VERSION)
+        if key in self.entries:
+            started=time.perf_counter();data,original=self.entries[key]
+            self.entries.move_to_end(key);destination.write_bytes(data)
+            result=deepcopy(original)
+            result.update(stretch_ms=0.0,stretch_cache_hit=True,
+                stretch_cache_copy_ms=round((time.perf_counter()-started)*1000,3))
+            return result
+        result={**stretch_wav(source,destination,ratio),'stretch_cache_hit':False}
+        if destination.stat().st_size<=self.max_bytes:
+            data=destination.read_bytes();self.entries[key]=(data,deepcopy(result));self.bytes_used+=len(data)
+            while len(self.entries)>self.capacity or self.bytes_used>self.max_bytes:
+                self.bytes_used-=len(self.entries.popitem(last=False)[1][0])
+        return result
+
+
+def stretch_pcm(raw, sample_rate, ratio):
+    _validate_ratio(ratio)
     if not isinstance(sample_rate, int) or not 8000 <= sample_rate <= 48000 or len(raw) % 2:
         raise ValueError('WSOLA requires bounded-rate PCM16 samples')
     if not raw:

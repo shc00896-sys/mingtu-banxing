@@ -1,0 +1,442 @@
+{
+  "schema": "prosody-diagnosis-v1",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "native_command": [
+    "/tmp/mingtu-prosody-DVo8of/runtime/piper/piper",
+    "--model",
+    "/tmp/mingtu-prosody-DVo8of/voice.onnx",
+    "--config",
+    "/tmp/mingtu-prosody-DVo8of/voice.onnx.json",
+    "--espeak_data",
+    "/tmp/mingtu-prosody-DVo8of/runtime/piper/espeak-ng-data",
+    "--length_scale",
+    "1",
+    "--sentence_silence",
+    "0",
+    "--noise_scale",
+    "0",
+    "--noise_w",
+    "0",
+    "--json-input"
+  ],
+  "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+  "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+  "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+  "runtime_inference_overrides": {
+    "noise_scale": 0,
+    "noise_w": 0,
+    "length_scale": 1,
+    "sentence_silence": 0
+  },
+  "purpose": "isolate segmentation and matched-source duration edits; diagnostic voice settings differ from live defaults",
+  "candidates": {
+    "A": "whole sentence native, no extra silence",
+    "B": "same keyword units, normal speed and existing pauses",
+    "C": "same base PCM as B, critical units x1.35 (existing WSOLA)",
+    "D": "same base PCM as B, critical units x1.15 (candidate)"
+  },
+  "plans": {
+    "phone": {
+      "schema": "task-speech-plan-v1",
+      "policy": "keyword",
+      "task_type": "phone",
+      "source_text": "测试联系电话是15973840123。",
+      "normalized_text": "测试联系电话是一五九七三八四零一二三。",
+      "base_rate": "normal",
+      "units": [
+        {
+          "unit_id": "unit-1",
+          "text": "测试联系电话是",
+          "kind": "context",
+          "critical": false,
+          "start_char": 0,
+          "end_char": 7,
+          "scale": 1.0,
+          "pause_ms": 180,
+          "predicted_duration_s": 1.461999597139064,
+          "conservative_duration_s": 1.91740826963633,
+          "utility": 0
+        },
+        {
+          "unit_id": "number-1",
+          "text": "一五九",
+          "kind": "phone_group",
+          "critical": true,
+          "start_char": 7,
+          "end_char": 10,
+          "scale": 1.35,
+          "pause_ms": 180,
+          "predicted_duration_s": 1.1888911510934106,
+          "conservative_duration_s": 1.5592273276031066,
+          "utility": 3
+        },
+        {
+          "unit_id": "number-2",
+          "text": "七三八四",
+          "kind": "phone_group",
+          "critical": true,
+          "start_char": 10,
+          "end_char": 14,
+          "scale": 1.35,
+          "pause_ms": 180,
+          "predicted_duration_s": 1.315151775477204,
+          "conservative_duration_s": 1.7248177735900103,
+          "utility": 3
+        },
+        {
+          "unit_id": "number-3",
+          "text": "零一二三。",
+          "kind": "phone_group",
+          "critical": true,
+          "start_char": 14,
+          "end_char": 19,
+          "scale": 1.35,
+          "pause_ms": 0,
+          "predicted_duration_s": 1.577800395360558,
+          "conservative_duration_s": 2.0692806836745263,
+          "utility": 3
+        }
+      ],
+      "budget_s": 8.991968687723972,
+      "budget_origin": "1.4_times_predicted_normal_with_pauses",
+      "budget_feasible_on_prediction": true,
+      "predicted_total_s": 6.083842919070236,
+      "conservative_total_s": 7.810734054503973,
+      "proxy_utility": 9.0,
+      "utility_is_heuristic": true,
+      "human_comprehension_validated": false,
+      "duration_model_sha256": "b8ac0377a4bf2361107b717f84fc40eb07473684c113124652882a0fa3d4d4ee",
+      "duration_model_architecture": "monotonic-residual-duration-v2",
+      "target": "native_wav_duration_seconds",
+      "voice_model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+      "voice_config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+      "human_comprehension_model": false,
+      "render_method": "wsola-v1",
+      "keyword_version": "task-keyword-wsola-v1",
+      "keyword_ratio": 1.35,
+      "duration_estimation": "normal_native_prediction_times_stretch_ratio",
+      "plan_sha256": "e60d5b5545897e139bd2874a2c157e84104440bdf1b0a88cbe5cfb629f256872"
+    },
+    "checklist": {
+      "schema": "task-speech-plan-v1",
+      "policy": "keyword",
+      "task_type": "checklist",
+      "source_text": "清单里有钥匙、水杯、雨伞。",
+      "normalized_text": "清单里有钥匙、水杯、雨伞。",
+      "base_rate": "normal",
+      "units": [
+        {
+          "unit_id": "intro",
+          "text": "清单里有",
+          "kind": "context",
+          "critical": false,
+          "start_char": 0,
+          "end_char": 4,
+          "scale": 1.0,
+          "pause_ms": 180,
+          "predicted_duration_s": 1.012834296548584,
+          "conservative_duration_s": 1.3283292688820263,
+          "utility": 0
+        },
+        {
+          "unit_id": "item-1",
+          "text": "钥匙、",
+          "kind": "item",
+          "critical": true,
+          "start_char": 4,
+          "end_char": 7,
+          "scale": 1.35,
+          "pause_ms": 220,
+          "predicted_duration_s": 1.0137808812551934,
+          "conservative_duration_s": 1.3295707120041147,
+          "utility": 2
+        },
+        {
+          "unit_id": "item-2",
+          "text": "水杯、",
+          "kind": "item",
+          "critical": true,
+          "start_char": 7,
+          "end_char": 10,
+          "scale": 1.35,
+          "pause_ms": 220,
+          "predicted_duration_s": 0.9051139159616214,
+          "conservative_duration_s": 1.1870542993471553,
+          "utility": 2
+        },
+        {
+          "unit_id": "item-3",
+          "text": "雨伞。",
+          "kind": "item",
+          "critical": true,
+          "start_char": 10,
+          "end_char": 13,
+          "scale": 1.35,
+          "pause_ms": 0,
+          "predicted_duration_s": 0.9110854424313395,
+          "conservative_duration_s": 1.1948859391491056,
+          "utility": 2
+        }
+      ],
+      "budget_s": 6.576635295472263,
+      "budget_origin": "1.4_times_predicted_normal_with_pauses",
+      "budget_feasible_on_prediction": true,
+      "predicted_total_s": 4.462814536196738,
+      "conservative_total_s": 5.659840219382402,
+      "proxy_utility": 6.0,
+      "utility_is_heuristic": true,
+      "human_comprehension_validated": false,
+      "duration_model_sha256": "b8ac0377a4bf2361107b717f84fc40eb07473684c113124652882a0fa3d4d4ee",
+      "duration_model_architecture": "monotonic-residual-duration-v2",
+      "target": "native_wav_duration_seconds",
+      "voice_model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+      "voice_config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+      "human_comprehension_model": false,
+      "render_method": "wsola-v1",
+      "keyword_version": "task-keyword-wsola-v1",
+      "keyword_ratio": 1.35,
+      "duration_estimation": "normal_native_prediction_times_stretch_ratio",
+      "plan_sha256": "1aeb9f4bf2f69d93229879f66cb900d5945887bf8c57d4608fec2fcdc89fcefc"
+    },
+    "time": {
+      "schema": "task-speech-plan-v1",
+      "policy": "keyword",
+      "task_type": "time",
+      "source_text": "预约取件时间是09:05，请记住。",
+      "normalized_text": "预约取件时间是九点零五分,请记住。",
+      "base_rate": "normal",
+      "units": [
+        {
+          "unit_id": "time-context-1",
+          "text": "预约取件时间是",
+          "kind": "context",
+          "critical": false,
+          "start_char": 0,
+          "end_char": 7,
+          "scale": 1.0,
+          "pause_ms": 180,
+          "predicted_duration_s": 1.724739331573432,
+          "conservative_duration_s": 2.2619906761926236,
+          "utility": 0
+        },
+        {
+          "unit_id": "time-1",
+          "text": "九点零五分",
+          "kind": "time",
+          "critical": true,
+          "start_char": 7,
+          "end_char": 12,
+          "scale": 1.35,
+          "pause_ms": 180,
+          "predicted_duration_s": 1.852958159567055,
+          "conservative_duration_s": 2.4301493005856414,
+          "utility": 2
+        },
+        {
+          "unit_id": "time-tail",
+          "text": ",请记住。",
+          "kind": "context",
+          "critical": false,
+          "start_char": 12,
+          "end_char": 17,
+          "scale": 1.0,
+          "pause_ms": 0,
+          "predicted_duration_s": 0.8549081884634092,
+          "conservative_duration_s": 1.1212096320322276,
+          "utility": 0
+        }
+      ],
+      "budget_s": 7.7606352617517524,
+      "budget_origin": "1.4_times_predicted_normal_with_pauses",
+      "budget_feasible_on_prediction": true,
+      "predicted_total_s": 4.792605679603896,
+      "conservative_total_s": 6.1733496088104935,
+      "proxy_utility": 2.0,
+      "utility_is_heuristic": true,
+      "human_comprehension_validated": false,
+      "duration_model_sha256": "b8ac0377a4bf2361107b717f84fc40eb07473684c113124652882a0fa3d4d4ee",
+      "duration_model_architecture": "monotonic-residual-duration-v2",
+      "target": "native_wav_duration_seconds",
+      "voice_model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+      "voice_config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+      "human_comprehension_model": false,
+      "render_method": "wsola-v1",
+      "keyword_version": "task-keyword-wsola-v1",
+      "keyword_ratio": 1.35,
+      "duration_estimation": "normal_native_prediction_times_stretch_ratio",
+      "plan_sha256": "4bd51706f54f28d5fcbf3a2abbd468a8077298470aed390006c775d01006f2df"
+    },
+    "steps": {
+      "schema": "task-speech-plan-v1",
+      "policy": "keyword",
+      "task_type": "steps",
+      "source_text": "第一步，打开语音菜单。第二步，保存设置。",
+      "normalized_text": "第一步,打开语音菜单。第二步,保存设置。",
+      "base_rate": "normal",
+      "units": [
+        {
+          "unit_id": "step-1-marker",
+          "text": "第一步,",
+          "kind": "context",
+          "critical": false,
+          "start_char": 0,
+          "end_char": 4,
+          "scale": 1.0,
+          "pause_ms": 180,
+          "predicted_duration_s": 0.7562520610736799,
+          "conservative_duration_s": 0.9918224045134713,
+          "utility": 0
+        },
+        {
+          "unit_id": "step-1",
+          "text": "打开语音菜单。",
+          "kind": "step",
+          "critical": true,
+          "start_char": 4,
+          "end_char": 11,
+          "scale": 1.35,
+          "pause_ms": 360,
+          "predicted_duration_s": 1.909019544087708,
+          "conservative_duration_s": 2.5036736452554416,
+          "utility": 2
+        },
+        {
+          "unit_id": "step-2-marker",
+          "text": "第二步,",
+          "kind": "context",
+          "critical": false,
+          "start_char": 11,
+          "end_char": 15,
+          "scale": 1.0,
+          "pause_ms": 180,
+          "predicted_duration_s": 0.7547151528733819,
+          "conservative_duration_s": 0.9898067538260907,
+          "utility": 0
+        },
+        {
+          "unit_id": "step-2",
+          "text": "保存设置。",
+          "kind": "step",
+          "critical": true,
+          "start_char": 15,
+          "end_char": 20,
+          "scale": 1.35,
+          "pause_ms": 0,
+          "predicted_duration_s": 1.4620125084687128,
+          "conservative_duration_s": 1.917425202808055,
+          "utility": 2
+        }
+      ],
+      "budget_s": 8.367124071519013,
+      "budget_origin": "1.4_times_predicted_normal_with_pauses",
+      "budget_feasible_on_prediction": true,
+      "predicted_total_s": 5.601999266503483,
+      "conservative_total_s": 7.122728006403058,
+      "proxy_utility": 4.0,
+      "utility_is_heuristic": true,
+      "human_comprehension_validated": false,
+      "duration_model_sha256": "b8ac0377a4bf2361107b717f84fc40eb07473684c113124652882a0fa3d4d4ee",
+      "duration_model_architecture": "monotonic-residual-duration-v2",
+      "target": "native_wav_duration_seconds",
+      "voice_model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+      "voice_config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+      "human_comprehension_model": false,
+      "render_method": "wsola-v1",
+      "keyword_version": "task-keyword-wsola-v1",
+      "keyword_ratio": 1.35,
+      "duration_estimation": "normal_native_prediction_times_stretch_ratio",
+      "plan_sha256": "89b71223e971ec7093dd8994b0183deb8c108c816c50cfc6c3907961074ef11e"
+    }
+  },
+  "jobs": [
+    {
+      "text": "测试联系电话是一五九七三八四零一二三。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/phone-full.wav"
+    },
+    {
+      "text": "测试联系电话是",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/phone-unit-0.wav"
+    },
+    {
+      "text": "一五九",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/phone-unit-1.wav"
+    },
+    {
+      "text": "七三八四",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/phone-unit-2.wav"
+    },
+    {
+      "text": "零一二三。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/phone-unit-3.wav"
+    },
+    {
+      "text": "清单里有钥匙、水杯、雨伞。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/checklist-full.wav"
+    },
+    {
+      "text": "清单里有",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/checklist-unit-0.wav"
+    },
+    {
+      "text": "钥匙、",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/checklist-unit-1.wav"
+    },
+    {
+      "text": "水杯、",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/checklist-unit-2.wav"
+    },
+    {
+      "text": "雨伞。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/checklist-unit-3.wav"
+    },
+    {
+      "text": "预约取件时间是九点零五分,请记住。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/time-full.wav"
+    },
+    {
+      "text": "预约取件时间是",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/time-unit-0.wav"
+    },
+    {
+      "text": "九点零五分",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/time-unit-1.wav"
+    },
+    {
+      "text": ",请记住。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/time-unit-2.wav"
+    },
+    {
+      "text": "第一步,打开语音菜单。第二步,保存设置。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/steps-full.wav"
+    },
+    {
+      "text": "第一步,",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/steps-unit-0.wav"
+    },
+    {
+      "text": "打开语音菜单。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/steps-unit-1.wav"
+    },
+    {
+      "text": "第二步,",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/steps-unit-2.wav"
+    },
+    {
+      "text": "保存设置。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/steps-unit-3.wav"
+    },
+    {
+      "text": "测试联系电话是一五九七三八四零一二三。",
+      "output_file": "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/output/pi-prosody-20261213/diagnosis/base/phone-repeat-control.wav"
+    }
+  ],
+  "code_sha256": {
+    "tts/stretch.py": "a00b92b8b9ff98e12ff7517fdb1a6da223d823f4783c67494f947252015d5901",
+    "tts/task_plan.py": "c0672dc23bceadccddd0ee85523729c39e8c679ef3ffec18d4f6983239c20ea0",
+    "tts/keyword.py": "7ec3300c8fddb06c64f61e7c08ec8cb62c8d4d87957826fb2b1d9f20c8ffdbfc",
+    "/mnt/c/Users/Administrator/Desktop/mingtu-banxing/experiments/pi_prosody_20261213/probe.py": "276ffc9c7adc6e0b01aeb396643022371d822cc3a6b624e587cf5ca4c5bd22cd"
+  },
+  "human_scores": null,
+  "pitch_contour_or_tone_accuracy": null
+}
