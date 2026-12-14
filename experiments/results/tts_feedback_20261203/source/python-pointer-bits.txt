@@ -1,0 +1,8 @@
+树莓派 Python 位数实测
+Raspberry Pi 4 Model B，Raspbian 13，用户空间 armhf，Python 3.13.5。
+
+检查命令
+python3 -c "import struct; print(struct.calcsize('P')*8)"
+
+指针位宽实测结果
+32

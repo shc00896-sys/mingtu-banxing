@@ -1,0 +1,7 @@
+# Optional course CPU backend. Install a CPU torch wheel suitable for your device first.
+numpy==2.2.6
+scipy==1.15.3
+librosa==0.11.0
+pypinyin==0.55.0
+Unidecode==1.4.0
+inflect==7.5.0

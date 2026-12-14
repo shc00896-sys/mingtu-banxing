@@ -1,0 +1,14 @@
+{
+  "study_id": "tts-6e8e8a474d4faa08",
+  "prepared_forms": 3,
+  "clips": 15,
+  "seed": 20261201,
+  "actual_responses": 0,
+  "actual_participants": 0,
+  "scope": "unanswered listening materials; anonymous labels, randomized orders; not human results",
+  "source_results_sha256": "6e8e8a474d4faa086ceb26074630c61d2a77e58b54b1d20a655c3fbdec8b680a",
+  "public_archive_sha256": "34e94071e2f088d47b29ba2b56ac212b89e4866a6bfb392e010c0b02adae9a66",
+  "source": "actual Raspberry Pi native Piper evaluation, 2026-12-03",
+  "verified_public_audio_hashes": 15,
+  "public_has_answers": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "automated UI fixture only; no human experiment data",
+  "checks": [
+    "blank actual packet opens",
+    "first-pass gate",
+    "rating remains original",
+    "replay count",
+    "local result download"
+  ],
+  "human_participants": 0
+}

@@ -1,0 +1,6 @@
+﻿file,played,noise_notes,naturalness_notes,truncated,speed_notes,device_volume
+01-pi-normal.wav,yes,,听感有点粗糙,no,,树莓派扬声器，音量正常
+02-pi-slow.wav,yes,,听感有点粗糙,no,放慢后的节奏还可以,树莓派扬声器，音量正常
+03-desktop-candidate-normal.wav,yes,,比 01 更自然,no,,树莓派扬声器，音量正常
+04-desktop-candidate-slow.wav,yes,,,no,慢速比 02 更合适,树莓派扬声器，音量正常
+05-pi-normal-gain075.wav,yes,比 01 的杂音有所减轻,,no,,树莓派扬声器，音量正常

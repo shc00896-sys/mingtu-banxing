@@ -1,0 +1,6 @@
+代码：PR #7的codex/tts分支。将包内代码对应文件合并到已有项目，复用现有Piper和huayan音色。
+验证命令：sh scripts/check_keyword_tts_pi.sh output/pi-keyword-cachefix-final
+回传：output/pi-keyword-cachefix-final.tar.gz。脚本只生成文件，不自动播放。
+默认Piper路径output/piper-armhf/piper/piper，音色output/piper-model/zh_CN-huayan-medium.onnx。不同路径通过PIPER_EXECUTABLE与PIPER_MODEL指定。
+最终PPT是E岗3页素材，供并入全组。原始数据和旧实验留存，当前结论以“E岗最终研究总结.txt”为准。
+此前的声调对照是诊断候选，未改变默认正常播报接口。无需新增真人听测，自动诊断与已有真人评分分开记录。

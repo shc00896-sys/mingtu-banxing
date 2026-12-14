@@ -1,0 +1,65 @@
+{
+  "recorded_at_utc": "2026-12-02T09:11:21.320654+00:00",
+  "pi_source_commit": "0fda7bd945d3dad0e16de5920bc069e2fb400cff",
+  "dialogue_reference_commit": "a650dd30f5447d862228feaa97ad4293b2ac133b",
+  "source_code_sha256_lf_normalized": {
+    "tts/backends.py": "0bd43757f3499c181dbafd80b4f60e4c090a0301609c8783fe8894334115e407",
+    "tts/build_prompts.py": "0fd61f60759b92ed452496491678fb2c569409c7e6c9013f2a5aadf5edae2c1e",
+    "tts/doctor.py": "19ff37ae1d9e30a366670827b3729599e99765d909f3fd51d7c467785b23fea8",
+    "tts/download_piper_voice.py": "620499c32f0f8eaeccbe25179d8764b0a55c56ebddda04b431dfdccdda5e9f2c",
+    "tts/engine.py": "b7a5ad198175b86daa3a02dc4f4a9738776f39aaa993a6ff2841aae2522e2409",
+    "tts/evaluate.py": "0242e656ab7523156ae059d6ec6465133985ef6a1ae91b0acdaa451eb8b9887d",
+    "tts/import_pi_run.py": "dbbb85ecfe867eb61406a227b6760062c9160701b7b2d1324fbaba505b8336cf",
+    "tts/piper_backend.py": "2f7a6027e500b0c80e26e8942de91f0160b63a150974aaca1c904ac934271aaf",
+    "tts/prepare_listening.py": "ee0688b4a89499f860e33cdfde964e0031f0df9b147a7d69887bd7e0ba360084",
+    "tts/prepare_playback_probe.py": "52970b3c72a44271b47632c972ebe07820f1636bd1c634f4e54d4ca4a0def7e3",
+    "tts/probe_dialogue.py": "6327d5c142dcdc2589a698988cbcb8f7609f3cf1700cb11aecdc88c318fbf226",
+    "tts/score_listening.py": "2dc4f0fbc0d9784d812082eb340d9e567835bb502d0bf800efaffefd52b76f45",
+    "tts/tacotron.py": "1fb31e3029bf79f32ed308c1827fa3e2b49afd8f5dab7e6ff032090aae6fb944",
+    "tts/tacotron_worker.py": "f1b956f4288a33a2ba44dd513d620ab904b1c5e9e0e13acf47d6c8a8a9ef6623",
+    "tts/text.py": "a6692bf595855950aa7b5dff0ea61e23e9ec9d8721ec82e5d02e925b0581a8b1",
+    "tts/__init__.py": "e6143b2e05fad4cd4a92a13f05096a0a575bf4f06357096f05ae89c01e5cfae5",
+    "tts/__main__.py": "98711571399f0bf28ec4f17f1a1deab52ac7e2d720ba6357cf14af7bf7f82992",
+    "tts/requirements-piper.txt": "b310210312e43e5b463f6dc9363a57797155361d74ce42c77d460f1da61489b2",
+    "tests/test_pi_import.py": "309598ad4a4456d52247c90e0eb445af5e503021ba77a2d3f1a18893a50f4b75"
+  },
+  "source_archive_sha256": "86c1928b95b7647625b8450680cad3481757b9ebf07532f8295f02a371ca0cbb",
+  "desktop_interpreter": "D:\\Python3\\python.exe",
+  "candidate_dependency_location": "project-local ignored tmp/piper-deps; not bundled or globally installed",
+  "commands": [
+    "python -B -m tts.import_pi_run <returned-pi-archive> --output output/pi-imported-20261202",
+    "python -B -m tts.evaluate --backend piper --piper-model tmp/piper-model/zh_CN-huayan-medium.onnx --output experiments/results/tts_pi_20261202/piper_desktop",
+    "python -B -m tts.probe_dialogue --dialogue-root tmp/d-reference --backend piper --piper-model tmp/piper-model/zh_CN-huayan-medium.onnx --output experiments/results/tts_pi_20261202/piper_dialogue_desktop",
+    "python -B -m tts.prepare_playback_probe --pi-report output/pi-imported-20261202/files/output/pi-check-01/report.json --piper-model tmp/piper-model/zh_CN-huayan-medium.onnx --output output/pi-playback-probe-20261202",
+    "python -B -m tts.prepare_listening output/pi-imported-20261202/files/output/pi-evaluation-01/results.json --output output/pi-listening-20261202 --forms 3",
+    "python -B -m unittest discover -s tests"
+  ],
+  "observed_tests": [
+    {
+      "platform": "Windows",
+      "python": "3.10.4",
+      "count": 24,
+      "status": "OK",
+      "temp_location": "workspace tmp; sandbox default temp rename denied, no application change needed"
+    },
+    {
+      "platform": "Ubuntu 22.04 x86_64 WSL2",
+      "python": "3.10.12",
+      "count": 24,
+      "status": "OK"
+    }
+  ],
+  "verified": {
+    "pi_original_files": 17,
+    "desktop_candidate_comparison_files": 15,
+    "desktop_candidate_dialogue_turns": 7,
+    "desktop_candidate_dialogue_files": 6,
+    "same_text_playback_probe_files": 5,
+    "pi_anonymous_listening_files": 15
+  },
+  "human_results": {
+    "formal_participants": 0,
+    "qualitative_pi_playback_feedback": "user-provided screenshot; not scored"
+  },
+  "candidate_on_pi": "not tested; user-space/Python bitness not supplied"
+}

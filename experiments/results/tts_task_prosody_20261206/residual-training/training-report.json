@@ -1,0 +1,66 @@
+{
+  "scope": "self-trained bounded residual model; first test already inspected, fresh frozen-model holdout required",
+  "rationale": "absolute tanh duration regressor did not generalize; retain linear extrapolation and bound corrections",
+  "selected_seed": 20261216,
+  "selected_epoch": 74,
+  "selected_residual_blend": 1.0,
+  "selection_data": "validation only; old test excluded",
+  "parameter_count": 586,
+  "character_coefficients": [
+    0.33069291670311535,
+    0.15633825499740844
+  ],
+  "candidates": [
+    {
+      "seed": 20261216,
+      "epoch": 74,
+      "full_neural_validation_mae_s": 0.37230435013771057
+    },
+    {
+      "seed": 20261217,
+      "epoch": 110,
+      "full_neural_validation_mae_s": 0.3770392835140228
+    },
+    {
+      "seed": 20261218,
+      "epoch": 84,
+      "full_neural_validation_mae_s": 0.3780765235424042
+    }
+  ],
+  "metrics": {
+    "character_linear": {
+      "train": {
+        "count": 300,
+        "mae_s": 0.3996949979018995,
+        "mape": 0.12315648792001603,
+        "rmse_s": 0.5192896639600632
+      },
+      "validation": {
+        "count": 120,
+        "mae_s": 0.4838635842105396,
+        "mape": 0.1452187626093934,
+        "rmse_s": 0.6130532217363944
+      }
+    },
+    "residual_mlp": {
+      "train": {
+        "count": 300,
+        "mae_s": 0.2671877976020051,
+        "mape": 0.08075392510665923,
+        "rmse_s": 0.35548459789372494
+      },
+      "validation": {
+        "count": 120,
+        "mae_s": 0.37230429963956196,
+        "mape": 0.11824776654165418,
+        "rmse_s": 0.4866087124547136
+      }
+    }
+  },
+  "model_sha256": "b8ac0377a4bf2361107b717f84fc40eb07473684c113124652882a0fa3d4d4ee",
+  "training_measurements_sha256": "ee3c6dac35c0e38c56144ab58bea536c84f8a159a073420b237d106a6901bf90",
+  "python": "3.10.20",
+  "torch": "2.5.1+cu121",
+  "human_participants": 0,
+  "human_clarity_scores": null
+}

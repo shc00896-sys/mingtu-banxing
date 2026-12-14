@@ -1,0 +1,5 @@
+{"turn_id":"ready","text":"明途伴行已准备好。"}
+{"turn_id":"listening","text":"我在，请说。"}
+{"turn_id":"processing","text":"正在处理，请稍等。"}
+{"turn_id":"retry","text":"没有听清，请再说一遍。"}
+{"turn_id":"not-found","text":"暂时没有找到答案，请换一种说法。"}

@@ -1,0 +1,142 @@
+[
+  {
+    "turn_id": "ready",
+    "text": "明途伴行已准备好。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "明途伴行已准备好。",
+        "pause_ms": 0,
+        "synthesis_ms": 25.9926,
+        "audio_duration_s": 2.81,
+        "voice": "Microsoft Huihui Desktop",
+        "rate_parameter": 0
+      }
+    ],
+    "audio": "ready.wav",
+    "backend": "windows-sapi",
+    "status": "ok",
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 44960,
+    "duration_s": 2.81,
+    "peak": 26567,
+    "rms": 1896.22,
+    "sha256": "76e970d889200b55e489982a202a1b5e791d27a2c68ff515eaa28bb6897d66a6",
+    "tts_ms": 666.833
+  },
+  {
+    "turn_id": "listening",
+    "text": "我在，请说。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "我在,请说。",
+        "pause_ms": 0,
+        "synthesis_ms": 22.6581,
+        "audio_duration_s": 2.275,
+        "voice": "Microsoft Huihui Desktop",
+        "rate_parameter": 0
+      }
+    ],
+    "audio": "listening.wav",
+    "backend": "windows-sapi",
+    "status": "ok",
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 36400,
+    "duration_s": 2.275,
+    "peak": 18408,
+    "rms": 1541.468,
+    "sha256": "463a719c3d1b8de3cb55f69b4ed40f5978d4831b4c5f5ec35411a02fd049129f",
+    "tts_ms": 693.152
+  },
+  {
+    "turn_id": "processing",
+    "text": "正在处理，请稍等。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "正在处理,请稍等。",
+        "pause_ms": 0,
+        "synthesis_ms": 24.782700000000002,
+        "audio_duration_s": 2.915,
+        "voice": "Microsoft Huihui Desktop",
+        "rate_parameter": 0
+      }
+    ],
+    "audio": "processing.wav",
+    "backend": "windows-sapi",
+    "status": "ok",
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 46640,
+    "duration_s": 2.915,
+    "peak": 24228,
+    "rms": 2087.23,
+    "sha256": "e30747a821a998f9cef10e3f1ce6830ead16409653053e70e013206afa31c520",
+    "tts_ms": 668.742
+  },
+  {
+    "turn_id": "retry",
+    "text": "没有听清，请再说一遍。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "没有听清,请再说一遍。",
+        "pause_ms": 0,
+        "synthesis_ms": 25.6892,
+        "audio_duration_s": 3.26,
+        "voice": "Microsoft Huihui Desktop",
+        "rate_parameter": 0
+      }
+    ],
+    "audio": "retry.wav",
+    "backend": "windows-sapi",
+    "status": "ok",
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 52160,
+    "duration_s": 3.26,
+    "peak": 18171,
+    "rms": 1544.853,
+    "sha256": "6b2d903c3c6f9bedab4b323d7a40f8afe39f10141ba5a53ec4561a54521ef650",
+    "tts_ms": 668.936
+  },
+  {
+    "turn_id": "not-found",
+    "text": "暂时没有找到答案，请换一种说法。",
+    "speech_rate": "normal",
+    "optimized": true,
+    "segments": [
+      {
+        "text": "暂时没有找到答案,请换一种说法。",
+        "pause_ms": 0,
+        "synthesis_ms": 29.163600000000002,
+        "audio_duration_s": 4.475,
+        "voice": "Microsoft Huihui Desktop",
+        "rate_parameter": 0
+      }
+    ],
+    "audio": "not-found.wav",
+    "backend": "windows-sapi",
+    "status": "ok",
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 71600,
+    "duration_s": 4.475,
+    "peak": 30585,
+    "rms": 2562.933,
+    "sha256": "70cbcdeb7566b6057af5af499b5ad7a45baa985fd05e8b3ec0ed81b6b8f878f9",
+    "tts_ms": 669.091
+  }
+]

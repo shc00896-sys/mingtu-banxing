@@ -1,0 +1,368 @@
+{
+  "measured_at_utc": "2026-12-02T09:07:13.960880+00:00",
+  "scope": "actual D text engine to actual TTS WAV; no ASR, perception or device playback",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.4",
+  "python_pointer_bits": 64,
+  "dialogue_file_hashes_lf_normalized": {
+    "dialogue/engine.py": "c7fe966e0506a31b8981d24b51609118f74a18b42b7783a7dbacca8a3cd2c151",
+    "dialogue/faq.py": "1fbaca1544a38b630e31a7b6c7fcef00a2afef197e35cf59663b5c0bb1ddc1f8",
+    "data/faq/QA.csv": "0e994bffc94a262dc251c2285c5bfe89828488e5566e421031380ef571c09dc9"
+  },
+  "turns": [
+    {
+      "input_text": "帮我建个出门清单",
+      "dialogue": {
+        "turn_id": "d-e-01",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已创建出门清单。你想带什么？",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-01",
+        "text": "已创建出门清单。你想带什么？",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已创建出门清单。",
+            "pause_ms": 320,
+            "synthesis_ms": 251.12,
+            "audio_duration_s": 1.7763,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "volume": 0.8,
+            "threads": 2,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "model_load_ms": 2024.689,
+            "cpu_model_reused": false
+          },
+          {
+            "text": "你想带什么?",
+            "pause_ms": 0,
+            "synthesis_ms": 175.026,
+            "audio_duration_s": 1.4512,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "volume": 0.8,
+            "threads": 2,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "model_load_ms": 0,
+            "cpu_model_reused": true
+          }
+        ],
+        "audio": "audio/d-e-01.wav",
+        "backend": "piper-onnx-cpu",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 78224,
+        "duration_s": 3.5476,
+        "peak": 26213,
+        "rms": 4725.553,
+        "sha256": "b634e074167eb83a014992a52594989df79cd47b8c5dc1621b7a79e8bca34df7",
+        "tts_ms": 2470.726
+      }
+    },
+    {
+      "input_text": "把水杯也加上",
+      "dialogue": {
+        "turn_id": "d-e-02",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已把水杯加到清单里。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "水杯"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-02",
+        "text": "已把水杯加到清单里。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已把水杯加到清单里。",
+            "pause_ms": 0,
+            "synthesis_ms": 212.294,
+            "audio_duration_s": 2.2291,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "volume": 0.8,
+            "threads": 2,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "model_load_ms": 0,
+            "cpu_model_reused": true
+          }
+        ],
+        "audio": "audio/d-e-02.wav",
+        "backend": "piper-onnx-cpu",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 49152,
+        "duration_s": 2.2291,
+        "peak": 26213,
+        "rms": 4335.078,
+        "sha256": "4f42b295b7d436445eec02684947a144afd661e1bacc3830252e09c0b28f61c7",
+        "tts_ms": 224.465
+      }
+    },
+    {
+      "input_text": "把水杯换成雨伞",
+      "dialogue": {
+        "turn_id": "d-e-03",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已把水杯换成雨伞。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-03",
+        "text": "已把水杯换成雨伞。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已把水杯换成雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 298.094,
+            "audio_duration_s": 2.0085,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "volume": 0.8,
+            "threads": 2,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "model_load_ms": 0,
+            "cpu_model_reused": true
+          }
+        ],
+        "audio": "audio/d-e-03.wav",
+        "backend": "piper-onnx-cpu",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 44288,
+        "duration_s": 2.0085,
+        "peak": 26213,
+        "rms": 4087.012,
+        "sha256": "bba796e141961f7a1718c87f4349698930e3b5816379a8456f1b8cb4d34fb484",
+        "tts_ms": 316.658
+      }
+    },
+    {
+      "input_text": "清单里有什么",
+      "dialogue": {
+        "turn_id": "d-e-04",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "清单里有雨伞。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-04",
+        "text": "清单里有雨伞。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "清单里有雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 246.592,
+            "audio_duration_s": 1.4164,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "volume": 0.8,
+            "threads": 2,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "model_load_ms": 0,
+            "cpu_model_reused": true
+          }
+        ],
+        "audio": "audio/d-e-04.wav",
+        "backend": "piper-onnx-cpu",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 31232,
+        "duration_s": 1.4164,
+        "peak": 26213,
+        "rms": 4458.879,
+        "sha256": "45ef1cdf0c6872090f70b9b0e9c141d8f07a6e82b4a108503eaa5c3a0eb1759e",
+        "tts_ms": 259.458
+      }
+    },
+    {
+      "input_text": "慢一点，再读一遍",
+      "dialogue": {
+        "turn_id": "d-e-05",
+        "route": "playback",
+        "status": "ok",
+        "reply_text": null,
+        "action": "repeat",
+        "repeat_text": "清单里有雨伞。",
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-05",
+        "text": "清单里有雨伞。",
+        "speech_rate": "slow",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "清单里有雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 315.381,
+            "audio_duration_s": 2.322,
+            "voice": "local-piper-model",
+            "length_scale": 2.0,
+            "volume": 0.8,
+            "threads": 2,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "model_load_ms": 0,
+            "cpu_model_reused": true
+          }
+        ],
+        "audio": "audio/d-e-05.wav",
+        "backend": "piper-onnx-cpu",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 51200,
+        "duration_s": 2.322,
+        "peak": 26213,
+        "rms": 4670.494,
+        "sha256": "1e2bd64813a8ceaa74186c638ca698a5578c3b6aa2c907710e808f24bac4ac06",
+        "tts_ms": 332.966
+      }
+    },
+    {
+      "input_text": "停止播报",
+      "dialogue": {
+        "turn_id": "d-e-06",
+        "route": "playback",
+        "status": "ok",
+        "reply_text": null,
+        "action": "stop",
+        "repeat_text": null,
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "status": "control",
+        "action": "stop",
+        "audio": null,
+        "speech_rate": "slow",
+        "turn_id": "d-e-06"
+      }
+    },
+    {
+      "input_text": "结束清单",
+      "dialogue": {
+        "turn_id": "d-e-07",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已结束出门清单。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": null,
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-07",
+        "text": "已结束出门清单。",
+        "speech_rate": "slow",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已结束出门清单。",
+            "pause_ms": 0,
+            "synthesis_ms": 348.231,
+            "audio_duration_s": 2.1595,
+            "voice": "local-piper-model",
+            "length_scale": 2.0,
+            "volume": 0.8,
+            "threads": 2,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "model_load_ms": 0,
+            "cpu_model_reused": true
+          }
+        ],
+        "audio": "audio/d-e-07.wav",
+        "backend": "piper-onnx-cpu",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 47616,
+        "duration_s": 2.1595,
+        "peak": 26213,
+        "rms": 5746.787,
+        "sha256": "330f2a074d1d7e55be7d86798fc5c28483a5b529ed02612e7384256daea22fe7",
+        "tts_ms": 364.617
+      }
+    }
+  ]
+}

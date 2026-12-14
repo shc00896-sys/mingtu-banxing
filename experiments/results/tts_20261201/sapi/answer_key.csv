@@ -1,0 +1,6 @@
+﻿case_id,targets
+short,钥匙
+phone,13800138000
+steps,钥匙|水杯|雨伞
+list,钥匙|水杯|雨伞|手机|纸巾|公交卡
+long,钥匙|手机|水杯|纸巾|公交卡

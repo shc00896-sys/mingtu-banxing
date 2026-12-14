@@ -1,0 +1,603 @@
+{
+  "measured_at_utc": "2026-12-01T02:53:34.708509+00:00",
+  "python": "3.10.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "scope": "desktop file synthesis; no playback or human listening scores",
+  "cases_sha256": "748f3fb86a0073e7c1d1ede918d82bf2d64d1029689c194c9010b8d70497fc75",
+  "runs": [
+    {
+      "case_id": "short",
+      "condition": "raw-normal",
+      "turn_id": "short",
+      "text": "请带上钥匙。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "请带上钥匙。",
+          "pause_ms": 0,
+          "synthesis_ms": 44.537400000000005,
+          "audio_duration_s": 2.005,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/short-raw-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 32080,
+      "duration_s": 2.005,
+      "peak": 21426,
+      "rms": 2345.847,
+      "sha256": "0f6d6095f381a837ef3a7521e3d1c556f15121f29a7f887418917e111dd01ec3",
+      "tts_ms": 786.238,
+      "rtf_including_request_setup": 0.3921
+    },
+    {
+      "case_id": "short",
+      "condition": "optimized-normal",
+      "turn_id": "short",
+      "text": "请带上钥匙。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙。",
+          "pause_ms": 0,
+          "synthesis_ms": 22.557100000000002,
+          "audio_duration_s": 2.005,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/short-optimized-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 32080,
+      "duration_s": 2.005,
+      "peak": 21426,
+      "rms": 2345.847,
+      "sha256": "0f6d6095f381a837ef3a7521e3d1c556f15121f29a7f887418917e111dd01ec3",
+      "tts_ms": 652.275,
+      "rtf_including_request_setup": 0.3253
+    },
+    {
+      "case_id": "short",
+      "condition": "optimized-slow",
+      "turn_id": "short",
+      "text": "请带上钥匙。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙。",
+          "pause_ms": 0,
+          "synthesis_ms": 22.8168,
+          "audio_duration_s": 2.491,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        }
+      ],
+      "audio": "audio/short-optimized-slow.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 39856,
+      "duration_s": 2.491,
+      "peak": 21426,
+      "rms": 2361.672,
+      "sha256": "393a72b01f95daf450a10bf9e722f5377e09e331ff78602141d87577353c5934",
+      "tts_ms": 661.21,
+      "rtf_including_request_setup": 0.2654
+    },
+    {
+      "case_id": "phone",
+      "condition": "raw-normal",
+      "turn_id": "phone",
+      "text": "联系电话是13800138000。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "联系电话是13800138000。",
+          "pause_ms": 0,
+          "synthesis_ms": 33.6072,
+          "audio_duration_s": 4.81,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/phone-raw-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 76960,
+      "duration_s": 4.81,
+      "peak": 27461,
+      "rms": 2707.923,
+      "sha256": "8f5ca34106f8d29839c767127efd8fbbcf45ba19c8b05159b5b454045d7b95c9",
+      "tts_ms": 689.03,
+      "rtf_including_request_setup": 0.1432
+    },
+    {
+      "case_id": "phone",
+      "condition": "optimized-normal",
+      "turn_id": "phone",
+      "text": "联系电话是13800138000。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "联系电话是一三八零零一三八零零零。",
+          "pause_ms": 0,
+          "synthesis_ms": 26.7941,
+          "audio_duration_s": 4.38,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/phone-optimized-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 70080,
+      "duration_s": 4.38,
+      "peak": 30677,
+      "rms": 2898.276,
+      "sha256": "7892ee617d9f5632dbb109f5e3d7cc6679b55752411986a9ed37ba32f2610e52",
+      "tts_ms": 675.674,
+      "rtf_including_request_setup": 0.1543
+    },
+    {
+      "case_id": "phone",
+      "condition": "optimized-slow",
+      "turn_id": "phone",
+      "text": "联系电话是13800138000。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "联系电话是一三八零零一三八零零零。",
+          "pause_ms": 0,
+          "synthesis_ms": 29.165100000000002,
+          "audio_duration_s": 5.466,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        }
+      ],
+      "audio": "audio/phone-optimized-slow.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 87456,
+      "duration_s": 5.466,
+      "peak": 30677,
+      "rms": 2899.543,
+      "sha256": "67bf17b6e33e4c2b40d60751dbdfb74a35b75ad955d127916264a1f9a25fecb8",
+      "tts_ms": 703.655,
+      "rtf_including_request_setup": 0.1287
+    },
+    {
+      "case_id": "steps",
+      "condition": "raw-normal",
+      "turn_id": "steps",
+      "text": "1. 带上钥匙；2. 带上水杯；3. 带上雨伞。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "1. 带上钥匙；2. 带上水杯；3. 带上雨伞。",
+          "pause_ms": 0,
+          "synthesis_ms": 37.6804,
+          "audio_duration_s": 6.92,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/steps-raw-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 110720,
+      "duration_s": 6.92,
+      "peak": 29493,
+      "rms": 2529.611,
+      "sha256": "6de840bff0adff19c0ba21809b819a3e8a9de8ad63583d1ec146f85695c482f7",
+      "tts_ms": 750.034,
+      "rtf_including_request_setup": 0.1084
+    },
+    {
+      "case_id": "steps",
+      "condition": "optimized-normal",
+      "turn_id": "steps",
+      "text": "1. 带上钥匙；2. 带上水杯；3. 带上雨伞。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "第一步，带上钥匙;",
+          "pause_ms": 320,
+          "synthesis_ms": 24.3917,
+          "audio_duration_s": 2.715,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        },
+        {
+          "text": "第二步，带上水杯;",
+          "pause_ms": 320,
+          "synthesis_ms": 9.2192,
+          "audio_duration_s": 2.775,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        },
+        {
+          "text": "第三步，带上雨伞。",
+          "pause_ms": 0,
+          "synthesis_ms": 8.8236,
+          "audio_duration_s": 2.81,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/steps-optimized-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 143040,
+      "duration_s": 8.94,
+      "peak": 29761,
+      "rms": 2462.509,
+      "sha256": "25eebd9cbe8b74f1a1c1ec9213f4c281782260ec5c3d6dd0a9c617b89560b414",
+      "tts_ms": 745.841,
+      "rtf_including_request_setup": 0.0834
+    },
+    {
+      "case_id": "steps",
+      "condition": "optimized-slow",
+      "turn_id": "steps",
+      "text": "1. 带上钥匙；2. 带上水杯；3. 带上雨伞。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "第一步，带上钥匙;",
+          "pause_ms": 320,
+          "synthesis_ms": 28.8439,
+          "audio_duration_s": 3.387,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        },
+        {
+          "text": "第二步，带上水杯;",
+          "pause_ms": 320,
+          "synthesis_ms": 10.7544,
+          "audio_duration_s": 3.451,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        },
+        {
+          "text": "第三步，带上雨伞。",
+          "pause_ms": 0,
+          "synthesis_ms": 11.7505,
+          "audio_duration_s": 3.5,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        }
+      ],
+      "audio": "audio/steps-optimized-slow.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 175648,
+      "duration_s": 10.978,
+      "peak": 29761,
+      "rms": 2489.562,
+      "sha256": "20a22478c454ed5482c6cabb64f69ec73739e84b7121c9740307c669fc59321e",
+      "tts_ms": 798.471,
+      "rtf_including_request_setup": 0.0727
+    },
+    {
+      "case_id": "list",
+      "condition": "raw-normal",
+      "turn_id": "list",
+      "text": "出门清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "出门清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。",
+          "pause_ms": 0,
+          "synthesis_ms": 58.863200000000006,
+          "audio_duration_s": 7.38,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/list-raw-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 118080,
+      "duration_s": 7.38,
+      "peak": 19831,
+      "rms": 1698.028,
+      "sha256": "839040313aec23b285a63abf6c547f6beb8c4f38579cab1cdb64c0b85bf96e6d",
+      "tts_ms": 812.232,
+      "rtf_including_request_setup": 0.1101
+    },
+    {
+      "case_id": "list",
+      "condition": "optimized-normal",
+      "turn_id": "list",
+      "text": "出门清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门清单里有钥匙、",
+          "pause_ms": 180,
+          "synthesis_ms": 26.233500000000003,
+          "audio_duration_s": 2.715,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        },
+        {
+          "text": "水杯、",
+          "pause_ms": 180,
+          "synthesis_ms": 4.966,
+          "audio_duration_s": 1.415,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        },
+        {
+          "text": "雨伞、",
+          "pause_ms": 180,
+          "synthesis_ms": 4.2388,
+          "audio_duration_s": 1.405,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        },
+        {
+          "text": "手机、",
+          "pause_ms": 180,
+          "synthesis_ms": 3.9057000000000004,
+          "audio_duration_s": 1.4,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        },
+        {
+          "text": "纸巾和公交卡。",
+          "pause_ms": 0,
+          "synthesis_ms": 6.8902,
+          "audio_duration_s": 2.345,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/list-optimized-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 160000,
+      "duration_s": 10.0,
+      "peak": 21099,
+      "rms": 1417.085,
+      "sha256": "7572d202142d6f3c98b442256df21fa65ac5ddcc53b8dc07a11f14ae36e875ea",
+      "tts_ms": 773.808,
+      "rtf_including_request_setup": 0.0774
+    },
+    {
+      "case_id": "list",
+      "condition": "optimized-slow",
+      "turn_id": "list",
+      "text": "出门清单里有钥匙、水杯、雨伞、手机、纸巾和公交卡。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门清单里有钥匙、",
+          "pause_ms": 180,
+          "synthesis_ms": 26.5824,
+          "audio_duration_s": 3.377,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        },
+        {
+          "text": "水杯、",
+          "pause_ms": 180,
+          "synthesis_ms": 5.8821,
+          "audio_duration_s": 1.753,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        },
+        {
+          "text": "雨伞、",
+          "pause_ms": 180,
+          "synthesis_ms": 4.7915,
+          "audio_duration_s": 1.749,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        },
+        {
+          "text": "手机、",
+          "pause_ms": 180,
+          "synthesis_ms": 4.676,
+          "audio_duration_s": 1.732,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        },
+        {
+          "text": "纸巾和公交卡。",
+          "pause_ms": 0,
+          "synthesis_ms": 8.26,
+          "audio_duration_s": 2.917,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        }
+      ],
+      "audio": "audio/list-optimized-slow.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 195968,
+      "duration_s": 12.248,
+      "peak": 21099,
+      "rms": 1433.034,
+      "sha256": "8e2c6710a532ceb1009622df661607b06895a2e9afed4fff295b54d74f649875",
+      "tts_ms": 795.177,
+      "rtf_including_request_setup": 0.0649
+    },
+    {
+      "case_id": "long",
+      "condition": "raw-normal",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 65.3865,
+          "audio_duration_s": 17.21,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/long-raw-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 275360,
+      "duration_s": 17.21,
+      "peak": 27504,
+      "rms": 2180.804,
+      "sha256": "d5b4f71674e76291621ea96ad0bd6d0f235d137e6f0073ac6a5e4039cd7c2e77",
+      "tts_ms": 948.953,
+      "rtf_including_request_setup": 0.0551
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-normal",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机,再检查水杯和纸巾。",
+          "pause_ms": 320,
+          "synthesis_ms": 35.870000000000005,
+          "audio_duration_s": 6.365,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        },
+        {
+          "text": "如果今天需要乘坐公交车,请带上公交卡。",
+          "pause_ms": 320,
+          "synthesis_ms": 15.488000000000001,
+          "audio_duration_s": 5.385,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        },
+        {
+          "text": "你可以说慢一点,再读一遍,让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 16.6794,
+          "audio_duration_s": 5.46,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": 0
+        }
+      ],
+      "audio": "audio/long-optimized-normal.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 285600,
+      "duration_s": 17.85,
+      "peak": 27504,
+      "rms": 2141.352,
+      "sha256": "ff372d7e3a888dbd3fe7575ce048ff0d63699b1398c4164de32c06504171392e",
+      "tts_ms": 869.186,
+      "rtf_including_request_setup": 0.0487
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-slow",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机,再检查水杯和纸巾。",
+          "pause_ms": 320,
+          "synthesis_ms": 39.104400000000005,
+          "audio_duration_s": 7.947,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        },
+        {
+          "text": "如果今天需要乘坐公交车,请带上公交卡。",
+          "pause_ms": 320,
+          "synthesis_ms": 18.9872,
+          "audio_duration_s": 6.713,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        },
+        {
+          "text": "你可以说慢一点,再读一遍,让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 19.012900000000002,
+          "audio_duration_s": 6.818,
+          "voice": "Microsoft Huihui Desktop",
+          "rate_parameter": -2
+        }
+      ],
+      "audio": "audio/long-optimized-slow.wav",
+      "backend": "windows-sapi",
+      "status": "ok",
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 353888,
+      "duration_s": 22.118,
+      "peak": 27504,
+      "rms": 2154.823,
+      "sha256": "6ab1615b7a4327d1f4f8441ce28dce53800ebdffb06657b80f8d097ec0a58f57",
+      "tts_ms": 915.647,
+      "rtf_including_request_setup": 0.0414
+    }
+  ],
+  "packages": {}
+}

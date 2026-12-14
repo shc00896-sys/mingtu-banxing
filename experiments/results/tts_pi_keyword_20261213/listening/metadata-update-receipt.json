@@ -1,0 +1,21 @@
+{
+  "reported_test_date": "2026-12-12",
+  "playback_device": "耳机",
+  "note": "两条存在轻微复述差异，不影响主要内容理解。",
+  "note_source": "user_self_report",
+  "participants": 1,
+  "clarity_trials": 24,
+  "clarity_mean": 4.708333333333333,
+  "recall_accuracy": null,
+  "verbatim_responses_provided": 0,
+  "changed_cells": [
+    "B34",
+    "B35",
+    "E5",
+    "G5"
+  ],
+  "scores_unchanged": true,
+  "native_features_preserved": true,
+  "workbook_sha256": "86a70973b848cab4ae80b2d3aa4fe904d562e59a1cb137f2e89db34fb974f4fc",
+  "archive_sha256": "73573a57d7d7fa28bc6902f78679af17840238f726339c39cb034b9e90e16d59"
+}

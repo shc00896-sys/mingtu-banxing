@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "short",
+    "turn_id": null,
+    "text": "请带上钥匙。",
+    "speech_rate": "normal",
+    "optimized": false,
+    "segments": [
+      {
+        "text": "请带上钥匙。",
+        "pause_ms": 0
+      }
+    ],
+    "audio": null,
+    "backend": "course-tacotron2-cpu",
+    "status": "error",
+    "error": "Tacotron worker failed: Warning! Reached max decoder steps\r\nTraceback (most recent call last):\r\n  File \"D:\\Anaconda\\envs\\pt_env\\lib\\runpy.py\", line 196, in _run_module_as_main\r\n    return _run_code(code, main_globals, None,\r\n  File \"D:\\Anaconda\\envs\\pt_env\\lib\\runpy.py\", line 86, in _run_code\r\n    exec(code, run_globals)\r\n  File \"C:\\Users\\Administrator\\Desktop\\mingtu-banxing\\tts\\tacotron_worker.py\", line 21, in <module>\r\n    main()\r\n  File \"C:\\Users\\Administrator\\Desktop\\mingtu-banxing\\tts\\tacotron_worker.py\", line 16, in main\r\n    details = backend.synthesize(request[\"text\"], Path(request[\"path\"]), request[\"rate\"])\r\n  File \"C:\\Users\\Administrator\\Desktop\\mingtu-banxing\\tts\\tacotron.py\", line 83, in synthesize\r\n    raise RuntimeError(\"Tacotron failed to finish before the decoder limit\")\r\nRuntimeError: Tacotron failed to finish before the decoder limit\r\n",
+    "tts_ms": 19139.474
+  },
+  {
+    "case_id": "long",
+    "turn_id": null,
+    "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。",
+    "speech_rate": "normal",
+    "optimized": false,
+    "segments": [
+      {
+        "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。",
+        "pause_ms": 0
+      }
+    ],
+    "audio": null,
+    "backend": "course-tacotron2-cpu",
+    "status": "error",
+    "error": "Tacotron worker failed: Warning! Reached max decoder steps\r\nTraceback (most recent call last):\r\n  File \"D:\\Anaconda\\envs\\pt_env\\lib\\runpy.py\", line 196, in _run_module_as_main\r\n    return _run_code(code, main_globals, None,\r\n  File \"D:\\Anaconda\\envs\\pt_env\\lib\\runpy.py\", line 86, in _run_code\r\n    exec(code, run_globals)\r\n  File \"C:\\Users\\Administrator\\Desktop\\mingtu-banxing\\tts\\tacotron_worker.py\", line 21, in <module>\r\n    main()\r\n  File \"C:\\Users\\Administrator\\Desktop\\mingtu-banxing\\tts\\tacotron_worker.py\", line 16, in main\r\n    details = backend.synthesize(request[\"text\"], Path(request[\"path\"]), request[\"rate\"])\r\n  File \"C:\\Users\\Administrator\\Desktop\\mingtu-banxing\\tts\\tacotron.py\", line 83, in synthesize\r\n    raise RuntimeError(\"Tacotron failed to finish before the decoder limit\")\r\nRuntimeError: Tacotron failed to finish before the decoder limit\r\n",
+    "tts_ms": 26039.924
+  }
+]
