@@ -83,11 +83,69 @@ macOS 与 Linux 单位不同，脚本已归一化）。把最后一行 markdown 
 | 设备 | 语音时长 | 加载 (ms) | 预热后中位 (ms) | 峰值内存 |
 |---|---|---|---|---|
 | MacBook（Apple Silicon，1 线程，空载） | 3.0–4.3 s | 203 | 287 | 605 MB |
+| **树莓派 4B（32 位 armhf，1 线程，onnxruntime 1.21）** | 3.2–4.1 s | **3908** | **13310** | 481 MB |
+| 树莓派 4B（64 位 aarch64，1 线程） | 待测 | | | |
+| 树莓派 4B（64 位 aarch64，4 线程） | 待测 | | | |
 | 树莓派 5（aarch64，1 线程） | 待测 | | | |
 | 树莓派 5（aarch64，4 线程） | 待测 | | | |
 
 参考：板端单线程大约是 Mac 的 5–10 倍耗时（Mac 数字要在机器空载时测，机器忙时能到 3–4 倍）。按 3 秒语音估算，Pi 4 约 1.5–3 s，
 Pi 5 约 0.8–1.5 s。**答辩用的 2 分钟 Demo 里，每轮多 1–2 秒等待是可以接受的上限。**
+
+
+## 3.1 12 月 14 日板端实测（树莓派 4B，32 位 armhf）——不可用
+
+组长在 Pi 4B（内核 `6.18.60+rpt-rpi-v8`、**userspace armhf / Python 32 位 3.13.5**、
+onnxruntime 1.21、numpy 2.2.4，均非 pin 值）上用 `bench_latency --threads 1` 实测：
+
+| 项目 | 数值 |
+|---|---|
+| 模型加载 | 3908 ms |
+| 单条耗时（4.03 s 语音） | 13310 ms（冷启动 14306 ms） |
+| 单条耗时（3.24 s 语音） | 10715 ms |
+| 峰值内存 | 481 MB |
+| 端到端（情绪+声纹，含登记比对） | 与上表一致，登记 s01/s02 仍能正确识别 |
+
+结论：**13 秒一轮在 Demo 里不可用**（计划里响应时延是“用户说完到开始播报”）。
+原因不是模型或代码，而是 32 位运行时：
+
+- userspace 是 armhf、Python 是 32 位，onnxruntime 只能用 piwheels 的 1.21（无法装 pin 的 1.32.0）；
+- 32 位构建缺少 64 位 aarch64 上的优化路径，日志里还有 `Init provider bridge failed` 一类告警；
+- 参考：同参数在 Mac（arm64、1 线程）是 0.38 s，即 32 位 Pi 4 慢约 35 倍，
+  而 64 位 Pi 4 通常只慢 8–12 倍。
+
+### 下一步（按顺序）
+
+0. **先拆分单模块耗时**（30 秒，判断是不是情绪模型吃掉了全部时间）：
+   ```bash
+   # 只跑情绪（不带注册表）
+   python -B -m paralinguistics.perceive --model-dir ~/mingtu-c-model 录音/s01_test.wav
+   # 只跑声纹
+   python -B -m paralinguistics.speaker identify --registry ~/mingtu-c-model/speakers.json \
+     --speaker-model ~/mingtu-c-model/wespeaker_zh_cnceleb_resnet34.onnx 录音/s01_test.wav
+   ```
+   两条命令返回的 `latency_ms` 直接说明瓶颈；情绪 355 MB 的 Transformer 占大头的话，
+   下面“只跑声纹”的降级方案就成立。
+
+1. **换 64 位 Raspberry Pi OS 重测**（最可能一步到位）：
+   ```bash
+   uname -m                  # 需要 aarch64
+   python3 -V                # 3.11 或 3.12
+   pip install -r paralinguistics/requirements.txt   # 会装上 onnxruntime 1.32.0
+   git pull                  # 取到 scripts/pi_report.py
+   python -B -m paralinguistics.scripts.pi_report \
+     --model-dir ~/mingtu-c-model --recordings ~/mingtu-c-model/录音 \
+     --speaker-registry ~/mingtu-c-model/speakers.json \
+     --speaker-model ~/mingtu-c-model/wespeaker_zh_cnceleb_resnet34.onnx \
+     --threads 1,4 --out ~/mingtu-c-model/pi-report.json
+   ```
+   一次会给 1 线程和 4 线程两组数。经验估计 64 位 1 线程 2–4 s、4 线程 1–2 s。
+2. **仍然超预算时**，按代价从低到高：
+   - 缩短输入：VAD 后只取前 2–3 s（耗时与时长大致线性，13.3 s → ~6–9 s，仍偏慢，但配合 64 位可落到 2 s 内）；
+   - 只跑声纹：WeSpeaker ResNet34 只有 25 MB，预计板端 < 0.5 s；情绪返回 `unknown`，D 用默认中性回复，演示仍成立；
+   - 情绪放笔记本、板子只做录音+播报（需与 A 确认答辩演示形式是否允许）；
+   - int8 量化：**必须先在 Mac 上验证标签一致率**（我们在 wav2vec2 上的实验里，普通动态量化把一致率打到 2.4%），确认可用再上板。
+3. 上面任何一条落地后，把新的 `pi-report.json` 发回 C，更新本文与 PR 描述。
 
 ## 4. 内存预算
 

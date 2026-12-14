@@ -6,7 +6,7 @@
 |---|---|---|
 | 12/4 | 推理接口 + 带标签样例，确认采样率/时长 | ✅ `perceive.predict()`；样例见 `data/paralinguistics/` 与 `scripts/fetch_demo_samples.py` |
 | 12/8 | 情绪交 D、两种回复策略、低置信度返回未知 | ✅ 阈值 0.75、`unknown` 回退；与 D 已联调（见 12/1 表） |
-| 12/12 | 声纹登记 + 访客回退，报告两模型耗时 | ⚠️ 登记/回退已完成并实测；**树莓派耗时待补**（见 `docs/pi-deploy.md`） |
+| 12/12 | 声纹登记 + 访客回退，报告两模型耗时 | ⚠️ 登记/回退已完成并实测；板端已在 Pi 4B 32 位测过（**单条 10.7–13.3 s，不可用**），待换 64 位 + 4 线程复测（见 `docs/pi-deploy.md`） |
 | 交付 | `paralinguistics/`、模型与配置说明、评估结果 | ✅ 本文 + `docs/pi-deploy.md` + 12/2、12/12 实测表 |
 
 ## 安装与复跑
@@ -212,6 +212,8 @@ python -B -m paralinguistics.scripts.bench_latency \
 ```
 
 Mac（Apple Silicon，1 线程）参考值：加载 203 ms、3–4 秒语音预热后中位 287 ms、峰值内存 605 MB。
+
+12 月 14 日树莓派 4B（32 位 armhf、onnxruntime 1.21）实测：加载 3.9 s、单条 10.7–13.3 s、峰值 481 MB——**不可用**，结论与 64 位复测步骤见 [`docs/pi-deploy.md`](docs/pi-deploy.md)「3.1」。
 
 ## 12 月 2 日组内真机录音实测与声纹改进对比
 
