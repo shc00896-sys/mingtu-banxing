@@ -1,0 +1,1447 @@
+{
+  "source_logs_sha256": "68fe3d0234e22e993e10c75b96509c52b1ff9c92c2ea7132b51c9a08c3be76a0",
+  "segments_sha256": "9f66cd49886d7067c60617743aed738250fe6e7800cc28b8fb3bad970d432c12",
+  "source": "B17_EP first_events.jsonl: turn, and endpoint_rows.csv",
+  "rows": [
+    {
+      "uid": "T01-A1",
+      "base": "P0",
+      "sample_start": 15680,
+      "sample_stop": 43520,
+      "pcm_sha256": "f2e5f3f88ef482183d13a53796a6219d9016dd15f40cefbb7607a082c216892b",
+      "decoder": "attention",
+      "start_ns": 21324805739200,
+      "stop_ns": 21324876867600
+    },
+    {
+      "uid": "T01-A2",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 40960,
+      "pcm_sha256": "f0b7a2c7820389af7f4cdec47a6856f84eca0bce728155ed6db91ee9c4012baf",
+      "decoder": "attention",
+      "start_ns": 21324884871000,
+      "stop_ns": 21324940759100
+    },
+    {
+      "uid": "T01-A3",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 38080,
+      "pcm_sha256": "01c55b5ce81962db2e4abeaf6a66c06b25dae19f7ac84c5e10192011aee44fab",
+      "decoder": "attention",
+      "start_ns": 21324947530300,
+      "stop_ns": 21324996446500
+    },
+    {
+      "uid": "T01-B1",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 46400,
+      "pcm_sha256": "24baa982c56c1cf55c9e94bd8a0d4d6a75c229184f18e147fdb25ae5f577b5d3",
+      "decoder": "attention",
+      "start_ns": 21325003442300,
+      "stop_ns": 21325085639600
+    },
+    {
+      "uid": "T01-B2",
+      "base": "P0",
+      "sample_start": 16960,
+      "sample_stop": 48000,
+      "pcm_sha256": "49bcf61ad6db2eecef52e8756bac3353221b797a52ac0ea6fcb35d5e39142e94",
+      "decoder": "attention",
+      "start_ns": 21325092529000,
+      "stop_ns": 21325173127000
+    },
+    {
+      "uid": "T01-B3",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 43840,
+      "pcm_sha256": "be052ef089338b7beba473f29b20068c1cc1d224ba3aa380d779be8f1b2cf50c",
+      "decoder": "attention",
+      "start_ns": 21325180079700,
+      "stop_ns": 21325248627900
+    },
+    {
+      "uid": "T01-A1",
+      "base": "P3",
+      "sample_start": 15680,
+      "sample_stop": 43520,
+      "pcm_sha256": "f2e5f3f88ef482183d13a53796a6219d9016dd15f40cefbb7607a082c216892b",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21330281122900,
+      "stop_ns": 21330384636800
+    },
+    {
+      "uid": "T01-A2",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 40960,
+      "pcm_sha256": "f0b7a2c7820389af7f4cdec47a6856f84eca0bce728155ed6db91ee9c4012baf",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21330391346900,
+      "stop_ns": 21330487798900
+    },
+    {
+      "uid": "T01-A3",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 38080,
+      "pcm_sha256": "01c55b5ce81962db2e4abeaf6a66c06b25dae19f7ac84c5e10192011aee44fab",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21330496111200,
+      "stop_ns": 21330595387800
+    },
+    {
+      "uid": "T01-B1",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 46400,
+      "pcm_sha256": "24baa982c56c1cf55c9e94bd8a0d4d6a75c229184f18e147fdb25ae5f577b5d3",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21330602835500,
+      "stop_ns": 21330713876300
+    },
+    {
+      "uid": "T01-B2",
+      "base": "P3",
+      "sample_start": 16960,
+      "sample_stop": 48000,
+      "pcm_sha256": "49bcf61ad6db2eecef52e8756bac3353221b797a52ac0ea6fcb35d5e39142e94",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21330720541700,
+      "stop_ns": 21330824757700
+    },
+    {
+      "uid": "T01-B3",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 43840,
+      "pcm_sha256": "be052ef089338b7beba473f29b20068c1cc1d224ba3aa380d779be8f1b2cf50c",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21330831675000,
+      "stop_ns": 21330933199600
+    },
+    {
+      "uid": "T02-A1",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 47680,
+      "pcm_sha256": "9739baf89fad86e8bf3f4d31e6e56e26b798927dc14ab802167a3508a49fb377",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21335082056900,
+      "stop_ns": 21335145993600
+    },
+    {
+      "uid": "T02-A2",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 38400,
+      "pcm_sha256": "10826a8b3536db5861f818af41bdc6914762a24be479ae8018916e10699b3b51",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21335151167800,
+      "stop_ns": 21335218688500
+    },
+    {
+      "uid": "T02-A3",
+      "base": "P3",
+      "sample_start": 16000,
+      "sample_stop": 38080,
+      "pcm_sha256": "e1dd496d27b502299d21b5e780aa9be1fb5deb3b12c68bb3fbdfd062b7735601",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21335223085900,
+      "stop_ns": 21335273813300
+    },
+    {
+      "uid": "T02-B1",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 45440,
+      "pcm_sha256": "9aa55800f7fe6bbaf0dc4e081d16359b4c968bc70d32ead1ebdc1a2d92f601d5",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21335278481900,
+      "stop_ns": 21335340569800
+    },
+    {
+      "uid": "T02-B2",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 54720,
+      "pcm_sha256": "f3388dfe1ed27d8c7516b2cf7620f777af73bc604d71a669ef950cb09ac3a7aa",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21335345041600,
+      "stop_ns": 21335408477300
+    },
+    {
+      "uid": "T02-B3",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 44160,
+      "pcm_sha256": "99c260a6a746c2233d46fd444c3dcf7fb5c581172eb8bb4fbb1aea3ba38e2d10",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21335412711600,
+      "stop_ns": 21335463120400
+    },
+    {
+      "uid": "T02-A1",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 47680,
+      "pcm_sha256": "9739baf89fad86e8bf3f4d31e6e56e26b798927dc14ab802167a3508a49fb377",
+      "decoder": "attention",
+      "start_ns": 21336046435100,
+      "stop_ns": 21336079040400
+    },
+    {
+      "uid": "T02-A2",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 38400,
+      "pcm_sha256": "10826a8b3536db5861f818af41bdc6914762a24be479ae8018916e10699b3b51",
+      "decoder": "attention",
+      "start_ns": 21336082293000,
+      "stop_ns": 21336106789400
+    },
+    {
+      "uid": "T02-A3",
+      "base": "P0",
+      "sample_start": 16000,
+      "sample_stop": 38080,
+      "pcm_sha256": "e1dd496d27b502299d21b5e780aa9be1fb5deb3b12c68bb3fbdfd062b7735601",
+      "decoder": "attention",
+      "start_ns": 21336110862400,
+      "stop_ns": 21336131166700
+    },
+    {
+      "uid": "T02-B1",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 45440,
+      "pcm_sha256": "9aa55800f7fe6bbaf0dc4e081d16359b4c968bc70d32ead1ebdc1a2d92f601d5",
+      "decoder": "attention",
+      "start_ns": 21336134568700,
+      "stop_ns": 21336171685400
+    },
+    {
+      "uid": "T02-B2",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 54720,
+      "pcm_sha256": "f3388dfe1ed27d8c7516b2cf7620f777af73bc604d71a669ef950cb09ac3a7aa",
+      "decoder": "attention",
+      "start_ns": 21336175470500,
+      "stop_ns": 21336218231600
+    },
+    {
+      "uid": "T02-B3",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 44160,
+      "pcm_sha256": "99c260a6a746c2233d46fd444c3dcf7fb5c581172eb8bb4fbb1aea3ba38e2d10",
+      "decoder": "attention",
+      "start_ns": 21336222012500,
+      "stop_ns": 21336250523400
+    },
+    {
+      "uid": "T03-A1",
+      "base": "P0",
+      "sample_start": 12800,
+      "sample_stop": 41920,
+      "pcm_sha256": "301ce37a452f96bdad9e1666f5d49a446fc7fdb452159cf001c665a2dcff3c5e",
+      "decoder": "attention",
+      "start_ns": 21336769339900,
+      "stop_ns": 21336800499100
+    },
+    {
+      "uid": "T03-A2",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 40320,
+      "pcm_sha256": "aaf053b722a39f3aea8934333359df74d1cf6a6d8f31fa8e511536686ab09b64",
+      "decoder": "attention",
+      "start_ns": 21336804656200,
+      "stop_ns": 21336829059600
+    },
+    {
+      "uid": "T03-A3",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 39680,
+      "pcm_sha256": "4ba570e76e550f6fbb03ba206757696d7406ad4d54ca19c8454199d744955a67",
+      "decoder": "attention",
+      "start_ns": 21336832602200,
+      "stop_ns": 21336851422900
+    },
+    {
+      "uid": "T03-B1",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 45120,
+      "pcm_sha256": "2749e176bca48dd2ac7d965ec3fad0917f5a79f6cbf61351006e5ca81fbb90ea",
+      "decoder": "attention",
+      "start_ns": 21336855108600,
+      "stop_ns": 21336887572500
+    },
+    {
+      "uid": "T03-B2",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 48320,
+      "pcm_sha256": "0c4e8fa6a877520decedd5f300844144b83e985d7597a612665d574eca8ec315",
+      "decoder": "attention",
+      "start_ns": 21336890788200,
+      "stop_ns": 21336936208100
+    },
+    {
+      "uid": "T03-B3",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 41600,
+      "pcm_sha256": "6a81662e18ca2de55dc8120b76d88f4289c8d12d6571caeb21de483582021799",
+      "decoder": "attention",
+      "start_ns": 21336939910100,
+      "stop_ns": 21336970645700
+    },
+    {
+      "uid": "T03-A1",
+      "base": "P3",
+      "sample_start": 12800,
+      "sample_stop": 41920,
+      "pcm_sha256": "301ce37a452f96bdad9e1666f5d49a446fc7fdb452159cf001c665a2dcff3c5e",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21341601326700,
+      "stop_ns": 21341714245700
+    },
+    {
+      "uid": "T03-A2",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 40320,
+      "pcm_sha256": "aaf053b722a39f3aea8934333359df74d1cf6a6d8f31fa8e511536686ab09b64",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21341721438100,
+      "stop_ns": 21341823847000
+    },
+    {
+      "uid": "T03-A3",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 39680,
+      "pcm_sha256": "4ba570e76e550f6fbb03ba206757696d7406ad4d54ca19c8454199d744955a67",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21341832218100,
+      "stop_ns": 21341933353900
+    },
+    {
+      "uid": "T03-B1",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 45120,
+      "pcm_sha256": "2749e176bca48dd2ac7d965ec3fad0917f5a79f6cbf61351006e5ca81fbb90ea",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21341941766800,
+      "stop_ns": 21342047284600
+    },
+    {
+      "uid": "T03-B2",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 48320,
+      "pcm_sha256": "0c4e8fa6a877520decedd5f300844144b83e985d7597a612665d574eca8ec315",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21342052120700,
+      "stop_ns": 21342161475400
+    },
+    {
+      "uid": "T03-B3",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 41600,
+      "pcm_sha256": "6a81662e18ca2de55dc8120b76d88f4289c8d12d6571caeb21de483582021799",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21342167706800,
+      "stop_ns": 21342268622900
+    },
+    {
+      "uid": "T04-A1",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 48000,
+      "pcm_sha256": "2ee2d8d02b7ad7a2801155e93c20251df4d55fe401a0580ef59225cda2ad4e04",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21347758885000,
+      "stop_ns": 21347873417400
+    },
+    {
+      "uid": "T04-A2",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 41920,
+      "pcm_sha256": "32cf354058904811ed86405649544a59699ea24103f9cb06ece4d2ff8ffd61a4",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21347880190300,
+      "stop_ns": 21347983183900
+    },
+    {
+      "uid": "T04-A3",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 40640,
+      "pcm_sha256": "48ae17e25ee7a5a79e922a9ea2d00513fa2272f1b7e1528d38cd83f04329db0d",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21347989893800,
+      "stop_ns": 21348096976800
+    },
+    {
+      "uid": "T04-B1",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 47040,
+      "pcm_sha256": "9ef7d78307abca4adc1c864b8fe15dfd2e8bdafc4f23cb2505efe0c4d5e256be",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21348104345600,
+      "stop_ns": 21348204785700
+    },
+    {
+      "uid": "T04-B2",
+      "base": "P3",
+      "sample_start": 18560,
+      "sample_stop": 52160,
+      "pcm_sha256": "0c01b29e7a9c50a7581fade80dd9884c937b156d6feb299f48e6b4723c85dd1c",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21348208925500,
+      "stop_ns": 21348325892500
+    },
+    {
+      "uid": "T04-B3",
+      "base": "P3",
+      "sample_start": 17280,
+      "sample_stop": 43840,
+      "pcm_sha256": "bdc7d2f8141f539ca69ccac27a1d9f07aafc788c67b540aee4ef1eebb6df15f2",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21348332760100,
+      "stop_ns": 21348441004000
+    },
+    {
+      "uid": "T04-A1",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 48000,
+      "pcm_sha256": "2ee2d8d02b7ad7a2801155e93c20251df4d55fe401a0580ef59225cda2ad4e04",
+      "decoder": "attention",
+      "start_ns": 21349838550500,
+      "stop_ns": 21349913591300
+    },
+    {
+      "uid": "T04-A2",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 41920,
+      "pcm_sha256": "32cf354058904811ed86405649544a59699ea24103f9cb06ece4d2ff8ffd61a4",
+      "decoder": "attention",
+      "start_ns": 21349920732900,
+      "stop_ns": 21349978244000
+    },
+    {
+      "uid": "T04-A3",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 40640,
+      "pcm_sha256": "48ae17e25ee7a5a79e922a9ea2d00513fa2272f1b7e1528d38cd83f04329db0d",
+      "decoder": "attention",
+      "start_ns": 21349985258500,
+      "stop_ns": 21350030742900
+    },
+    {
+      "uid": "T04-B1",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 47040,
+      "pcm_sha256": "9ef7d78307abca4adc1c864b8fe15dfd2e8bdafc4f23cb2505efe0c4d5e256be",
+      "decoder": "attention",
+      "start_ns": 21350035094200,
+      "stop_ns": 21350125838500
+    },
+    {
+      "uid": "T04-B2",
+      "base": "P0",
+      "sample_start": 18560,
+      "sample_stop": 52160,
+      "pcm_sha256": "0c01b29e7a9c50a7581fade80dd9884c937b156d6feb299f48e6b4723c85dd1c",
+      "decoder": "attention",
+      "start_ns": 21350132740400,
+      "stop_ns": 21350222798200
+    },
+    {
+      "uid": "T04-B3",
+      "base": "P0",
+      "sample_start": 17280,
+      "sample_stop": 43840,
+      "pcm_sha256": "bdc7d2f8141f539ca69ccac27a1d9f07aafc788c67b540aee4ef1eebb6df15f2",
+      "decoder": "attention",
+      "start_ns": 21350229512400,
+      "stop_ns": 21350300595300
+    },
+    {
+      "uid": "T05-A1",
+      "base": "P0",
+      "sample_start": 16000,
+      "sample_stop": 43200,
+      "pcm_sha256": "ef61904bf64d4e40c01157a368251f70f355237f2680ff6316026570b0ef324d",
+      "decoder": "attention",
+      "start_ns": 21351406370700,
+      "stop_ns": 21351442543200
+    },
+    {
+      "uid": "T05-A2",
+      "base": "P0",
+      "sample_start": 14720,
+      "sample_stop": 38720,
+      "pcm_sha256": "7f2faf2854013e4e6ec8d6028e46aad9c749b8e1deccd286b286ede09916b495",
+      "decoder": "attention",
+      "start_ns": 21351446321500,
+      "stop_ns": 21351474313700
+    },
+    {
+      "uid": "T05-A3",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 39040,
+      "pcm_sha256": "46363d981c30b55957d3cfc96cb36ae3ae5f0de0618dd4c30d16676f97eb1e65",
+      "decoder": "attention",
+      "start_ns": 21351478493900,
+      "stop_ns": 21351506766200
+    },
+    {
+      "uid": "T05-B1",
+      "base": "P0",
+      "sample_start": 17280,
+      "sample_stop": 44160,
+      "pcm_sha256": "ae3d89eca4e3bf418647dfc65808710fe21a3f1404e53ba26e03751466aeaa5c",
+      "decoder": "attention",
+      "start_ns": 21351511181000,
+      "stop_ns": 21351551416600
+    },
+    {
+      "uid": "T05-B2",
+      "base": "P0",
+      "sample_start": 16640,
+      "sample_stop": 51840,
+      "pcm_sha256": "7bf0033d51a22022daabfc619989b75d9239535b4da8e2780b25b6196ab7d664",
+      "decoder": "attention",
+      "start_ns": 21351555628900,
+      "stop_ns": 21351599379400
+    },
+    {
+      "uid": "T05-B3",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 42560,
+      "pcm_sha256": "70cbde9fa4390287f88565331abb30efe58cbab1c0c45d92fbc7cad086a13b12",
+      "decoder": "attention",
+      "start_ns": 21351602792500,
+      "stop_ns": 21351633274200
+    },
+    {
+      "uid": "T05-A1",
+      "base": "P3",
+      "sample_start": 16000,
+      "sample_stop": 43200,
+      "pcm_sha256": "ef61904bf64d4e40c01157a368251f70f355237f2680ff6316026570b0ef324d",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21353655414800,
+      "stop_ns": 21353706486100
+    },
+    {
+      "uid": "T05-A2",
+      "base": "P3",
+      "sample_start": 14720,
+      "sample_stop": 38720,
+      "pcm_sha256": "7f2faf2854013e4e6ec8d6028e46aad9c749b8e1deccd286b286ede09916b495",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21353710505800,
+      "stop_ns": 21353757992700
+    },
+    {
+      "uid": "T05-A3",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 39040,
+      "pcm_sha256": "46363d981c30b55957d3cfc96cb36ae3ae5f0de0618dd4c30d16676f97eb1e65",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21353761607400,
+      "stop_ns": 21353809641700
+    },
+    {
+      "uid": "T05-B1",
+      "base": "P3",
+      "sample_start": 17280,
+      "sample_stop": 44160,
+      "pcm_sha256": "ae3d89eca4e3bf418647dfc65808710fe21a3f1404e53ba26e03751466aeaa5c",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21353813588500,
+      "stop_ns": 21353866533200
+    },
+    {
+      "uid": "T05-B2",
+      "base": "P3",
+      "sample_start": 16640,
+      "sample_stop": 51840,
+      "pcm_sha256": "7bf0033d51a22022daabfc619989b75d9239535b4da8e2780b25b6196ab7d664",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21353870242500,
+      "stop_ns": 21353931251100
+    },
+    {
+      "uid": "T05-B3",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 42560,
+      "pcm_sha256": "70cbde9fa4390287f88565331abb30efe58cbab1c0c45d92fbc7cad086a13b12",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21353935407700,
+      "stop_ns": 21353982444700
+    },
+    {
+      "uid": "T06-A1",
+      "base": "P3",
+      "sample_start": 16640,
+      "sample_stop": 49280,
+      "pcm_sha256": "b80681fd197d4e0d550d808e27dad684bb9f38970ab80e9e2af77447b8e36d8b",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21359576493700,
+      "stop_ns": 21359701037200
+    },
+    {
+      "uid": "T06-A2",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 39680,
+      "pcm_sha256": "471d1e534fef912b5a73d785845215f79fb2502f8cc290ac2c2b9d5497ad93c4",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21359709951400,
+      "stop_ns": 21359810774300
+    },
+    {
+      "uid": "T06-A3",
+      "base": "P3",
+      "sample_start": 15360,
+      "sample_stop": 37760,
+      "pcm_sha256": "5d2b64fee93c0a3c441a4d4509cdaaf72b24647ff5c8e86c5e299893a2907462",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21359817472100,
+      "stop_ns": 21359922651300
+    },
+    {
+      "uid": "T06-B1",
+      "base": "P3",
+      "sample_start": 16640,
+      "sample_stop": 49600,
+      "pcm_sha256": "c11ba85a7dc872ff26320017bbdb1374e50865c5ce2706553ed6696dc86976b6",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21359929797500,
+      "stop_ns": 21360051639800
+    },
+    {
+      "uid": "T06-B2",
+      "base": "P3",
+      "sample_start": 16000,
+      "sample_stop": 49920,
+      "pcm_sha256": "a307ea2c1707f7152d64f7d11972d9ccee47142bbad06eb55602aa78e4d7046e",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21360059054700,
+      "stop_ns": 21360182653300
+    },
+    {
+      "uid": "T06-B3",
+      "base": "P3",
+      "sample_start": 16000,
+      "sample_stop": 40960,
+      "pcm_sha256": "61860889af4f2e2f0f6c47b0e0fa1ceb770fa8fb7b306ecd611b2225d5be403a",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21360190256900,
+      "stop_ns": 21360304514400
+    },
+    {
+      "uid": "T06-A1",
+      "base": "P0",
+      "sample_start": 16640,
+      "sample_stop": 49280,
+      "pcm_sha256": "b80681fd197d4e0d550d808e27dad684bb9f38970ab80e9e2af77447b8e36d8b",
+      "decoder": "attention",
+      "start_ns": 21361787680500,
+      "stop_ns": 21361867562500
+    },
+    {
+      "uid": "T06-A2",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 39680,
+      "pcm_sha256": "471d1e534fef912b5a73d785845215f79fb2502f8cc290ac2c2b9d5497ad93c4",
+      "decoder": "attention",
+      "start_ns": 21361874318400,
+      "stop_ns": 21361931279100
+    },
+    {
+      "uid": "T06-A3",
+      "base": "P0",
+      "sample_start": 15360,
+      "sample_stop": 37760,
+      "pcm_sha256": "5d2b64fee93c0a3c441a4d4509cdaaf72b24647ff5c8e86c5e299893a2907462",
+      "decoder": "attention",
+      "start_ns": 21361938132900,
+      "stop_ns": 21361990210300
+    },
+    {
+      "uid": "T06-B1",
+      "base": "P0",
+      "sample_start": 16640,
+      "sample_stop": 49600,
+      "pcm_sha256": "c11ba85a7dc872ff26320017bbdb1374e50865c5ce2706553ed6696dc86976b6",
+      "decoder": "attention",
+      "start_ns": 21361997510900,
+      "stop_ns": 21362083344400
+    },
+    {
+      "uid": "T06-B2",
+      "base": "P0",
+      "sample_start": 16000,
+      "sample_stop": 49920,
+      "pcm_sha256": "a307ea2c1707f7152d64f7d11972d9ccee47142bbad06eb55602aa78e4d7046e",
+      "decoder": "attention",
+      "start_ns": 21362089884000,
+      "stop_ns": 21362192860500
+    },
+    {
+      "uid": "T06-B3",
+      "base": "P0",
+      "sample_start": 16000,
+      "sample_stop": 40960,
+      "pcm_sha256": "61860889af4f2e2f0f6c47b0e0fa1ceb770fa8fb7b306ecd611b2225d5be403a",
+      "decoder": "attention",
+      "start_ns": 21362199993400,
+      "stop_ns": 21362269413600
+    },
+    {
+      "uid": "T07-A1",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 48640,
+      "pcm_sha256": "19b6ac08413f7d619d4e308f32b826be4330f40790dce309bf7c6bf8fc92618f",
+      "decoder": "attention",
+      "start_ns": 21363517787200,
+      "stop_ns": 21363599827800
+    },
+    {
+      "uid": "T07-A2",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 39040,
+      "pcm_sha256": "63a41ce02bf7bd8e568cfa052b01569d4e8ee18fcd6924bd411a33d8cde70d2c",
+      "decoder": "attention",
+      "start_ns": 21363605716700,
+      "stop_ns": 21363661907600
+    },
+    {
+      "uid": "T07-A3",
+      "base": "P0",
+      "sample_start": 15360,
+      "sample_stop": 41280,
+      "pcm_sha256": "d2c6d639837f6c1d3d78e2cdf303b32c1b5ad55fb3b50424f111b040899b9d66",
+      "decoder": "attention",
+      "start_ns": 21363669048700,
+      "stop_ns": 21363740139000
+    },
+    {
+      "uid": "T07-B1",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 48640,
+      "pcm_sha256": "ab276e878fade0933f24868fa361685665763194750151472f610f4f4e14b4e8",
+      "decoder": "attention",
+      "start_ns": 21363746968700,
+      "stop_ns": 21363831870700
+    },
+    {
+      "uid": "T07-B2",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 50880,
+      "pcm_sha256": "a20440e74ef5cfb9c26f29cb838e04552bed1d99119e20f225f6ded1b1cef4a8",
+      "decoder": "attention",
+      "start_ns": 21363839320500,
+      "stop_ns": 21363936418200
+    },
+    {
+      "uid": "T07-B3",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 46400,
+      "pcm_sha256": "070d0700bb729e7cb9f2c7702d7c82231f53b18d8568f02c1d3c8618a718d3da",
+      "decoder": "attention",
+      "start_ns": 21363943144600,
+      "stop_ns": 21364018422200
+    },
+    {
+      "uid": "T07-A1",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 48640,
+      "pcm_sha256": "19b6ac08413f7d619d4e308f32b826be4330f40790dce309bf7c6bf8fc92618f",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21368371714800,
+      "stop_ns": 21368441005000
+    },
+    {
+      "uid": "T07-A2",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 39040,
+      "pcm_sha256": "63a41ce02bf7bd8e568cfa052b01569d4e8ee18fcd6924bd411a33d8cde70d2c",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21368445203100,
+      "stop_ns": 21368494925400
+    },
+    {
+      "uid": "T07-A3",
+      "base": "P3",
+      "sample_start": 15360,
+      "sample_stop": 41280,
+      "pcm_sha256": "d2c6d639837f6c1d3d78e2cdf303b32c1b5ad55fb3b50424f111b040899b9d66",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21368499719200,
+      "stop_ns": 21368556531900
+    },
+    {
+      "uid": "T07-B1",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 48640,
+      "pcm_sha256": "ab276e878fade0933f24868fa361685665763194750151472f610f4f4e14b4e8",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21368561223900,
+      "stop_ns": 21368625206000
+    },
+    {
+      "uid": "T07-B2",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 50880,
+      "pcm_sha256": "a20440e74ef5cfb9c26f29cb838e04552bed1d99119e20f225f6ded1b1cef4a8",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21368630065600,
+      "stop_ns": 21368697715400
+    },
+    {
+      "uid": "T07-B3",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 46400,
+      "pcm_sha256": "070d0700bb729e7cb9f2c7702d7c82231f53b18d8568f02c1d3c8618a718d3da",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21368702152700,
+      "stop_ns": 21368765383500
+    },
+    {
+      "uid": "T08-A1",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 45120,
+      "pcm_sha256": "d1fa1a0863be0818d1cac01fd6af1d5fd5aa1884225e81e62d0f20ceffd3851d",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21371617874900,
+      "stop_ns": 21371682926500
+    },
+    {
+      "uid": "T08-A2",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 38400,
+      "pcm_sha256": "f4e7994258739875dfd120ca33e3060ad882f9afe4ab4db8096b44c448f22560",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21371687312500,
+      "stop_ns": 21371742936600
+    },
+    {
+      "uid": "T08-A3",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 40320,
+      "pcm_sha256": "c9a875b0042fc39b756cfce89019e6f1a10209e1babaf4ab25f623ba35c88c6a",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21371747208700,
+      "stop_ns": 21371817398700
+    },
+    {
+      "uid": "T08-B1",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 46400,
+      "pcm_sha256": "e35a105fd613419d002cb32d6fc1986d10d0368873dcaea49e16a9922c7f0d79",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21371824658600,
+      "stop_ns": 21371949902100
+    },
+    {
+      "uid": "T08-B2",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 47040,
+      "pcm_sha256": "2007e8a58a2ed931cb751f04164b0c7dc42f1fceed51e3ddda10b1f060871fee",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21371956176000,
+      "stop_ns": 21372075489300
+    },
+    {
+      "uid": "T08-B3",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 41920,
+      "pcm_sha256": "5f84eaaa9a7968c01ca2085cd2e7d8ec321e0eb498a5cea51a0e3b282e29139e",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21372082876000,
+      "stop_ns": 21372202054900
+    },
+    {
+      "uid": "T08-A1",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 45120,
+      "pcm_sha256": "d1fa1a0863be0818d1cac01fd6af1d5fd5aa1884225e81e62d0f20ceffd3851d",
+      "decoder": "attention",
+      "start_ns": 21373486954800,
+      "stop_ns": 21373548525000
+    },
+    {
+      "uid": "T08-A2",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 38400,
+      "pcm_sha256": "f4e7994258739875dfd120ca33e3060ad882f9afe4ab4db8096b44c448f22560",
+      "decoder": "attention",
+      "start_ns": 21373553853800,
+      "stop_ns": 21373600056900
+    },
+    {
+      "uid": "T08-A3",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 40320,
+      "pcm_sha256": "c9a875b0042fc39b756cfce89019e6f1a10209e1babaf4ab25f623ba35c88c6a",
+      "decoder": "attention",
+      "start_ns": 21373605230700,
+      "stop_ns": 21373653866500
+    },
+    {
+      "uid": "T08-B1",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 46400,
+      "pcm_sha256": "e35a105fd613419d002cb32d6fc1986d10d0368873dcaea49e16a9922c7f0d79",
+      "decoder": "attention",
+      "start_ns": 21373659217700,
+      "stop_ns": 21373730763500
+    },
+    {
+      "uid": "T08-B2",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 47040,
+      "pcm_sha256": "2007e8a58a2ed931cb751f04164b0c7dc42f1fceed51e3ddda10b1f060871fee",
+      "decoder": "attention",
+      "start_ns": 21373736242000,
+      "stop_ns": 21373808552800
+    },
+    {
+      "uid": "T08-B3",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 41920,
+      "pcm_sha256": "5f84eaaa9a7968c01ca2085cd2e7d8ec321e0eb498a5cea51a0e3b282e29139e",
+      "decoder": "attention",
+      "start_ns": 21373813871800,
+      "stop_ns": 21373870650700
+    },
+    {
+      "uid": "T09-A1",
+      "base": "P0",
+      "sample_start": 12800,
+      "sample_stop": 38400,
+      "pcm_sha256": "275c78ce5899a9fa83576535ef666407079f99a17385fbaa653583b3257d1438",
+      "decoder": "attention",
+      "start_ns": 21374959023500,
+      "stop_ns": 21375026078500
+    },
+    {
+      "uid": "T09-A2",
+      "base": "P0",
+      "sample_start": 18560,
+      "sample_stop": 46400,
+      "pcm_sha256": "252ea263d5b28140a615312d14c0444de8adddba393d3a8044dc4942656d6954",
+      "decoder": "attention",
+      "start_ns": 21375033971100,
+      "stop_ns": 21375092501800
+    },
+    {
+      "uid": "T09-A3",
+      "base": "P0",
+      "sample_start": 18880,
+      "sample_stop": 56000,
+      "pcm_sha256": "f202a6217d65c1d7ffce860c428f7db46294e05621ac204eae5e4d5fbf166fe9",
+      "decoder": "attention",
+      "start_ns": 21375100112100,
+      "stop_ns": 21375172526400
+    },
+    {
+      "uid": "T09-B1",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 50560,
+      "pcm_sha256": "ac406b581fecc467bb98b2d30295d11e671694d3b767955da8b8762c258fdd8a",
+      "decoder": "attention",
+      "start_ns": 21375179754300,
+      "stop_ns": 21375267671500
+    },
+    {
+      "uid": "T09-B2",
+      "base": "P0",
+      "sample_start": 16960,
+      "sample_stop": 53440,
+      "pcm_sha256": "ea5405bee354bea271119d8254554b9386a83d8121099d8b977175c96154f0f6",
+      "decoder": "attention",
+      "start_ns": 21375274039700,
+      "stop_ns": 21375374972200
+    },
+    {
+      "uid": "T09-B3",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 62720,
+      "pcm_sha256": "af57d27f9511c7d64876663cdcf81946962287aa9e7ea12fe6afc6338234b8d5",
+      "decoder": "attention",
+      "start_ns": 21375382418600,
+      "stop_ns": 21375470044500
+    },
+    {
+      "uid": "T09-A1",
+      "base": "P3",
+      "sample_start": 12800,
+      "sample_stop": 38400,
+      "pcm_sha256": "275c78ce5899a9fa83576535ef666407079f99a17385fbaa653583b3257d1438",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21380545022000,
+      "stop_ns": 21380646592500
+    },
+    {
+      "uid": "T09-A2",
+      "base": "P3",
+      "sample_start": 18560,
+      "sample_stop": 46400,
+      "pcm_sha256": "252ea263d5b28140a615312d14c0444de8adddba393d3a8044dc4942656d6954",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21380653104100,
+      "stop_ns": 21380747369700
+    },
+    {
+      "uid": "T09-A3",
+      "base": "P3",
+      "sample_start": 18880,
+      "sample_stop": 56000,
+      "pcm_sha256": "f202a6217d65c1d7ffce860c428f7db46294e05621ac204eae5e4d5fbf166fe9",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21380754774700,
+      "stop_ns": 21380871117100
+    },
+    {
+      "uid": "T09-B1",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 50560,
+      "pcm_sha256": "ac406b581fecc467bb98b2d30295d11e671694d3b767955da8b8762c258fdd8a",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21380878706200,
+      "stop_ns": 21380988088800
+    },
+    {
+      "uid": "T09-B2",
+      "base": "P3",
+      "sample_start": 16960,
+      "sample_stop": 53440,
+      "pcm_sha256": "ea5405bee354bea271119d8254554b9386a83d8121099d8b977175c96154f0f6",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21380995714000,
+      "stop_ns": 21381111351700
+    },
+    {
+      "uid": "T09-B3",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 62720,
+      "pcm_sha256": "af57d27f9511c7d64876663cdcf81946962287aa9e7ea12fe6afc6338234b8d5",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21381118357800,
+      "stop_ns": 21381247325900
+    },
+    {
+      "uid": "T10-A1",
+      "base": "P3",
+      "sample_start": 16320,
+      "sample_stop": 45440,
+      "pcm_sha256": "899602f1ffae04040cb5cc08fdc40c3a039543a2b9ff2f6cbb5329c166d253ee",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21386330369700,
+      "stop_ns": 21386433677800
+    },
+    {
+      "uid": "T10-A2",
+      "base": "P3",
+      "sample_start": 16960,
+      "sample_stop": 43520,
+      "pcm_sha256": "946997884e8d5058a7b0cb5177ad39ecf9146654ac66bba3fd6257e26977e2ed",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21386440659900,
+      "stop_ns": 21386545538400
+    },
+    {
+      "uid": "T10-A3",
+      "base": "P3",
+      "sample_start": 16640,
+      "sample_stop": 38720,
+      "pcm_sha256": "6ab6d19be1e85e82584e9148e3afe50a4936e393a705ae39d999077a6ad68451",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21386552429300,
+      "stop_ns": 21386640588300
+    },
+    {
+      "uid": "T10-B1",
+      "base": "P3",
+      "sample_start": 16640,
+      "sample_stop": 47360,
+      "pcm_sha256": "88e7f67f878584fb938e0c41d63da9d7f3320db1932c115040d717552d67518f",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21386647623000,
+      "stop_ns": 21386753060000
+    },
+    {
+      "uid": "T10-B2",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 52800,
+      "pcm_sha256": "3cdef1bafb244ead3e92a9df3f9b3798fdc043778b4bb3c9e286db179ba69d82",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21386759707900,
+      "stop_ns": 21386868715400
+    },
+    {
+      "uid": "T10-B3",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 46720,
+      "pcm_sha256": "c86776d8ec9f5f63c7f8ec37b13eb1ce944ddff1d73e5591667a5bc6db85b3b6",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21386875935100,
+      "stop_ns": 21386971340700
+    },
+    {
+      "uid": "T10-A1",
+      "base": "P0",
+      "sample_start": 16320,
+      "sample_stop": 45440,
+      "pcm_sha256": "899602f1ffae04040cb5cc08fdc40c3a039543a2b9ff2f6cbb5329c166d253ee",
+      "decoder": "attention",
+      "start_ns": 21388288621600,
+      "stop_ns": 21388356456700
+    },
+    {
+      "uid": "T10-A2",
+      "base": "P0",
+      "sample_start": 16960,
+      "sample_stop": 43520,
+      "pcm_sha256": "946997884e8d5058a7b0cb5177ad39ecf9146654ac66bba3fd6257e26977e2ed",
+      "decoder": "attention",
+      "start_ns": 21388362660400,
+      "stop_ns": 21388417384200
+    },
+    {
+      "uid": "T10-A3",
+      "base": "P0",
+      "sample_start": 16640,
+      "sample_stop": 38720,
+      "pcm_sha256": "6ab6d19be1e85e82584e9148e3afe50a4936e393a705ae39d999077a6ad68451",
+      "decoder": "attention",
+      "start_ns": 21388423752400,
+      "stop_ns": 21388476160600
+    },
+    {
+      "uid": "T10-B1",
+      "base": "P0",
+      "sample_start": 16640,
+      "sample_stop": 47360,
+      "pcm_sha256": "88e7f67f878584fb938e0c41d63da9d7f3320db1932c115040d717552d67518f",
+      "decoder": "attention",
+      "start_ns": 21388483004400,
+      "stop_ns": 21388570723200
+    },
+    {
+      "uid": "T10-B2",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 52800,
+      "pcm_sha256": "3cdef1bafb244ead3e92a9df3f9b3798fdc043778b4bb3c9e286db179ba69d82",
+      "decoder": "attention",
+      "start_ns": 21388577895900,
+      "stop_ns": 21388678595900
+    },
+    {
+      "uid": "T10-B3",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 46720,
+      "pcm_sha256": "c86776d8ec9f5f63c7f8ec37b13eb1ce944ddff1d73e5591667a5bc6db85b3b6",
+      "decoder": "attention",
+      "start_ns": 21388686201600,
+      "stop_ns": 21388754386700
+    },
+    {
+      "uid": "T11-A1",
+      "base": "P0",
+      "sample_start": 15040,
+      "sample_stop": 48960,
+      "pcm_sha256": "3887054a79e36b08a63019d27e1b2de57a99835066e1890b5e49ee9e95da96c2",
+      "decoder": "attention",
+      "start_ns": 21389870783900,
+      "stop_ns": 21389946511100
+    },
+    {
+      "uid": "T11-A2",
+      "base": "P0",
+      "sample_start": 15680,
+      "sample_stop": 42560,
+      "pcm_sha256": "54d6d5fc529f6d1f24182b068119fbe86e90dc2a0a810d1d0709548e933632da",
+      "decoder": "attention",
+      "start_ns": 21389953593100,
+      "stop_ns": 21390011774300
+    },
+    {
+      "uid": "T11-A3",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 42240,
+      "pcm_sha256": "6769bc232dd499ae55cf20726058c27248070f4001866203f77851d7abedcb42",
+      "decoder": "attention",
+      "start_ns": 21390018281100,
+      "stop_ns": 21390064895500
+    },
+    {
+      "uid": "T11-B1",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 49280,
+      "pcm_sha256": "cee07623dd66f184449f51bcea6970f2b04a4e0e1caac884677c7c4039f407a8",
+      "decoder": "attention",
+      "start_ns": 21390071518400,
+      "stop_ns": 21390159881000
+    },
+    {
+      "uid": "T11-B2",
+      "base": "P0",
+      "sample_start": 18880,
+      "sample_stop": 54400,
+      "pcm_sha256": "67a5bca67ed228dce876f42dfc80d82cb453147a68ef6f9bfa2325c1739bf8a4",
+      "decoder": "attention",
+      "start_ns": 21390167562100,
+      "stop_ns": 21390265754800
+    },
+    {
+      "uid": "T11-B3",
+      "base": "P0",
+      "sample_start": 16000,
+      "sample_stop": 41280,
+      "pcm_sha256": "6d1425d9560c0b20476ebeececfba84fb098ea22f16bf90d8383316742c7d8f5",
+      "decoder": "attention",
+      "start_ns": 21390273019700,
+      "stop_ns": 21390337479500
+    },
+    {
+      "uid": "T11-A1",
+      "base": "P3",
+      "sample_start": 15040,
+      "sample_stop": 48960,
+      "pcm_sha256": "3887054a79e36b08a63019d27e1b2de57a99835066e1890b5e49ee9e95da96c2",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21395355338900,
+      "stop_ns": 21395464490400
+    },
+    {
+      "uid": "T11-A2",
+      "base": "P3",
+      "sample_start": 15680,
+      "sample_stop": 42560,
+      "pcm_sha256": "54d6d5fc529f6d1f24182b068119fbe86e90dc2a0a810d1d0709548e933632da",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21395471326300,
+      "stop_ns": 21395575140600
+    },
+    {
+      "uid": "T11-A3",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 42240,
+      "pcm_sha256": "6769bc232dd499ae55cf20726058c27248070f4001866203f77851d7abedcb42",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21395582526200,
+      "stop_ns": 21395686606800
+    },
+    {
+      "uid": "T11-B1",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 49280,
+      "pcm_sha256": "cee07623dd66f184449f51bcea6970f2b04a4e0e1caac884677c7c4039f407a8",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21395693188200,
+      "stop_ns": 21395794398000
+    },
+    {
+      "uid": "T11-B2",
+      "base": "P3",
+      "sample_start": 18880,
+      "sample_stop": 54400,
+      "pcm_sha256": "67a5bca67ed228dce876f42dfc80d82cb453147a68ef6f9bfa2325c1739bf8a4",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21395801801200,
+      "stop_ns": 21395916763700
+    },
+    {
+      "uid": "T11-B3",
+      "base": "P3",
+      "sample_start": 16000,
+      "sample_stop": 41280,
+      "pcm_sha256": "6d1425d9560c0b20476ebeececfba84fb098ea22f16bf90d8383316742c7d8f5",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21395922646200,
+      "stop_ns": 21396020492600
+    },
+    {
+      "uid": "T12-A1",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 47360,
+      "pcm_sha256": "52af12abcbcc0d579719af9bb98fdc66d9565173749332f6707fa023f82bf464",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21400413355100,
+      "stop_ns": 21400472186100
+    },
+    {
+      "uid": "T12-A2",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 41600,
+      "pcm_sha256": "9f5a2d35d4b2e512e725e3198c85d89775010bd6ffd853b86e4f8c8971e7c935",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21400476071600,
+      "stop_ns": 21400530334200
+    },
+    {
+      "uid": "T12-A3",
+      "base": "P3",
+      "sample_start": 17600,
+      "sample_stop": 36480,
+      "pcm_sha256": "74ffc29f2660117b2c31c255893eed3c194f4395c1cc2cde215eb30f02a3f15b",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21400534503100,
+      "stop_ns": 21400580413000
+    },
+    {
+      "uid": "T12-B1",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 47040,
+      "pcm_sha256": "bd8107ffe89e401bb68d640c06f0a488e52f936eb37bec02b5f9cf8feeb176c6",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21400584915300,
+      "stop_ns": 21400647056800
+    },
+    {
+      "uid": "T12-B2",
+      "base": "P3",
+      "sample_start": 17920,
+      "sample_stop": 57280,
+      "pcm_sha256": "e343b9b5779abacef3779af0b69449e16e5efbe55033bf0af851c0176cbedcaf",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21400651479100,
+      "stop_ns": 21400734217400
+    },
+    {
+      "uid": "T12-B3",
+      "base": "P3",
+      "sample_start": 18240,
+      "sample_stop": 43520,
+      "pcm_sha256": "fa9a858cc1dac4f667c4218f0a9a6890320df45419185a9b7e71a46e2a6fd66f",
+      "decoder": "sensevoice_int8",
+      "start_ns": 21400739356600,
+      "stop_ns": 21400798507700
+    },
+    {
+      "uid": "T12-A1",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 47360,
+      "pcm_sha256": "52af12abcbcc0d579719af9bb98fdc66d9565173749332f6707fa023f82bf464",
+      "decoder": "attention",
+      "start_ns": 21401458006100,
+      "stop_ns": 21401494982300
+    },
+    {
+      "uid": "T12-A2",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 41600,
+      "pcm_sha256": "9f5a2d35d4b2e512e725e3198c85d89775010bd6ffd853b86e4f8c8971e7c935",
+      "decoder": "attention",
+      "start_ns": 21401499479300,
+      "stop_ns": 21401524429300
+    },
+    {
+      "uid": "T12-A3",
+      "base": "P0",
+      "sample_start": 17600,
+      "sample_stop": 36480,
+      "pcm_sha256": "74ffc29f2660117b2c31c255893eed3c194f4395c1cc2cde215eb30f02a3f15b",
+      "decoder": "attention",
+      "start_ns": 21401528867800,
+      "stop_ns": 21401550716500
+    },
+    {
+      "uid": "T12-B1",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 47040,
+      "pcm_sha256": "bd8107ffe89e401bb68d640c06f0a488e52f936eb37bec02b5f9cf8feeb176c6",
+      "decoder": "attention",
+      "start_ns": 21401554554400,
+      "stop_ns": 21401593018900
+    },
+    {
+      "uid": "T12-B2",
+      "base": "P0",
+      "sample_start": 17920,
+      "sample_stop": 57280,
+      "pcm_sha256": "e343b9b5779abacef3779af0b69449e16e5efbe55033bf0af851c0176cbedcaf",
+      "decoder": "attention",
+      "start_ns": 21401596411700,
+      "stop_ns": 21401641729100
+    },
+    {
+      "uid": "T12-B3",
+      "base": "P0",
+      "sample_start": 18240,
+      "sample_stop": 43520,
+      "pcm_sha256": "fa9a858cc1dac4f667c4218f0a9a6890320df45419185a9b7e71a46e2a6fd66f",
+      "decoder": "attention",
+      "start_ns": 21401645710500,
+      "stop_ns": 21401674101600
+    }
+  ]
+}

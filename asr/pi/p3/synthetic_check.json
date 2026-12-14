@@ -1,0 +1,259 @@
+{
+  "version": "MT-B-1214-R2 public replay / desktop",
+  "platform": "Windows CPU synthetic files only",
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "ort": "1.21.0",
+  "sherpa": "1.12.40",
+  "runs": [
+    {
+      "route": "P0",
+      "fixture": "create",
+      "iteration": 0,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake",
+          "text": "小图小图",
+          "reason": "matched",
+          "cut_sha": "7188ee364e1901500a53c7e10f64a99f1dd45c7033efc2eebf43737c63d9d724"
+        },
+        {
+          "event": "turn",
+          "status": "ok",
+          "text": "创建出门清单",
+          "reason": "trailing_silence",
+          "d_status": "ok",
+          "deliver_to_d": true,
+          "start_sample": 63040,
+          "end_sample": 96640,
+          "cut_sha": "92e881732161c0c73ccb763dd363f95999a0854fe69dd1b1f4c8ce74027a4387"
+        }
+      ]
+    },
+    {
+      "route": "P0",
+      "fixture": "call-silence",
+      "iteration": 1,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake",
+          "text": "小图小图",
+          "reason": "matched",
+          "cut_sha": "116f873229b56fae109c8c256e3efe0970d9a4d7f13f2c56397e447c69c60124"
+        },
+        {
+          "event": "turn",
+          "status": "empty",
+          "text": "",
+          "reason": "no_speech_within_listen_wait",
+          "d_status": "empty",
+          "deliver_to_d": false,
+          "start_sample": 32320,
+          "end_sample": 112320,
+          "cut_sha": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        }
+      ]
+    },
+    {
+      "route": "P0",
+      "fixture": "mention-no",
+      "iteration": 2,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake_reject",
+          "text": "不用小图小图",
+          "reason": "text_mismatch",
+          "cut_sha": "ba998a170568c1f8d810c8df82820433cc7b4ade577cef6e7df94997bd4ad378"
+        },
+        {
+          "event": "no_wake",
+          "status": "no_wake"
+        }
+      ]
+    },
+    {
+      "route": "P0",
+      "fixture": "mention-say",
+      "iteration": 3,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake_reject",
+          "text": "请说小图小图",
+          "reason": "text_mismatch",
+          "cut_sha": "58c303a2f6e38e381ad7d3517ed7ebe36b42ad506267aa91e745049ff9b77585"
+        },
+        {
+          "event": "no_wake",
+          "status": "no_wake"
+        }
+      ]
+    },
+    {
+      "route": "P0",
+      "fixture": "create",
+      "iteration": 4,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake",
+          "text": "小图小图",
+          "reason": "matched",
+          "cut_sha": "7188ee364e1901500a53c7e10f64a99f1dd45c7033efc2eebf43737c63d9d724"
+        },
+        {
+          "event": "turn",
+          "status": "ok",
+          "text": "创建出门清单",
+          "reason": "trailing_silence",
+          "d_status": "ok",
+          "deliver_to_d": true,
+          "start_sample": 63040,
+          "end_sample": 96640,
+          "cut_sha": "92e881732161c0c73ccb763dd363f95999a0854fe69dd1b1f4c8ce74027a4387"
+        }
+      ]
+    },
+    {
+      "route": "P3",
+      "fixture": "create",
+      "iteration": 0,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake",
+          "text": "小图小图",
+          "reason": "matched",
+          "cut_sha": "7188ee364e1901500a53c7e10f64a99f1dd45c7033efc2eebf43737c63d9d724"
+        },
+        {
+          "event": "turn",
+          "status": "ok",
+          "text": "创建出门清单",
+          "reason": "trailing_silence",
+          "d_status": "ok",
+          "deliver_to_d": true,
+          "start_sample": 63040,
+          "end_sample": 96640,
+          "cut_sha": "92e881732161c0c73ccb763dd363f95999a0854fe69dd1b1f4c8ce74027a4387"
+        }
+      ]
+    },
+    {
+      "route": "P3",
+      "fixture": "call-silence",
+      "iteration": 1,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake",
+          "text": "小图小图",
+          "reason": "matched",
+          "cut_sha": "116f873229b56fae109c8c256e3efe0970d9a4d7f13f2c56397e447c69c60124"
+        },
+        {
+          "event": "turn",
+          "status": "empty",
+          "text": "",
+          "reason": "no_speech_within_listen_wait",
+          "d_status": "empty",
+          "deliver_to_d": false,
+          "start_sample": 32320,
+          "end_sample": 112320,
+          "cut_sha": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8"
+        }
+      ]
+    },
+    {
+      "route": "P3",
+      "fixture": "mention-no",
+      "iteration": 2,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake_reject",
+          "text": "不用小图小图",
+          "reason": "text_mismatch",
+          "cut_sha": "ba998a170568c1f8d810c8df82820433cc7b4ade577cef6e7df94997bd4ad378"
+        },
+        {
+          "event": "no_wake",
+          "status": "no_wake"
+        }
+      ]
+    },
+    {
+      "route": "P3",
+      "fixture": "mention-say",
+      "iteration": 3,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake_reject",
+          "text": "请说小图小图",
+          "reason": "text_mismatch",
+          "cut_sha": "58c303a2f6e38e381ad7d3517ed7ebe36b42ad506267aa91e745049ff9b77585"
+        },
+        {
+          "event": "no_wake",
+          "status": "no_wake"
+        }
+      ]
+    },
+    {
+      "route": "P3",
+      "fixture": "create",
+      "iteration": 4,
+      "events": [
+        {
+          "event": "calibration"
+        },
+        {
+          "event": "wake",
+          "text": "小图小图",
+          "reason": "matched",
+          "cut_sha": "7188ee364e1901500a53c7e10f64a99f1dd45c7033efc2eebf43737c63d9d724"
+        },
+        {
+          "event": "turn",
+          "status": "ok",
+          "text": "创建出门清单",
+          "reason": "trailing_silence",
+          "d_status": "ok",
+          "deliver_to_d": true,
+          "start_sample": 63040,
+          "end_sample": 96640,
+          "cut_sha": "92e881732161c0c73ccb763dd363f95999a0854fe69dd1b1f4c8ce74027a4387"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "call-silence.wav": "739268690a5d57368ab71b3f6c891807beb6edba7ff83bf5f02dbb3300b71c61",
+    "create.wav": "ea850c43422f374e07f18c8e44e27f867de4352350295dcb45e2607cadcaf26c",
+    "mention-no.wav": "05501f111217bb57fff46b526d39cd2cebdf24b26b189e1adcc6d95ab5b4d6fc",
+    "mention-say.wav": "a5ba003f71176b75dd75cc66a43a0a334380ee5a6e0f2169075f055be38e22ee"
+  },
+  "note": "Four synthetic streams, create is repeated in each route for reuse only. All compared to the R2 runtime plus local desktop Sherpa worker. No board or microphone."
+}

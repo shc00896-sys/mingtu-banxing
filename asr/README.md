@@ -2,6 +2,19 @@
 
 B 岗入口使用仓库内的 WeNet 模型在 CPU 上识别已有 WAV。主控可以常驻模型、传入音频帧做断句，并把同一段原声交给 C。岗位登记见 [Issue #4](https://github.com/shc00896-sys/mingtu-banxing/issues/4)。
 
+## 12 月 14 日 · R2 清单纠错与配对验证
+
+[模型对照及去清单消融](evaluation/r2/README.md) · [B → D 候选、示例和回退](correction/README.md) · [P0 / P3 文件回放与依赖](pi/p3/README.md)
+
+同一批电脑合成命令的冻结转写重放中，换用 SenseVoice 后三轮清单从 5/24 提高到 23/24。加入词典、拼音和已有清单没有再增加完成数。新增代码是独立可选入口，不切换现有主控或设备。六麦阵列已有收音反馈，实际整机链路仍需联调。后文按原日期保留历史记录。
+
+仅核算公开实验无需模型或联网。在仓库根目录用 Python 3.10+ 执行以下命令。
+
+~~~sh
+python -I -B -S -X utf8 asr/evaluation/r2/audit.py
+python -I -B -S -X utf8 asr/evaluation/r2/replay.py
+~~~
+
 ## 树莓派部署与实机测试
 
 12 月 3 日，Pi 4 在现有 32 位 CPython 3.13.5 上完成四项固定合成回放。B 模型冷加载 1.26 秒，进程峰值 122.54 MiB，第 4 轮建单命令解码 504.56 ms。现有组内私包可继续使用；组长接入录音设备后直接做真麦测试。[实机报告表](evaluation/results/pi4_armhf_20261203/README.md) · [32 位麦克风步骤](pi/ARMHF.md) · [手机真人录音的电脑端对照](evaluation/results/field_20261202/README.md) · [备用 ARM64 手册](pi/LEADER.md)。

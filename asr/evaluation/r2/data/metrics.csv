@@ -1,0 +1,7 @@
+variant,n,chars,edits,cer_pct,action,action_n,item,item_n,key_slots,slots_n,semantic,base_ok,top_all,groups,good_to_bad,worse,bad_to_good,bad_to_bad,good_to_good,unchanged,conflict_keep,with_candidates,rescue_candidate,baseline_misses,backup_only,exceptions,asr_p50_ms,asr_p95_ms,asr_n,post_p50_ms,post_p95_ms,post_n,direct_step,direct_wrong_write,direct_extra,direct_clarify,direct_complete,selective_step,selective_wrong_write,selective_extra,selective_clarify,selective_complete
+P0,72,432,98,22.6852,34,72,8,24,42,96,32,32,5,24,0,0,0,0,0,72,0,0,0,40,0,0,57.2359,97.59045,72,,,0,19,0,0,52,5,19,0,0,52,5
+P3,72,432,7,1.6204,70,72,24,24,94,96,70,70,23,24,0,0,0,0,0,72,0,0,0,2,0,0,101.02595,122.632635,72,,,0,69,0,0,3,23,69,0,0,3,23
+P3_DICT,72,432,7,1.6204,70,72,24,24,94,96,70,70,23,24,0,0,0,0,0,72,0,0,0,2,0,0,101.02595,122.632635,72,0.0083,0.01847,72,69,0,0,3,23,69,0,0,3,23
+P3_FULL,72,432,7,1.6204,70,72,24,24,94,96,70,70,23,24,0,0,0,0,0,72,0,0,0,2,0,0,101.02595,122.632635,72,0.0081,0.02253,72,69,0,0,3,23,69,0,0,3,23
+P3_NOCTX,72,432,7,1.6204,70,72,24,24,94,96,70,70,23,24,0,0,0,0,0,72,0,0,0,2,0,0,101.02595,122.632635,72,0.0071,0.015645,72,69,0,0,3,23,69,0,0,3,23
+P0_FULL,72,432,97,22.4537,35,72,8,24,43,96,33,32,5,24,0,0,1,0,0,71,2,3,3,40,2,0,57.2359,97.59045,72,0.0081,0.026015,72,19,0,0,52,5,19,0,1,52,5
