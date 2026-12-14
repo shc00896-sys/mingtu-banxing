@@ -47,13 +47,39 @@ class Emotion2VecPerception:
         speaker_registry=None,
         speaker_model=None,
         speaker_threshold=0.85,
+        emotion_enabled=True,
     ):
+        """``emotion_enabled=False`` skips the 355 MB emotion model entirely.
+
+        On a Raspberry Pi the emotion transformer is by far the most expensive
+        part (see docs/pi-deploy.md); running speaker-only keeps the turn
+        responsive and returns ``emotion="unknown"``, which D renders with its
+        neutral wording.
+        """
         if not 0.0 <= emotion_threshold <= 1.0:
             raise ValueError("Emotion threshold must be between 0 and 1")
         if not 0.0 <= speaker_threshold <= 1.0:
             raise ValueError("Speaker threshold must be between 0 and 1")
         if num_threads < 1:
             raise ValueError("Expected at least one inference thread")
+        if not emotion_enabled:
+            if speaker_registry is None:
+                raise ValueError("emotion_enabled=False needs a speaker registry, otherwise nothing is produced")
+            self.labels = []
+            self.session = None
+            self.input_name = None
+            self.output_name = None
+            self.emotion_enabled = False
+            self.emotion_threshold = emotion_threshold
+            self.speaker_threshold = speaker_threshold
+            self.speaker_registry = (
+                speaker_registry
+                if isinstance(speaker_registry, SpeakerRegistry)
+                else SpeakerRegistry(speaker_registry, model_path=speaker_model,
+                                     num_threads=num_threads)
+            )
+            return
+        self.emotion_enabled = True
         model_dir = Path(model_dir)
         labels = (model_dir / "labels.txt").read_text(encoding="utf-8").split()
         self.labels = [label.rsplit("/", 1)[-1] for label in labels]
@@ -88,7 +114,8 @@ class Emotion2VecPerception:
         score = None
         speaker = "unknown"
         speaker_confidence = None
-        if waveform.size >= MIN_SAMPLES and np.ptp(waveform) > 0:
+        if (getattr(self, "emotion_enabled", True) and waveform.size >= MIN_SAMPLES
+                and np.ptp(waveform) > 0):
             scores = self.session.run(
                 [self.output_name], {self.input_name: waveform[None, :]}
             )[0].reshape(-1)
@@ -99,10 +126,11 @@ class Emotion2VecPerception:
             score = float(scores[index])
             if score >= self.emotion_threshold and model_emotion not in {"other", "<unk>"}:
                 emotion = model_emotion
-            if self.speaker_registry is not None:
-                speaker, speaker_confidence = self.speaker_registry.identify(
-                    waveform, threshold=self.speaker_threshold
-                )
+        if (self.speaker_registry is not None and waveform.size >= MIN_SAMPLES
+                and np.ptp(waveform) > 0):
+            speaker, speaker_confidence = self.speaker_registry.identify(
+                waveform, threshold=self.speaker_threshold
+            )
         return {
             "emotion": emotion,
             "emotion_confidence": score,
@@ -121,6 +149,8 @@ def main():
     parser.add_argument("--speaker-model", default=None, type=Path)
     parser.add_argument("--speaker-threshold", default=0.85, type=float)
     parser.add_argument("--threads", default=1, type=int)
+    parser.add_argument("--no-emotion", action="store_true",
+                        help="只做声纹，不加载情绪模型（板端省 ~355 MB 与每轮数秒）")
     parser.add_argument("wav", nargs="+", type=Path)
     args = parser.parse_args()
     try:
@@ -131,6 +161,7 @@ def main():
             speaker_registry=args.speaker_registry,
             speaker_model=args.speaker_model,
             speaker_threshold=args.speaker_threshold,
+            emotion_enabled=not args.no_emotion,
         )
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, f"{exc}\n")
