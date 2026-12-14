@@ -123,6 +123,33 @@ class PerceiveIntegrationTests(unittest.TestCase):
             self.assertEqual(summary["enrolled_accuracy"], 1.0)
             self.assertEqual(summary["guest_false_accept_rate"], 0.0)
 
+    def test_speaker_only_fallback_mode(self):
+        s01_wav = make_tone_wav_bytes(220.0)
+        guest_wav = make_tone_wav_bytes(1100.0)
+        reg = SpeakerRegistry()
+        reg.enroll("S01", [s01_wav])
+
+        with self.assertRaises(ValueError):
+            Emotion2VecPerception(None, speaker_registry=None, emotion_enabled=False)
+
+        det = Emotion2VecPerception(
+            None,
+            speaker_registry=reg,
+            speaker_threshold=0.85,
+            emotion_enabled=False,
+        )
+        res_s01 = det.predict(s01_wav)
+        self.assertEqual(res_s01["emotion"], "unknown")
+        self.assertIsNone(res_s01["emotion_confidence"])
+        self.assertIsNone(res_s01["model_emotion"])
+        self.assertEqual(res_s01["speaker"], "S01")
+        self.assertGreaterEqual(res_s01["speaker_confidence"], 0.85)
+
+        res_guest = det.predict(guest_wav)
+        self.assertEqual(res_guest["emotion"], "unknown")
+        self.assertEqual(res_guest["speaker"], "unknown")
+        self.assertLess(res_guest["speaker_confidence"], 0.85)
+
 
 if __name__ == "__main__":
     unittest.main()
