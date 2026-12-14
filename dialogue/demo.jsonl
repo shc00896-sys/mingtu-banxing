@@ -1,0 +1,12 @@
+{"turn_id":"demo-1","session_id":"demo","text":"想带导盲犬坐火车，需要什么证件"}
+{"turn_id":"demo-2","session_id":"demo","text":"帮我准备明天去图书馆的出门清单"}
+{"turn_id":"demo-3","session_id":"demo","text":"把水杯也加上"}
+{"turn_id":"demo-4","session_id":"demo","text":"把水杯换成雨伞"}
+{"turn_id":"demo-5","session_id":"demo","text":"清单里有什么"}
+{"turn_id":"demo-6","session_id":"demo","text":"慢一点，再读一遍"}
+{"turn_id":"demo-7","session_id":"demo","text":"结束清单"}
+{"turn_id":"demo-8","session_id":"demo","text":"安卓手机的 TalkBack 要从哪里打开"}
+{"turn_id":"demo-9","session_id":"demo","text":"月球上有海吗"}
+{"turn_id":"demo-10","session_id":"demo","text":""}
+{"turn_id": "demo-11", "session_id": "perception-demo-11", "text": "我找不到钥匙了", "perception": {"emotion": "neutral", "emotion_confidence": 0.95}}
+{"turn_id": "demo-12", "session_id": "perception-demo-12", "text": "我找不到钥匙了", "perception": {"emotion": "anxious", "emotion_confidence": 0.95}}

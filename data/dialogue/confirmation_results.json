@@ -1,0 +1,1008 @@
+[
+  {
+    "policy": "direct",
+    "cases": 20,
+    "correct_final_state": 12,
+    "wrong_writes": 7,
+    "confirmation_turns": 0,
+    "trials": [
+      {
+        "id": "clean_create",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_water",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_keys",
+        "first_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "final_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "expected": [
+          "雨伞",
+          "钥匙"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_phone",
+        "first_state": [
+          "钥匙",
+          "手机"
+        ],
+        "final_state": [
+          "钥匙",
+          "手机"
+        ],
+        "expected": [
+          "钥匙",
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_tissue",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_coat",
+        "first_state": [
+          "手机",
+          "外套"
+        ],
+        "final_state": [
+          "手机",
+          "外套"
+        ],
+        "expected": [
+          "手机",
+          "外套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_bag",
+        "first_state": [
+          "钥匙",
+          "手机",
+          "雨伞袋"
+        ],
+        "final_state": [
+          "钥匙",
+          "手机",
+          "雨伞袋"
+        ],
+        "expected": [
+          "钥匙",
+          "手机",
+          "雨伞袋"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "duplicate_add",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "read_only",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_replace",
+        "first_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "final_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "expected": [
+          "雨伞",
+          "钥匙"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_end",
+        "first_state": null,
+        "final_state": null,
+        "expected": null,
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "known_invalid_primary",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "known_slot_confusion",
+        "first_state": [
+          "水湖"
+        ],
+        "final_state": [
+          "水湖"
+        ],
+        "expected": [
+          "水壶"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "wrong_slot_no_alternative",
+        "first_state": [
+          "冒者"
+        ],
+        "final_state": [
+          "冒者"
+        ],
+        "expected": [
+          "帽子"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "replacement_conflict",
+        "first_state": [
+          "纸巾",
+          "手机"
+        ],
+        "final_state": [
+          "纸巾",
+          "手机"
+        ],
+        "expected": [
+          "湿巾",
+          "手机"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "negation_in_alternative",
+        "first_state": [
+          "水杯",
+          "钥匙"
+        ],
+        "final_state": [
+          "水杯",
+          "钥匙"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "explicit_negation",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "question_tail",
+        "first_state": [
+          "水杯吗"
+        ],
+        "final_state": [
+          "水杯吗"
+        ],
+        "expected": [],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "too_many_interpretations",
+        "first_state": [
+          "帽子"
+        ],
+        "final_state": [
+          "帽子"
+        ],
+        "expected": [
+          "帽套"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "implicit_negation",
+        "first_state": null,
+        "final_state": null,
+        "expected": [
+          "雨伞"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      }
+    ]
+  },
+  {
+    "policy": "always",
+    "cases": 20,
+    "correct_final_state": 18,
+    "wrong_writes": 0,
+    "confirmation_turns": 15,
+    "trials": [
+      {
+        "id": "clean_create",
+        "first_state": null,
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "创建出门清单"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "clean_add_water",
+        "first_state": [],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把水杯加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "clean_add_keys",
+        "first_state": [
+          "雨伞"
+        ],
+        "final_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "expected": [
+          "雨伞",
+          "钥匙"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把钥匙加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "clean_add_phone",
+        "first_state": [
+          "钥匙"
+        ],
+        "final_state": [
+          "钥匙",
+          "手机"
+        ],
+        "expected": [
+          "钥匙",
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把手机加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "clean_add_tissue",
+        "first_state": [],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把纸巾加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "clean_add_coat",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机",
+          "外套"
+        ],
+        "expected": [
+          "手机",
+          "外套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把外套加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "clean_add_bag",
+        "first_state": [
+          "钥匙",
+          "手机"
+        ],
+        "final_state": [
+          "钥匙",
+          "手机",
+          "雨伞袋"
+        ],
+        "expected": [
+          "钥匙",
+          "手机",
+          "雨伞袋"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把雨伞袋加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "duplicate_add",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "read_only",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_replace",
+        "first_state": [
+          "水杯",
+          "钥匙"
+        ],
+        "final_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "expected": [
+          "雨伞",
+          "钥匙"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把水杯换成雨伞"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "clean_end",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": null,
+        "expected": null,
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "结束当前出门清单"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "known_invalid_primary",
+        "first_state": [],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "alternative_only",
+          "options": [
+            "把水杯加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "known_slot_confusion",
+        "first_state": [],
+        "final_state": [
+          "水壶"
+        ],
+        "expected": [
+          "水壶"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把水湖加到清单里",
+            "把水壶加到清单里"
+          ]
+        },
+        "scripted_answer": "第二项"
+      },
+      {
+        "id": "wrong_slot_no_alternative",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "帽子"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把冒者加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "replacement_conflict",
+        "first_state": [
+          "钥匙",
+          "手机"
+        ],
+        "final_state": [
+          "湿巾",
+          "手机"
+        ],
+        "expected": [
+          "湿巾",
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把钥匙换成纸巾",
+            "把钥匙换成湿巾"
+          ]
+        },
+        "scripted_answer": "第二项"
+      },
+      {
+        "id": "negation_in_alternative",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把钥匙加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "explicit_negation",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "question_tail",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "too_many_interpretations",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "帽套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "implicit_negation",
+        "first_state": [
+          "雨伞"
+        ],
+        "final_state": [
+          "雨伞"
+        ],
+        "expected": [
+          "雨伞"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "结束当前出门清单"
+          ]
+        },
+        "scripted_answer": "取消"
+      }
+    ]
+  },
+  {
+    "policy": "selective",
+    "cases": 20,
+    "correct_final_state": 18,
+    "wrong_writes": 1,
+    "confirmation_turns": 7,
+    "trials": [
+      {
+        "id": "clean_create",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_water",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_keys",
+        "first_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "final_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "expected": [
+          "雨伞",
+          "钥匙"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_phone",
+        "first_state": [
+          "钥匙",
+          "手机"
+        ],
+        "final_state": [
+          "钥匙",
+          "手机"
+        ],
+        "expected": [
+          "钥匙",
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_tissue",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_coat",
+        "first_state": [
+          "手机",
+          "外套"
+        ],
+        "final_state": [
+          "手机",
+          "外套"
+        ],
+        "expected": [
+          "手机",
+          "外套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_add_bag",
+        "first_state": [
+          "钥匙",
+          "手机",
+          "雨伞袋"
+        ],
+        "final_state": [
+          "钥匙",
+          "手机",
+          "雨伞袋"
+        ],
+        "expected": [
+          "钥匙",
+          "手机",
+          "雨伞袋"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "duplicate_add",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "read_only",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "clean_replace",
+        "first_state": [
+          "水杯",
+          "钥匙"
+        ],
+        "final_state": [
+          "雨伞",
+          "钥匙"
+        ],
+        "expected": [
+          "雨伞",
+          "钥匙"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "high_impact",
+          "options": [
+            "把水杯换成雨伞"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "clean_end",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": null,
+        "expected": null,
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "high_impact",
+          "options": [
+            "结束当前出门清单"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "known_invalid_primary",
+        "first_state": [],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "alternative_only",
+          "options": [
+            "把水杯加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "known_slot_confusion",
+        "first_state": [],
+        "final_state": [
+          "水壶"
+        ],
+        "expected": [
+          "水壶"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把水湖加到清单里",
+            "把水壶加到清单里"
+          ]
+        },
+        "scripted_answer": "第二项"
+      },
+      {
+        "id": "wrong_slot_no_alternative",
+        "first_state": [
+          "冒者"
+        ],
+        "final_state": [
+          "冒者"
+        ],
+        "expected": [
+          "帽子"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "replacement_conflict",
+        "first_state": [
+          "钥匙",
+          "手机"
+        ],
+        "final_state": [
+          "湿巾",
+          "手机"
+        ],
+        "expected": [
+          "湿巾",
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把钥匙换成纸巾",
+            "把钥匙换成湿巾"
+          ]
+        },
+        "scripted_answer": "第二项"
+      },
+      {
+        "id": "negation_in_alternative",
+        "first_state": [
+          "水杯"
+        ],
+        "final_state": [
+          "水杯"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把钥匙加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "explicit_negation",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "question_tail",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "too_many_interpretations",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "帽套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "implicit_negation",
+        "first_state": [
+          "雨伞"
+        ],
+        "final_state": [
+          "雨伞"
+        ],
+        "expected": [
+          "雨伞"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "结束当前出门清单"
+          ]
+        },
+        "scripted_answer": "取消"
+      }
+    ]
+  }
+]
