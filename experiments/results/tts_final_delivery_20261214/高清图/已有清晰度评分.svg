@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T10:59:24.291860</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648 
+L 1152 648 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 144 544.32 
+L 1036.8 544.32 
+L 1036.8 77.76 
+L 144 77.76 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 184.581818 544.32 
+L 355.452632 544.32 
+L 355.452632 134.312727 
+L 184.581818 134.312727 
+z
+" clip-path="url(#p9548cc964e)" style="fill: #a8b8bb"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 398.170335 544.32 
+L 569.041148 544.32 
+L 569.041148 148.450909 
+L 398.170335 148.450909 
+z
+" clip-path="url(#p9548cc964e)" style="fill: #a8b8bb"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 611.758852 544.32 
+L 782.629665 544.32 
+L 782.629665 134.312727 
+L 611.758852 134.312727 
+z
+" clip-path="url(#p9548cc964e)" style="fill: #a8b8bb"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 825.347368 544.32 
+L 996.218182 544.32 
+L 996.218182 162.589091 
+L 825.347368 162.589091 
+z
+" clip-path="url(#p9548cc964e)" style="fill: #c66a18"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m2eafb231f3" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2eafb231f3" x="270.017225" y="544.32" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="270.017225" y="564.909375" transform="rotate(-0 270.017225 564.909375)">正常播报</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m2eafb231f3" x="483.605742" y="544.32" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="483.605742" y="564.909375" transform="rotate(-0 483.605742 564.909375)">整句慢速</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m2eafb231f3" x="697.194258" y="544.32" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="697.194258" y="564.909375" transform="rotate(-0 697.194258 564.909375)">原预算规划</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2eafb231f3" x="910.782775" y="544.32" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="910.782775" y="564.909375" transform="rotate(-0 910.782775 564.909375)">关键词变速</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <defs>
+       <path id="m7b748ebeab" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7b748ebeab" x="144" y="544.32" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: end" x="137" y="551.114687" transform="rotate(-0 137 551.114687)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m7b748ebeab" x="144" y="459.490909" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: end" x="137" y="466.285597" transform="rotate(-0 137 466.285597)">1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m7b748ebeab" x="144" y="374.661818" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: end" x="137" y="381.456506" transform="rotate(-0 137 381.456506)">2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m7b748ebeab" x="144" y="289.832727" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: end" x="137" y="296.627415" transform="rotate(-0 137 296.627415)">3</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m7b748ebeab" x="144" y="205.003636" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: end" x="137" y="211.798324" transform="rotate(-0 137 211.798324)">4</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m7b748ebeab" x="144" y="120.174545" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: end" x="137" y="126.969233" transform="rotate(-0 137 126.969233)">5</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="118.805" y="311.04" transform="rotate(-90 118.805 311.04)">平均清晰度（1至5分）</text>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 144 544.32 
+L 144 77.76 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 144 544.32 
+L 1036.8 544.32 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="270.017225" y="123.086634" transform="rotate(-0 270.017225 123.086634)">4.83</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="483.605742" y="137.224815" transform="rotate(-0 483.605742 137.224815)">4.67</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="697.194258" y="123.086634" transform="rotate(-0 697.194258 123.086634)">4.83</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 17px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="910.782775" y="151.362997" transform="rotate(-0 910.782775 151.362997)">4.50</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 20.4px; font-family: 'Microsoft YaHei'; text-anchor: middle" x="590.4" y="57.76" transform="rotate(-0 590.4 57.76)">单人清晰度评分：关键词变速未优于对照</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 13px; font-family: 'Microsoft YaHei'; text-anchor: start" x="126.72" y="618.84" transform="rotate(-0 126.72 618.84)">P01耳机自测24条，每条件6条。不同文本轮换分配，单人小样本，仅作探索性结果。</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9548cc964e">
+   <rect x="144" y="77.76" width="892.8" height="466.56"/>
+  </clipPath>
+ </defs>
+</svg>
