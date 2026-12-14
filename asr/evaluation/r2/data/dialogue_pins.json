@@ -1,0 +1,60 @@
+{
+  "frozen": {
+    "commit": "462c8f6e3b8f28b0e5f04213ea8f705ddbfb967d",
+    "files": {
+      "data/faq/domain_terms.csv": {
+        "blob": "a0b862b4e45798bc6b4ca100e924c96bbbddd1f2",
+        "sha256": "4133eb0e3acecb787deee59fceaf02d193a37fbfd2c14180ddb661aff0a2c8ae"
+      },
+      "data/faq/QA.csv": {
+        "blob": "1c9c422cab7a85c933f7229bfba69591b7b633ec",
+        "sha256": "0e994bffc94a262dc251c2285c5bfe89828488e5566e421031380ef571c09dc9"
+      },
+      "dialogue/__init__.py": {
+        "blob": "ca5c86c73c26a6dae48877b85d4029d097d0e4d5",
+        "sha256": "138af2894868ca43d7cb2b94408a62f4547f40d3eaf719b8667fdb9755e618b2"
+      },
+      "dialogue/checklist.py": {
+        "blob": "ba4387e062d4e9780d35771fd6d79863651bb9c6",
+        "sha256": "d57d2f7026e8b989f5affa82075ea7f64ee18661265d2a80c178df160af20232"
+      },
+      "dialogue/engine.py": {
+        "blob": "1bab29b1b7ed87e3ad55ce8ab5c676c2e646c0d5",
+        "sha256": "5f4a89dbb9768fc922438bd9fcc36ab4f5d8c7ab9f684c408886920de1a7a11e"
+      },
+      "dialogue/faq.py": {
+        "blob": "b5e7bd9bcd344cbc4df5a0e089bfc938b31d344b",
+        "sha256": "1fbaca1544a38b630e31a7b6c7fcef00a2afef197e35cf59663b5c0bb1ddc1f8"
+      }
+    }
+  },
+  "current": {
+    "commit": "a00a0e21f97eb6f7c8074543eff1b650686b8a26",
+    "files": {
+      "data/faq/domain_terms.csv": {
+        "blob": "a0b862b4e45798bc6b4ca100e924c96bbbddd1f2",
+        "sha256": "4133eb0e3acecb787deee59fceaf02d193a37fbfd2c14180ddb661aff0a2c8ae"
+      },
+      "data/faq/QA.csv": {
+        "blob": "1c9c422cab7a85c933f7229bfba69591b7b633ec",
+        "sha256": "0e994bffc94a262dc251c2285c5bfe89828488e5566e421031380ef571c09dc9"
+      },
+      "dialogue/__init__.py": {
+        "blob": "ca5c86c73c26a6dae48877b85d4029d097d0e4d5",
+        "sha256": "138af2894868ca43d7cb2b94408a62f4547f40d3eaf719b8667fdb9755e618b2"
+      },
+      "dialogue/checklist.py": {
+        "blob": "6c4d0bca6ab0a5bd672fccef4762479f9f80ffb3",
+        "sha256": "28b5903310a3f6e006ea125c39dc3c78a538cfb750563579fbea7c3e77a036a5"
+      },
+      "dialogue/engine.py": {
+        "blob": "bf239022ea72134f334d31e232618575c1908ff0",
+        "sha256": "b295afe370b4011dd3fc1f7f171f6356824b1e403223d4be8cbc6ea964cb4b1a"
+      },
+      "dialogue/faq.py": {
+        "blob": "b5e7bd9bcd344cbc4df5a0e089bfc938b31d344b",
+        "sha256": "1fbaca1544a38b630e31a7b6c7fcef00a2afef197e35cf59663b5c0bb1ddc1f8"
+      }
+    }
+  }
+}

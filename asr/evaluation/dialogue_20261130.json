@@ -1,0 +1,345 @@
+{
+  "source": "synthetic speech rendered directly to PCM WAV",
+  "voice": "Microsoft Huihui Desktop",
+  "d_files_sha256": {
+    "dialogue/__init__.py": "138af2894868ca43d7cb2b94408a62f4547f40d3eaf719b8667fdb9755e618b2",
+    "dialogue/engine.py": "aa3212b0af5f296684a427927f18ce26e6723693639ae19e8ffa04aff0f18e26",
+    "dialogue/faq.py": "dd67fbcd962a6bd934f63b4b4676b3352cc4a348198324108fdaa59ff4732729",
+    "dialogue/demo.jsonl": "9cd10b6cebd21e7357a8804e10fc3e15504e20060a8ae63ba12ead54e2f377b3",
+    "data/faq/QA.csv": "262535855ebde74f22ac23a4cc6ab199dd364f10f25371ff353223964f245f8d",
+    "data/faq/domain_terms.csv": "4133eb0e3acecb787deee59fceaf02d193a37fbfd2c14180ddb661aff0a2c8ae"
+  },
+  "reference_characters": 55,
+  "summary": {
+    "attention": {
+      "char_errors": 8,
+      "matching_decisions": 0
+    },
+    "ctc_greedy": {
+      "char_errors": 7,
+      "matching_decisions": 0
+    }
+  },
+  "wake_probe": {
+    "test_phrase": "语音助手",
+    "cases": [
+      {
+        "input": "语音助手",
+        "expected": true,
+        "text": "语音助手",
+        "wake_detected": true
+      },
+      {
+        "input": "不用语音助手",
+        "expected": false,
+        "text": "不用语音助手",
+        "wake_detected": false
+      },
+      {
+        "input": "语音助手怎么用",
+        "expected": false,
+        "text": "语音助手怎么用",
+        "wake_detected": false
+      },
+      {
+        "input": "打开清单",
+        "expected": false,
+        "text": "打开清单",
+        "wake_detected": false
+      }
+    ]
+  },
+  "creation_control": "Only demo-2 uses the reference text. Other turns use raw attention output.",
+  "turns": [
+    {
+      "turn_id": "demo-1",
+      "reference": "想带导盲犬坐火车，需要什么证件",
+      "ref_chars": 14,
+      "audio_sha256": "9e442a18ef23e20dc13cfb9cc8738b181a464f89a056fbdcf7380dd89c7e0548",
+      "text_decision": {
+        "status": "ok",
+        "route": "faq",
+        "reply_text": "请准备购票时使用的有效身份证件、残疾人证、符合铁路要求的导盲犬工作证，以及动物健康免疫证明。进站时请主动出示，并按工作人员指引完成安检。",
+        "action": null,
+        "speech_rate": "normal",
+        "checklist": null
+      },
+      "decoders": {
+        "attention": {
+          "text": "想盖到王全坐火车需要什么证件",
+          "char_errors": 4,
+          "asr_status": "ok",
+          "asr_ms": 454.17,
+          "decision": {
+            "status": "clarify",
+            "route": "faq",
+            "reply_text": "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        },
+        "ctc_greedy": {
+          "text": "想盖到王犬坐火车需要什么证件",
+          "char_errors": 3,
+          "asr_status": "ok",
+          "asr_ms": 141.04,
+          "decision": {
+            "status": "clarify",
+            "route": "faq",
+            "reply_text": "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        }
+      },
+      "creation_control_matches": false
+    },
+    {
+      "turn_id": "demo-2",
+      "reference": "帮我准备明天去图书馆的出门清单",
+      "ref_chars": 15,
+      "audio_sha256": "8c21aa47fb97a8100212298adf01a899599375bd9b9ecea95da539ddbf9abb32",
+      "text_decision": {
+        "status": "ok",
+        "route": "task",
+        "reply_text": "已创建出门清单。你想带什么？",
+        "action": null,
+        "speech_rate": "normal",
+        "checklist": []
+      },
+      "decoders": {
+        "attention": {
+          "text": "当我准备明天去图收管的出门清单",
+          "char_errors": 3,
+          "asr_status": "ok",
+          "asr_ms": 426.29,
+          "decision": {
+            "status": "clarify",
+            "route": "faq",
+            "reply_text": "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        },
+        "ctc_greedy": {
+          "text": "当我准备明天去图收管的出门清单",
+          "char_errors": 3,
+          "asr_status": "ok",
+          "asr_ms": 116.26,
+          "decision": {
+            "status": "clarify",
+            "route": "faq",
+            "reply_text": "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        }
+      },
+      "creation_control_matches": true
+    },
+    {
+      "turn_id": "demo-3",
+      "reference": "把水杯也加上",
+      "ref_chars": 6,
+      "audio_sha256": "1a66e130594d728430ee655f76eb84f6f456e31b78edd73aef714791c1b20830",
+      "text_decision": {
+        "status": "ok",
+        "route": "task",
+        "reply_text": "已把水杯加到清单里。",
+        "action": null,
+        "speech_rate": "normal",
+        "checklist": [
+          "水杯"
+        ]
+      },
+      "decoders": {
+        "attention": {
+          "text": "把水杯也加上",
+          "char_errors": 0,
+          "asr_status": "ok",
+          "asr_ms": 185.44,
+          "decision": {
+            "status": "clarify",
+            "route": "task",
+            "reply_text": "现在没有打开的清单。你可以说，帮我建个出门清单。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        },
+        "ctc_greedy": {
+          "text": "把水杯也加上",
+          "char_errors": 0,
+          "asr_status": "ok",
+          "asr_ms": 71.65,
+          "decision": {
+            "status": "clarify",
+            "route": "task",
+            "reply_text": "现在没有打开的清单。你可以说，帮我建个出门清单。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        }
+      },
+      "creation_control_matches": true
+    },
+    {
+      "turn_id": "demo-4",
+      "reference": "把水杯换成雨伞",
+      "ref_chars": 7,
+      "audio_sha256": "3f920c6508026dd9275ea310c8a9dfcc28d2fc77d32a10ce8b44e59c449ea93e",
+      "text_decision": {
+        "status": "ok",
+        "route": "task",
+        "reply_text": "已把水杯换成雨伞。",
+        "action": null,
+        "speech_rate": "normal",
+        "checklist": [
+          "雨伞"
+        ]
+      },
+      "decoders": {
+        "attention": {
+          "text": "把水杯换成雨伞",
+          "char_errors": 0,
+          "asr_status": "ok",
+          "asr_ms": 184.7,
+          "decision": {
+            "status": "clarify",
+            "route": "task",
+            "reply_text": "现在没有打开的清单。你可以说，帮我建个出门清单。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        },
+        "ctc_greedy": {
+          "text": "把水杯换成雨伞",
+          "char_errors": 0,
+          "asr_status": "ok",
+          "asr_ms": 73.66,
+          "decision": {
+            "status": "clarify",
+            "route": "task",
+            "reply_text": "现在没有打开的清单。你可以说，帮我建个出门清单。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        }
+      },
+      "creation_control_matches": true
+    },
+    {
+      "turn_id": "demo-5",
+      "reference": "清单里有什么",
+      "ref_chars": 6,
+      "audio_sha256": "4878e57267c8dafa84c61f00a69544b7e4dfa2ded7bc0a419cdab9113d544418",
+      "text_decision": {
+        "status": "ok",
+        "route": "task",
+        "reply_text": "清单里有雨伞。",
+        "action": null,
+        "speech_rate": "normal",
+        "checklist": [
+          "雨伞"
+        ]
+      },
+      "decoders": {
+        "attention": {
+          "text": "清单里有什么",
+          "char_errors": 0,
+          "asr_status": "ok",
+          "asr_ms": 180.49,
+          "decision": {
+            "status": "clarify",
+            "route": "task",
+            "reply_text": "现在没有打开的清单。你可以说，帮我建个出门清单。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        },
+        "ctc_greedy": {
+          "text": "清单里有什么",
+          "char_errors": 0,
+          "asr_status": "ok",
+          "asr_ms": 57.54,
+          "decision": {
+            "status": "clarify",
+            "route": "task",
+            "reply_text": "现在没有打开的清单。你可以说，帮我建个出门清单。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        }
+      },
+      "creation_control_matches": true
+    },
+    {
+      "turn_id": "demo-6",
+      "reference": "慢一点，再读一遍",
+      "ref_chars": 7,
+      "audio_sha256": "11a82e8e5730e363cb30788b306aeedee448b65f0f7d7aa9976c52151a6b6829",
+      "text_decision": {
+        "status": "ok",
+        "route": "playback",
+        "reply_text": null,
+        "action": "repeat",
+        "speech_rate": "slow",
+        "checklist": [
+          "雨伞"
+        ]
+      },
+      "decoders": {
+        "attention": {
+          "text": "慢一点再度一遍",
+          "char_errors": 1,
+          "asr_status": "ok",
+          "asr_ms": 269.5,
+          "decision": {
+            "status": "clarify",
+            "route": "faq",
+            "reply_text": "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        },
+        "ctc_greedy": {
+          "text": "慢一点再读仪遍",
+          "char_errors": 1,
+          "asr_status": "ok",
+          "asr_ms": 91.69,
+          "decision": {
+            "status": "clarify",
+            "route": "faq",
+            "reply_text": "我没找到可靠的答案。请补充要问的设备、车站或服务名称。",
+            "action": null,
+            "speech_rate": "normal",
+            "checklist": null
+          },
+          "same_decision": false
+        }
+      },
+      "creation_control_matches": false
+    }
+  ]
+}

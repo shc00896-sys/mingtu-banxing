@@ -1,0 +1,50 @@
+{
+  "baseline_git": "322fd7d38881a3df3bcff25d1e105c5d99c98d12",
+  "baseline_manifest_sha256": "7c2f1cc292da001d340e2f84d62c739758a8d12794e7706f2f3cb119c6faad84",
+  "baseline_tar_sha256": "3027ca2a7aa7a07583aee1fcc88c8fdd38d3182683d60470d76352a978239305",
+  "candidate_git": "c9d6fe7ba83c6c9cdc82034599025f8362d4a70f",
+  "header_sha256": "437b1279047877167d8fadc74a60d47f3df514d703fdac1c1b6851da9bc2fdb4",
+  "research_close_git": "579a99f4c5a3a2296a5bccda692fc9dd5a38434d",
+  "sense_model_sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "settings": {
+    "cpu_threads": 2,
+    "itn": false,
+    "lang": "zh",
+    "paired_repetitions": 30,
+    "w1_research_only": true
+  },
+  "sherpa": "1.12.40 Linux arm gnueabihf shared",
+  "sherpa_archive_sha256": "39745a7bfd28a3d5a5d24245b7918392c98730d58431cbd80b2ae47feab1f10a",
+  "target": "Pi 4 / armhf / CPython 3.13 / system ALSA",
+  "tokens_sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+  "service_build": {
+    "arguments": [
+      "cc",
+      "-target",
+      "arm-linux-gnueabihf.2.28",
+      "-mcpu=cortex_a7",
+      "-O2",
+      "-fPIE",
+      "-pie",
+      "-std=c11",
+      "-I.",
+      "sense_service.c",
+      "-L.",
+      "-lsherpa-onnx-c-api",
+      "-Wl,--allow-shlib-undefined",
+      "-o",
+      "sense-service"
+    ],
+    "compiler": "zig 0.13.0",
+    "sha256": "ecf0e5e55a3bbbfa53e904e67109ae618a2988074b437d6d3d6961f55aab46af",
+    "source_git": "c9d6fe7ba83c6c9cdc82034599025f8362d4a70f"
+  },
+  "service_source_sha256": "3998a33da673e94a9a3e2549504556212b8092d9102fa16c23ebf2e8fac484e5",
+  "r2_runtime_sha256": "08c3bd082198b07124a67064af5fa77ff90c38b668c2d16669b8c4d6484eefd9",
+  "scope": "Original R2 asset fingerprints, for external authorized models only. Public Python entry covers P0/P3 file replay.",
+  "native_libraries": {
+    "libonnxruntime.so": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2",
+    "libsherpa-onnx-c-api.so": "059659560031a8dfcba35b7d9d81be9fee0d868dcd56ea3105ea26d6bcae8575",
+    "libstdc++.so.6": "d645196f285c921ad51fb34ab60f83e62c8f7189a3e9505f087395d6de8996e3"
+  }
+}

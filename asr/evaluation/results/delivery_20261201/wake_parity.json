@@ -1,0 +1,55 @@
+{
+ "test": {
+  "total": 387,
+  "positive": 30,
+  "negative": 357,
+  "baseline": {
+   "hits": 3,
+   "false_wake": 0
+  },
+  "trained": {
+   "hits": 9,
+   "false_wake": 1
+  }
+ },
+ "regression": {
+  "total": 56,
+  "positive": 8,
+  "negative": 48,
+  "baseline": {
+   "hits": 4,
+   "false_wake": 0
+  },
+  "trained": {
+   "hits": 5,
+   "false_wake": 0
+  }
+ },
+ "human": {
+  "total": 10,
+  "positive": 4,
+  "negative": 6,
+  "baseline": {
+   "hits": 0,
+   "false_wake": 0
+  },
+  "trained": {
+   "hits": 4,
+   "false_wake": 0
+  }
+ },
+ "threshold": 0.9162448110116052,
+ "human_max_score_delta": 0.0,
+ "human_case05": {
+  "split": "human",
+  "id": "05",
+  "label": 0,
+  "baseline": false,
+  "baseline_matches": true,
+  "trained": false,
+  "trained_matches": true,
+  "peak_until_first_wake": 0.9140879408400199,
+  "score_delta": 0.0
+ },
+ "matches_independent_experiment": 453
+}

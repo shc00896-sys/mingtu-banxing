@@ -1,0 +1,7 @@
+组长统一操作实体设备。把组内私发的 mingtu-b-leader-kit.zip 放到树莓派，在 ZIP 所在目录打开普通终端。
+
+python3 -m zipfile -e mingtu-b-leader-kit.zip mingtu-b && python3 mingtu-b/start.py
+
+APP 等待组长确认麦克风空闲并输入 y。看屏幕提示，分别录“小途小途”（说完保持安静）、“请说小途小途”、“不用小途小途”、以及“小途小途”（停约 1.5 秒）“创建出门清单”。每句话开头留半秒。将终端最后打印的 *-PRIVATE.zip 私下回传 B。
+第二阶段录安静及真实室内噪声的 30 条指令。完整流程与故障处理见组长包中的 APP.md 或仓库 asr/pi/LEADER.md。
+维护人员若拿到的是含 release.json 和 wheelhouse/ 的中间交付目录，请先在构建电脑按 asr/README.md 用 asr.pi.leader_kit 生成组长 ZIP。

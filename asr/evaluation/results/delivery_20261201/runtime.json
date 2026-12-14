@@ -1,0 +1,19 @@
+{
+ "machine": "AMD64",
+ "system": "Windows",
+ "python": "3.12.14",
+ "torch": "2.11.0+cpu",
+ "torchaudio": "2.11.0+cpu",
+ "threads": 2,
+ "process_peak_mib": 343.32,
+ "load_ms": 120.96,
+ "wenet_bytes": 58473184,
+ "wenet_sha256": "27a7a0d997f97884a0eeb50603552907921bb60525a000b2f70eba0274fe3919",
+ "head_bytes": 986,
+ "head_sha256": "15da64962ba4cf46cd494f43a0ac09e9d20a69fa548d71c91373234bf77db978",
+ "resident_after_noise": true,
+ "empty_no_wake": true,
+ "malformed_pcm_rejected": 2,
+ "invalid_wav_status": "error",
+ "wrong_phrase_rejected": true
+}

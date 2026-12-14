@@ -1,0 +1,7 @@
+variant,n,with_candidates,rescue_candidate,baseline_misses,backup_only,direct_complete,selective_complete,groups,direct_wrong_write,selective_wrong_write,direct_clarify,selective_clarify,selective_extra
+P0,72,0,0,40,0,5,5,24,0,0,52,52,0
+P3,72,0,0,2,0,23,23,24,0,0,3,3,0
+P3_DICT,72,0,0,2,0,23,23,24,0,0,3,3,0
+P3_FULL,72,0,0,2,0,23,23,24,0,0,3,3,0
+P3_NOCTX,72,0,0,2,0,23,23,24,0,0,3,3,0
+P0_FULL,72,3,3,40,2,5,5,24,0,0,52,52,1

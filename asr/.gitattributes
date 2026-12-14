@@ -1,0 +1,4 @@
+# Preserve the published UTF-8 logs and their SHA-256 pins on Windows.
+correction/** text eol=lf
+evaluation/r2/** text eol=lf
+pi/p3/** text eol=lf

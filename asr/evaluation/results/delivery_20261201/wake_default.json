@@ -1,0 +1,35 @@
+{
+ "tag": "wake_config",
+ "config_sha256": "2a94ce98d495342e2c6a6e3e1470da7c6a865a2d711ace5a7aa0605aef125228",
+ "manifest_sha256": "e0760bc436acd2cdb6b8dcc9bfe75908d7877e1af75b6390e3c2f03f920dbe9c",
+ "wake_phrases": [
+  "小途小途"
+ ],
+ "wake_aliases": [
+  "小图小图"
+ ],
+ "source": "电脑合成样音/文件回放（Microsoft Huihui Desktop），非真人、非树莓派",
+ "model_load_ms": 1248.4,
+ "cases_pass": "17/20",
+ "wake_success": "10/13",
+ "near_miss_false_wake": "0/5",
+ "noise_only_streams_false_wake": "0/2",
+ "all_false_wake_events": 0,
+ "ok_turn_cer": "6/60",
+ "boundary_turns_checked": 8,
+ "head_lost_turns": "0/8",
+ "tail_lost_turns": "0/7",
+ "min_head_margin_ms": 167.1,
+ "min_tail_margin_ms_ok": 441.4,
+ "bit_exact_turn_audio": "10/10",
+ "c_readable": "10/10",
+ "timeout_turns": 1,
+ "timeout_partial_forwarded": 0,
+ "timeout_partial_executed": 0,
+ "non_ok_turns_changed_checklist": 0,
+ "failed_cases": [
+  "b01_white_snr20",
+  "b02_white_snr10",
+  "b03_hum_snr15"
+ ]
+}

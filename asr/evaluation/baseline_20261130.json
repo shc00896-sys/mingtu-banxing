@@ -1,0 +1,100 @@
+{
+  "device": "CPU",
+  "os": "Windows",
+  "arch": "AMD64",
+  "python": "3.12.14",
+  "torch": "2.11.0+cpu",
+  "torchaudio": "2.11.0+cpu",
+  "threads": 2,
+  "checkpoint_sha256": "27a7a0d997f97884a0eeb50603552907921bb60525a000b2f70eba0274fe3919",
+  "audio": "speech/语音识别/wenet_expri/examples/s1/data/BAC009S0724W0121.wav",
+  "audio_sha256": "2f9fc9c912bb71c85fb286cb88b599c81efb8f727c727a5ea8f6d1c89c55ac13",
+  "audio_seconds": 4.281,
+  "utterance_id": "BAC009S0724W0121",
+  "reference_file": "speech/语音识别/wenet_school/examples/s1/fbank/dev/text",
+  "reference": "广州市房地产中介协会分析",
+  "reference_characters": 12,
+  "seed": 20261130,
+  "model_load_ms": 235.83,
+  "results": [
+    {
+      "case": "original",
+      "status": "ok",
+      "reason": null,
+      "text": "广州市房地产中介协会分析",
+      "char_errors": 0,
+      "cer": 0.0,
+      "asr_ms": 155.45
+    },
+    {
+      "case": "white_noise_20dB",
+      "status": "ok",
+      "reason": null,
+      "text": "广州市房地产中介协会被弃",
+      "char_errors": 2,
+      "cer": 0.1667,
+      "asr_ms": 370.69
+    },
+    {
+      "case": "white_noise_10dB",
+      "status": "ok",
+      "reason": null,
+      "text": "广东是房地产登记协会",
+      "char_errors": 6,
+      "cer": 0.5,
+      "asr_ms": 363.02
+    },
+    {
+      "case": "white_noise_0dB",
+      "status": "no_speech",
+      "reason": "decoder_empty",
+      "text": "",
+      "char_errors": 12,
+      "cer": 1.0,
+      "asr_ms": 180.67
+    }
+  ],
+  "endpoint": {
+    "input": "original with 1 s of digital silence added at each end",
+    "status": "ok",
+    "reason": "trailing_silence",
+    "segment_start_s": 1.28,
+    "segment_end_s": 5.0,
+    "raw_pcm_preserved": true,
+    "recognition": {
+      "case": "segment_after_endpoint",
+      "status": "ok",
+      "reason": null,
+      "text": "广州市房地产中介协会分析",
+      "char_errors": 0,
+      "cer": 0.0,
+      "asr_ms": 327.36
+    }
+  },
+  "status_checks": {
+    "empty_wav": {
+      "status": "empty",
+      "reason": "no_samples"
+    },
+    "digital_silence": {
+      "status": "no_speech",
+      "reason": "digital_silence"
+    },
+    "too_short": {
+      "status": "no_speech",
+      "reason": "too_short"
+    },
+    "wrong_rate": {
+      "status": "error",
+      "reason": "需要 16 kHz、单声道、16 位 PCM WAV"
+    },
+    "endpoint_wait": [
+      "timeout",
+      "waiting_for_speech"
+    ],
+    "endpoint_max": [
+      "timeout",
+      "speech_too_long"
+    ]
+  }
+}

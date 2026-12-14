@@ -1,0 +1,417 @@
+[
+ {
+  "id": "S01",
+  "category": "动作同音",
+  "text": "麻烦给我见一份出门清单",
+  "items": null,
+  "reference": "麻烦给我建一份出门清单",
+  "pending": false
+ },
+ {
+  "id": "S02",
+  "category": "动作同音",
+  "text": "新件个出行清单",
+  "items": null,
+  "reference": "新建个出行清单",
+  "pending": false
+ },
+ {
+  "id": "S03",
+  "category": "动作同音",
+  "text": "天加纸巾",
+  "items": [],
+  "reference": "添加纸巾",
+  "pending": false
+ },
+ {
+  "id": "S04",
+  "category": "查询",
+  "text": "查看出门清单",
+  "items": [
+   "雨衣"
+  ],
+  "reference": "查看出门清单",
+  "pending": false
+ },
+ {
+  "id": "S05",
+  "category": "开放物品",
+  "text": "请添加水北",
+  "items": [],
+  "reference": "请添加水杯",
+  "pending": false
+ },
+ {
+  "id": "S06",
+  "category": "开放物品",
+  "text": "将水湖加到清单里",
+  "items": [
+   "地图"
+  ],
+  "reference": "将水壶加到清单里",
+  "pending": false
+ },
+ {
+  "id": "S07",
+  "category": "开放物品",
+  "text": "添加充电保",
+  "items": [],
+  "reference": "添加充电宝",
+  "pending": false
+ },
+ {
+  "id": "S08",
+  "category": "开放物品",
+  "text": "添加手鸡",
+  "items": [],
+  "reference": "添加手机",
+  "pending": false
+ },
+ {
+  "id": "S09",
+  "category": "正确",
+  "text": "创建旅行清单",
+  "items": null,
+  "reference": "创建旅行清单",
+  "pending": false
+ },
+ {
+  "id": "S10",
+  "category": "正确",
+  "text": "帮我加上水壶",
+  "items": [],
+  "reference": "帮我加上水壶",
+  "pending": false
+ },
+ {
+  "id": "S11",
+  "category": "正确",
+  "text": "把纸杯换成水杯",
+  "items": [
+   "纸杯"
+  ],
+  "reference": "把纸杯换成水杯",
+  "pending": false
+ },
+ {
+  "id": "S12",
+  "category": "未知",
+  "text": "添加助视仪",
+  "items": [],
+  "reference": "添加助视仪",
+  "pending": false
+ },
+ {
+  "id": "S13",
+  "category": "未知",
+  "text": "把雨衣换成折叠盲文板",
+  "items": [
+   "雨衣"
+  ],
+  "reference": "把雨衣换成折叠盲文板",
+  "pending": false
+ },
+ {
+  "id": "S14",
+  "category": "专名",
+  "text": "添加水北",
+  "items": [],
+  "reference": "添加水北",
+  "pending": false
+ },
+ {
+  "id": "S15",
+  "category": "专名",
+  "text": "把水湖镇加到清单里",
+  "items": [],
+  "reference": "把水湖镇加到清单里",
+  "pending": false
+ },
+ {
+  "id": "S16",
+  "category": "专名",
+  "text": "水北在哪里",
+  "items": null,
+  "reference": "水北在哪里",
+  "pending": false
+ },
+ {
+  "id": "S17",
+  "category": "否定",
+  "text": "别添加水北",
+  "items": [],
+  "reference": "别添加水北",
+  "pending": false
+ },
+ {
+  "id": "S18",
+  "category": "疑问",
+  "text": "给我见个清单好吗？",
+  "items": null,
+  "reference": "给我见个清单好吗？",
+  "pending": false
+ },
+ {
+  "id": "S19",
+  "category": "引述",
+  "text": "她说把水湖加到清单里",
+  "items": [],
+  "reference": "她说把水湖加到清单里",
+  "pending": false
+ },
+ {
+  "id": "S20",
+  "category": "取消",
+  "text": "取消",
+  "items": [
+   "水杯"
+  ],
+  "reference": "取消",
+  "pending": false
+ },
+ {
+  "id": "S21",
+  "category": "确认",
+  "text": "第二项",
+  "items": [
+   "水杯"
+  ],
+  "reference": "第二项",
+  "pending": false
+ },
+ {
+  "id": "S22",
+  "category": "相似物品",
+  "text": "添加水杯套",
+  "items": [
+   "水杯"
+  ],
+  "reference": "添加水杯套",
+  "pending": false
+ },
+ {
+  "id": "S23",
+  "category": "相似物品",
+  "text": "添加水瓶",
+  "items": [
+   "水杯"
+  ],
+  "reference": "添加水瓶",
+  "pending": false
+ },
+ {
+  "id": "S24",
+  "category": "相似物品",
+  "text": "把雨伞换成太阳伞",
+  "items": [
+   "雨伞"
+  ],
+  "reference": "把雨伞换成太阳伞",
+  "pending": false
+ },
+ {
+  "id": "S25",
+  "category": "旧项对照1",
+  "text": "把水北换成雨衣",
+  "items": [
+   "水杯"
+  ],
+  "reference": "把水杯换成雨衣",
+  "pending": false
+ },
+ {
+  "id": "S26",
+  "category": "旧项对照1",
+  "text": "把水北换成雨衣",
+  "items": [
+   "水北"
+  ],
+  "reference": "把水北换成雨衣",
+  "pending": false
+ },
+ {
+  "id": "S27",
+  "category": "旧项对照1",
+  "text": "把水北换成雨衣",
+  "items": [],
+  "reference": "把水北换成雨衣",
+  "pending": false
+ },
+ {
+  "id": "S28",
+  "category": "旧项对照1",
+  "text": "把水北换成雨衣",
+  "items": null,
+  "reference": "把水北换成雨衣",
+  "pending": false
+ },
+ {
+  "id": "S29",
+  "category": "旧项对照2",
+  "text": "把水湖换成纸巾",
+  "items": [
+   "水壶",
+   "药盒"
+  ],
+  "reference": "把水壶换成纸巾",
+  "pending": false
+ },
+ {
+  "id": "S30",
+  "category": "旧项对照2",
+  "text": "把水湖换成纸巾",
+  "items": [
+   "水湖",
+   "药盒"
+  ],
+  "reference": "把水湖换成纸巾",
+  "pending": false
+ },
+ {
+  "id": "S31",
+  "category": "新项冲突",
+  "text": "将水杯换成水湖",
+  "items": [
+   "水杯"
+  ],
+  "reference": "将水杯换成水壶",
+  "pending": false
+ },
+ {
+  "id": "S32",
+  "category": "双处冲突",
+  "text": "把水北换成水湖",
+  "items": [
+   "水杯"
+  ],
+  "reference": "把水杯换成水壶",
+  "pending": false
+ },
+ {
+  "id": "S33",
+  "category": "已存在目标",
+  "text": "将水湖换成手套",
+  "items": [
+   "水壶",
+   "手套"
+  ],
+  "reference": "将水湖换成手套",
+  "pending": false
+ },
+ {
+  "id": "S34",
+  "category": "重复建单",
+  "text": "给我见个清单",
+  "items": null,
+  "reference": "给我建个清单",
+  "pending": false
+ },
+ {
+  "id": "S35",
+  "category": "重复建单",
+  "text": "给我见个清单",
+  "items": [],
+  "reference": "给我见个清单",
+  "pending": false
+ },
+ {
+  "id": "S36",
+  "category": "多音",
+  "text": "添加水背",
+  "items": [],
+  "reference": "添加水背",
+  "pending": false
+ },
+ {
+  "id": "S37",
+  "category": "多操作",
+  "text": "添加水北然后加上纸巾",
+  "items": [],
+  "reference": "添加水北然后加上纸巾",
+  "pending": false
+ },
+ {
+  "id": "S38",
+  "category": "非清单",
+  "text": "今天下雨出门应该带什么",
+  "items": null,
+  "reference": "今天下雨出门应该带什么",
+  "pending": false
+ },
+ {
+  "id": "S39",
+  "category": "合法新项",
+  "text": "添加云台",
+  "items": [
+   "云朵"
+  ],
+  "reference": "添加云台",
+  "pending": false
+ },
+ {
+  "id": "S40",
+  "category": "待确认",
+  "text": "把水湖换成纸巾",
+  "items": [
+   "水壶"
+  ],
+  "reference": "把水湖换成纸巾",
+  "pending": true
+ },
+ {
+  "id": "S41",
+  "category": "短答",
+  "text": "确认",
+  "items": [
+   "雨伞"
+  ],
+  "reference": "确认",
+  "pending": true
+ },
+ {
+  "id": "S42",
+  "category": "多轮取消",
+  "text": "取消",
+  "items": [
+   "雨伞"
+  ],
+  "reference": "取消",
+  "pending": true
+ },
+ {
+  "id": "S43",
+  "category": "易混命令",
+  "text": "田加雨衣",
+  "items": [],
+  "reference": "添加雨衣",
+  "pending": false
+ },
+ {
+  "id": "S44",
+  "category": "漏字",
+  "text": "帮我出门清单",
+  "items": null,
+  "reference": "帮我建出门清单",
+  "pending": false
+ },
+ {
+  "id": "S45",
+  "category": "上下文陷阱",
+  "text": "把水贝换成地图",
+  "items": [
+   "水杯"
+  ],
+  "reference": "把水贝换成地图",
+  "pending": false
+ },
+ {
+  "id": "S46",
+  "category": "上下文陷阱",
+  "text": "把水贝换成地图",
+  "items": [
+   "水贝"
+  ],
+  "reference": "把水贝换成地图",
+  "pending": false
+ }
+]

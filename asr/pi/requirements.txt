@@ -1,0 +1,8 @@
+torch==2.11.0+cpu
+torchaudio==2.11.0+cpu
+numpy>=1.24,<3
+PyYAML
+six
+typeguard>=2.13,<3
+pypinyin==0.55.0
+sounddevice==0.5.3

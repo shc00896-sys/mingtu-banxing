@@ -1,0 +1,73 @@
+{
+ "d_pr": 1,
+ "d_sha": "a650dd30f5447d862228feaa97ad4293b2ac133b",
+ "d_files": {
+  "dialogue/demo.jsonl": "9cd10b6cebd21e7357a8804e10fc3e15504e20060a8ae63ba12ead54e2f377b3",
+  "dialogue/engine.py": "c7fe966e0506a31b8981d24b51609118f74a18b42b7783a7dbacca8a3cd2c151",
+  "dialogue/evaluate.py": "7029f943cf378d03149bd4e99b7102882dbdd3a89ab416e17633d00b23aadda9",
+  "dialogue/faq.py": "1fbaca1544a38b630e31a7b6c7fcef00a2afef197e35cf59663b5c0bb1ddc1f8",
+  "dialogue/README.md": "d9311c63782a61865bd9fe9be3b5c21c2c431e697d052d09a23aeca1fbf3a4e1",
+  "dialogue/__init__.py": "138af2894868ca43d7cb2b94408a62f4547f40d3eaf719b8667fdb9755e618b2",
+  "dialogue/__main__.py": "fb61d37f4fb999571ccfbcf52b4c2ac57c4f0e6f31e81e7015634515d9c6705f",
+  "data/faq/challenge.csv": "0f0e586716b9b8abafc3ef5b631834826656d52e42595c403bfac30d7067eeaa",
+  "data/faq/domain_terms.csv": "4133eb0e3acecb787deee59fceaf02d193a37fbfd2c14180ddb661aff0a2c8ae",
+  "data/faq/evaluation.csv": "16fb87d3262e89f20be95b90689e2390cd81ca4b27ce172900866203ab35eb67",
+  "data/faq/QA.csv": "0e994bffc94a262dc251c2285c5bfe89828488e5566e421031380ef571c09dc9"
+ },
+ "audio": "Windows Microsoft Huihui Desktop TTS; noise adds deterministic white noise; human set in wake parity only",
+ "decoder_beam": 10,
+ "threads": 2,
+ "experiment": {
+  "train": {
+   "positive": {
+    "n": 70,
+    "baseline_wakes": 13,
+    "trained_wakes": 22
+   },
+   "negative": {
+    "n": 292,
+    "baseline_wakes": 0,
+    "trained_wakes": 2
+   }
+  },
+  "validation": {
+   "positive": {
+    "n": 16,
+    "baseline_wakes": 5,
+    "trained_wakes": 6
+   },
+   "negative": {
+    "n": 92,
+    "baseline_wakes": 0,
+    "trained_wakes": 0
+   }
+  },
+  "test": {
+   "positive": {
+    "n": 30,
+    "baseline_wakes": 3,
+    "trained_wakes": 9
+   },
+   "negative": {
+    "n": 357,
+    "baseline_wakes": 0,
+    "trained_wakes": 1
+   }
+  },
+  "regression": {
+   "positive": {
+    "n": 8,
+    "baseline_wakes": 4,
+    "trained_wakes": 5
+   },
+   "negative": {
+    "n": 48,
+    "baseline_wakes": 0,
+    "trained_wakes": 0
+   }
+  },
+  "model_sha256": "15da64962ba4cf46cd494f43a0ac09e9d20a69fa548d71c91373234bf77db978"
+ },
+ "training_refit_sha256": "15da64962ba4cf46cd494f43a0ac09e9d20a69fa548d71c91373234bf77db978",
+ "archived_refit_sha256": "15da64962ba4cf46cd494f43a0ac09e9d20a69fa548d71c91373234bf77db978"
+}
