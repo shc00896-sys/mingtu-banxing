@@ -1,0 +1,112 @@
+{
+  "scope": "actual self-trained neural duration predictor on measured desktop synthetic WAVs; no human comprehension results",
+  "python": "3.10.20",
+  "torch": "2.5.1+cu121",
+  "numpy": "2.2.6",
+  "architecture": "26-32-16-2 tanh MLP, log-duration base plus positive rate exponent",
+  "parameter_count": 1426,
+  "selected_seed": 20261207,
+  "selected_epoch": 31,
+  "model_selection": "validation only, three fixed random seeds; test read only for final reporting",
+  "row_counts": {
+    "train": 300,
+    "validation": 120,
+    "test": 120
+  },
+  "text_counts": {
+    "train": 100,
+    "validation": 40,
+    "test": 40
+  },
+  "split_by": "authored template family and text, all rate variants stay together",
+  "human_participants": 0,
+  "listener_scores_predicted": false,
+  "baselines": {
+    "character_linear": {
+      "train": {
+        "count": 300,
+        "mae_s": 0.3996949979018995,
+        "rmse_s": 0.5192896639600632,
+        "mape": 0.12315648792001603
+      },
+      "validation": {
+        "count": 120,
+        "mae_s": 0.4838635842105396,
+        "rmse_s": 0.6130532217363944,
+        "mape": 0.1452187626093934
+      },
+      "test": {
+        "count": 120,
+        "mae_s": 0.5912818457195919,
+        "rmse_s": 0.798718575798753,
+        "mape": 0.1266222353858908
+      }
+    },
+    "feature_ridge": {
+      "train": {
+        "count": 300,
+        "mae_s": 0.22671492347728237,
+        "rmse_s": 0.3179264976748004,
+        "mape": 0.0701819952742334
+      },
+      "validation": {
+        "count": 120,
+        "mae_s": 0.36141787173133755,
+        "rmse_s": 0.4691377230244135,
+        "mape": 0.12019747736657035
+      },
+      "test": {
+        "count": 120,
+        "mae_s": 0.7346959107708083,
+        "rmse_s": 0.9898369720070967,
+        "mape": 0.14360603331551017
+      }
+    },
+    "monotonic_mlp": {
+      "train": {
+        "count": 300,
+        "mae_s": 0.30889852137522567,
+        "rmse_s": 0.3961940575845557,
+        "mape": 0.10295525910673206
+      },
+      "validation": {
+        "count": 120,
+        "mae_s": 0.38955099927422643,
+        "rmse_s": 0.4924638194779599,
+        "mape": 0.13976218278258626
+      },
+      "test": {
+        "count": 120,
+        "mae_s": 0.973244390738147,
+        "rmse_s": 1.290170864870633,
+        "mape": 0.19234286263243008
+      }
+    }
+  },
+  "ridge_selected_alpha": 10.0,
+  "validation_relative_margin_q90": 0.20424375374376316,
+  "test_upper_bound_coverage": 0.44166666666666665,
+  "export_max_absolute_difference_s": 1.66492119912931e-06,
+  "sources": {
+    "measurements_sha256": "ee3c6dac35c0e38c56144ab58bea536c84f8a159a073420b237d106a6901bf90",
+    "collection": {
+      "scope": "actual native Piper audio-duration measurements on desktop; no listener labels",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "python": "3.10.12",
+      "text_sha256": "6645d1161fe0b29dcb5c2af4e473a341c39bc843fbc92ff9f96624f3e9c480b3",
+      "voice_model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+      "voice_config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+      "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+      "scales": [
+        1.0,
+        1.35,
+        2.0
+      ],
+      "extra_sentence_silence": 0,
+      "one_process_per_scale": true,
+      "human_participants": 0,
+      "human_clarity_scores": null
+    }
+  },
+  "export_sha256": "a9418e75c300ac280bc7db0b54d8b821e1ef578fd107774705c2ea7343f06c44"
+}

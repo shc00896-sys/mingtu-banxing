@@ -1,0 +1,49 @@
+{
+  "study_id": "keyword-874dc546b4cd0e2a",
+  "status": "not_measured",
+  "participants": 0,
+  "submitted_trials": 0,
+  "coding_rule": "assessor marks key slots from preserved verbatim responses; clarity is never inferred",
+  "conditions": {
+    "normal": {
+      "trials": 0,
+      "participants": 0,
+      "coded_trials": 0,
+      "participant_macro_slot_recall": null,
+      "case_exact_rate": null,
+      "clarity_mean": null,
+      "mean_additional_plays": null
+    },
+    "slow": {
+      "trials": 0,
+      "participants": 0,
+      "coded_trials": 0,
+      "participant_macro_slot_recall": null,
+      "case_exact_rate": null,
+      "clarity_mean": null,
+      "mean_additional_plays": null
+    },
+    "budget": {
+      "trials": 0,
+      "participants": 0,
+      "coded_trials": 0,
+      "participant_macro_slot_recall": null,
+      "case_exact_rate": null,
+      "clarity_mean": null,
+      "mean_additional_plays": null
+    },
+    "keyword": {
+      "trials": 0,
+      "participants": 0,
+      "coded_trials": 0,
+      "participant_macro_slot_recall": null,
+      "case_exact_rate": null,
+      "clarity_mean": null,
+      "mean_additional_plays": null
+    }
+  },
+  "participant_condition_means": [],
+  "response_files_sha256": {
+    "output\\final-tts-20261213\\listening\\public\\form-1.jsonl": "dc80eb7321c34480ad0a82fe994a4b5590cb2b0ce40d72303f1258f8b00a7832"
+  }
+}

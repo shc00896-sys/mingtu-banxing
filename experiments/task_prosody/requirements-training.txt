@@ -1,0 +1,3 @@
+# Training only. Runtime inference uses Python standard library, no torch/numpy.
+numpy==2.2.6
+torch==2.5.1

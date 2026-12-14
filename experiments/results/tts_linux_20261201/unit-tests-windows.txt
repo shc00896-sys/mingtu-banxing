@@ -1,0 +1,24 @@
+test_batch_backend_joins_the_same_segments (test_tts.TtsTest) ... ok
+test_control_actions_are_silent_without_initializing_backend (test_tts.TtsTest) ... ok
+test_failure_timeout_or_silence_never_returns_partial_audio (test_tts.TtsTest) ... ok
+test_invalid_text_rate_and_event_do_not_call_backend (test_tts.TtsTest) ... ok
+test_joined_wav_contains_exact_silence_and_rate_is_forwarded (test_tts.TtsTest) ... ok
+test_jsonl_invalid_line_does_not_drop_following_valid_turn (test_tts.TtsTest) ... ok
+test_missing_neural_interpreter_is_an_explicit_failure (test_tts.TtsTest) ... ok
+test_phone_readout_steps_and_decimal_preservation (test_tts.TtsTest) ... ok
+test_repeat_uses_the_text_supplied_by_d (test_tts.TtsTest) ... ok
+test_segmentation_preserves_all_normalized_characters (test_tts.TtsTest) ... ok
+test_truncated_wave_is_rejected (test_tts.TtsTest) ... ok
+test_audio_hash_failure_stops_packet_preparation (test_tts_delivery.DeliveryTest) ... ok
+test_completed_anonymous_form_uses_private_key_for_scoring (test_tts_delivery.DeliveryTest) ... ok
+test_evaluation_cannot_overwrite_completed_or_empty_forms (test_tts_delivery.DeliveryTest) ... ok
+test_public_packet_contains_no_answers_and_unfilled_rows_are_not_results (test_tts_delivery.DeliveryTest) ... ok
+test_service_number_next_to_chinese_is_spoken_digit_by_digit (test_tts_delivery.DeliveryTest) ... ok
+test_duplicate_responses_are_not_double_counted (test_tts_listening.ListeningTest) ... ok
+test_empty_form_is_not_a_measurement (test_tts_listening.ListeningTest) ... ok
+test_scores_only_actual_exact_target_responses (test_tts_listening.ListeningTest) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.541s
+
+OK

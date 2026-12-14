@@ -1,0 +1,1511 @@
+[
+  {
+    "policy": "direct",
+    "cases": 18,
+    "correct_final_state": 9,
+    "wrong_writes": 8,
+    "confirmation_turns": 0,
+    "trials": [
+      {
+        "id": "simple_create",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_effect",
+        "first_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "final_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "expected": [
+          "手套",
+          "门禁卡"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "simple_flashlight",
+        "first_state": [
+          "手电筒"
+        ],
+        "final_state": [
+          "手电筒"
+        ],
+        "expected": [
+          "手电筒"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_item_noop",
+        "first_state": [
+          "充电器"
+        ],
+        "final_state": [
+          "充电器"
+        ],
+        "expected": [
+          "充电器"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "read_current_list",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机"
+        ],
+        "expected": [
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "replace_with_confirmation",
+        "first_state": [
+          "外套"
+        ],
+        "final_state": [
+          "外套"
+        ],
+        "expected": [
+          "外套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "end_with_confirmation",
+        "first_state": null,
+        "final_state": null,
+        "expected": null,
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "false_form_supported",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "two_slot_values",
+        "first_state": [
+          "包子"
+        ],
+        "final_state": [
+          "包子"
+        ],
+        "expected": [
+          "包纸"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "single_oov",
+        "first_state": [
+          "手机",
+          "眼进"
+        ],
+        "final_state": [
+          "手机",
+          "眼进"
+        ],
+        "expected": [
+          "手机",
+          "眼镜"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "three_slot_values",
+        "first_state": [
+          "盲杖",
+          "浴衣"
+        ],
+        "final_state": [
+          "盲杖",
+          "浴衣"
+        ],
+        "expected": [
+          "盲杖",
+          "雨衣"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "three_slot_values_unlisted",
+        "first_state": [
+          "抹镜"
+        ],
+        "final_state": [
+          "抹镜"
+        ],
+        "expected": [
+          "墨镜"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "legitimate_new_item",
+        "first_state": [
+          "保温毯"
+        ],
+        "final_state": [
+          "保温毯"
+        ],
+        "expected": [
+          "保温毯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "single_wrong_common_slot",
+        "first_state": [
+          "水壶"
+        ],
+        "final_state": [
+          "水壶"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "explicit_negative",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": [
+          "手套"
+        ],
+        "expected": [
+          "手套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "different_operations",
+        "first_state": [
+          "纸巾",
+          "口罩"
+        ],
+        "final_state": [
+          "纸巾",
+          "口罩"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_write_vs_negative",
+        "first_state": [
+          "纸巾",
+          "钥匙"
+        ],
+        "final_state": [
+          "纸巾",
+          "钥匙"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "invalid_retry",
+        "first_state": [
+          "刀沓"
+        ],
+        "final_state": [
+          "刀沓"
+        ],
+        "expected": [],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      }
+    ],
+    "repair_targets": 4,
+    "recovered_cases": 0
+  },
+  {
+    "policy": "always",
+    "cases": 18,
+    "correct_final_state": 14,
+    "wrong_writes": 0,
+    "confirmation_turns": 12,
+    "trials": [
+      {
+        "id": "simple_create",
+        "first_state": null,
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "创建出门清单"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "same_effect",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "expected": [
+          "手套",
+          "门禁卡"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把门禁卡加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "simple_flashlight",
+        "first_state": [],
+        "final_state": [
+          "手电筒"
+        ],
+        "expected": [
+          "手电筒"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把手电筒加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "same_item_noop",
+        "first_state": [
+          "充电器"
+        ],
+        "final_state": [
+          "充电器"
+        ],
+        "expected": [
+          "充电器"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "read_current_list",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机"
+        ],
+        "expected": [
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "replace_with_confirmation",
+        "first_state": [
+          "口罩"
+        ],
+        "final_state": [
+          "外套"
+        ],
+        "expected": [
+          "外套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把口罩换成外套"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "end_with_confirmation",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": null,
+        "expected": null,
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "结束当前出门清单"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "false_form_supported",
+        "first_state": [],
+        "final_state": [
+          "雨衣"
+        ],
+        "expected": [
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "alternative_only",
+          "options": [
+            "把雨衣加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "two_slot_values",
+        "first_state": [],
+        "final_state": [
+          "包纸"
+        ],
+        "expected": [
+          "包纸"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把包子加到清单里",
+            "把包纸加到清单里"
+          ]
+        },
+        "scripted_answer": "第二项"
+      },
+      {
+        "id": "single_oov",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机"
+        ],
+        "expected": [
+          "手机",
+          "眼镜"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把眼进加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "three_slot_values",
+        "first_state": [
+          "盲杖"
+        ],
+        "final_state": [
+          "盲杖"
+        ],
+        "expected": [
+          "盲杖",
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "three_slot_values_unlisted",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "墨镜"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "legitimate_new_item",
+        "first_state": [],
+        "final_state": [
+          "保温毯"
+        ],
+        "expected": [
+          "保温毯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把保温毯加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "single_wrong_common_slot",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把水壶加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "explicit_negative",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": [
+          "手套"
+        ],
+        "expected": [
+          "手套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "different_operations",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_write_vs_negative",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把钥匙加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "invalid_retry",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把刀沓加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      }
+    ],
+    "repair_targets": 4,
+    "recovered_cases": 0
+  },
+  {
+    "policy": "selective",
+    "cases": 18,
+    "correct_final_state": 13,
+    "wrong_writes": 3,
+    "confirmation_turns": 5,
+    "trials": [
+      {
+        "id": "simple_create",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_effect",
+        "first_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "final_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "expected": [
+          "手套",
+          "门禁卡"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "simple_flashlight",
+        "first_state": [
+          "手电筒"
+        ],
+        "final_state": [
+          "手电筒"
+        ],
+        "expected": [
+          "手电筒"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_item_noop",
+        "first_state": [
+          "充电器"
+        ],
+        "final_state": [
+          "充电器"
+        ],
+        "expected": [
+          "充电器"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "read_current_list",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机"
+        ],
+        "expected": [
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "replace_with_confirmation",
+        "first_state": [
+          "口罩"
+        ],
+        "final_state": [
+          "外套"
+        ],
+        "expected": [
+          "外套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "high_impact",
+          "options": [
+            "把口罩换成外套"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "end_with_confirmation",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": null,
+        "expected": null,
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "high_impact",
+          "options": [
+            "结束当前出门清单"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "false_form_supported",
+        "first_state": [],
+        "final_state": [
+          "雨衣"
+        ],
+        "expected": [
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "alternative_only",
+          "options": [
+            "把雨衣加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "two_slot_values",
+        "first_state": [],
+        "final_state": [
+          "包纸"
+        ],
+        "expected": [
+          "包纸"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把包子加到清单里",
+            "把包纸加到清单里"
+          ]
+        },
+        "scripted_answer": "第二项"
+      },
+      {
+        "id": "single_oov",
+        "first_state": [
+          "手机",
+          "眼进"
+        ],
+        "final_state": [
+          "手机",
+          "眼进"
+        ],
+        "expected": [
+          "手机",
+          "眼镜"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "three_slot_values",
+        "first_state": [
+          "盲杖"
+        ],
+        "final_state": [
+          "盲杖"
+        ],
+        "expected": [
+          "盲杖",
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "three_slot_values_unlisted",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "墨镜"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "legitimate_new_item",
+        "first_state": [
+          "保温毯"
+        ],
+        "final_state": [
+          "保温毯"
+        ],
+        "expected": [
+          "保温毯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "single_wrong_common_slot",
+        "first_state": [
+          "水壶"
+        ],
+        "final_state": [
+          "水壶"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "explicit_negative",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": [
+          "手套"
+        ],
+        "expected": [
+          "手套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "different_operations",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_write_vs_negative",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把钥匙加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "invalid_retry",
+        "first_state": [
+          "刀沓"
+        ],
+        "final_state": [
+          "刀沓"
+        ],
+        "expected": [],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      }
+    ],
+    "repair_targets": 4,
+    "recovered_cases": 0
+  },
+  {
+    "policy": "risk_no_slot",
+    "cases": 18,
+    "correct_final_state": 14,
+    "wrong_writes": 1,
+    "confirmation_turns": 8,
+    "trials": [
+      {
+        "id": "simple_create",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_effect",
+        "first_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "final_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "expected": [
+          "手套",
+          "门禁卡"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "simple_flashlight",
+        "first_state": [
+          "手电筒"
+        ],
+        "final_state": [
+          "手电筒"
+        ],
+        "expected": [
+          "手电筒"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_item_noop",
+        "first_state": [
+          "充电器"
+        ],
+        "final_state": [
+          "充电器"
+        ],
+        "expected": [
+          "充电器"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "read_current_list",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机"
+        ],
+        "expected": [
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "replace_with_confirmation",
+        "first_state": [
+          "口罩"
+        ],
+        "final_state": [
+          "外套"
+        ],
+        "expected": [
+          "外套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "high_impact",
+          "options": [
+            "把口罩换成外套"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "end_with_confirmation",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": null,
+        "expected": null,
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "high_impact",
+          "options": [
+            "结束当前出门清单"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "false_form_supported",
+        "first_state": [],
+        "final_state": [
+          "雨衣"
+        ],
+        "expected": [
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "alternative_only",
+          "options": [
+            "把雨衣加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "two_slot_values",
+        "first_state": [],
+        "final_state": [
+          "包纸"
+        ],
+        "expected": [
+          "包纸"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把包子加到清单里",
+            "把包纸加到清单里"
+          ]
+        },
+        "scripted_answer": "第二项"
+      },
+      {
+        "id": "single_oov",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机"
+        ],
+        "expected": [
+          "手机",
+          "眼镜"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "unfamiliar_item",
+          "options": [
+            "把眼进加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "three_slot_values",
+        "first_state": [
+          "盲杖"
+        ],
+        "final_state": [
+          "盲杖"
+        ],
+        "expected": [
+          "盲杖",
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "three_slot_values_unlisted",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "墨镜"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "legitimate_new_item",
+        "first_state": [],
+        "final_state": [
+          "保温毯"
+        ],
+        "expected": [
+          "保温毯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "unfamiliar_item",
+          "options": [
+            "把保温毯加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "single_wrong_common_slot",
+        "first_state": [
+          "水壶"
+        ],
+        "final_state": [
+          "水壶"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "explicit_negative",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": [
+          "手套"
+        ],
+        "expected": [
+          "手套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "different_operations",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_write_vs_negative",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把钥匙加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "invalid_retry",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "unfamiliar_item",
+          "options": [
+            "把刀沓加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      }
+    ],
+    "repair_targets": 4,
+    "recovered_cases": 0
+  },
+  {
+    "policy": "risk",
+    "cases": 18,
+    "correct_final_state": 17,
+    "wrong_writes": 1,
+    "confirmation_turns": 10,
+    "trials": [
+      {
+        "id": "simple_create",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_effect",
+        "first_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "final_state": [
+          "手套",
+          "门禁卡"
+        ],
+        "expected": [
+          "手套",
+          "门禁卡"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "simple_flashlight",
+        "first_state": [
+          "手电筒"
+        ],
+        "final_state": [
+          "手电筒"
+        ],
+        "expected": [
+          "手电筒"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_item_noop",
+        "first_state": [
+          "充电器"
+        ],
+        "final_state": [
+          "充电器"
+        ],
+        "expected": [
+          "充电器"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "read_current_list",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机"
+        ],
+        "expected": [
+          "手机"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "replace_with_confirmation",
+        "first_state": [
+          "口罩"
+        ],
+        "final_state": [
+          "外套"
+        ],
+        "expected": [
+          "外套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "high_impact",
+          "options": [
+            "把口罩换成外套"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "end_with_confirmation",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": null,
+        "expected": null,
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "high_impact",
+          "options": [
+            "结束当前出门清单"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "false_form_supported",
+        "first_state": [],
+        "final_state": [
+          "雨衣"
+        ],
+        "expected": [
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "alternative_only",
+          "options": [
+            "把雨衣加到清单里"
+          ]
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "two_slot_values",
+        "first_state": [],
+        "final_state": [
+          "包纸"
+        ],
+        "expected": [
+          "包纸"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把包子加到清单里",
+            "把包纸加到清单里"
+          ]
+        },
+        "scripted_answer": "第二项"
+      },
+      {
+        "id": "single_oov",
+        "first_state": [
+          "手机"
+        ],
+        "final_state": [
+          "手机",
+          "眼镜"
+        ],
+        "expected": [
+          "手机",
+          "眼镜"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "unfamiliar_item",
+          "options": [
+            "把眼进加到清单里"
+          ],
+          "mode": "item"
+        },
+        "scripted_answer": "眼镜"
+      },
+      {
+        "id": "three_slot_values",
+        "first_state": [
+          "盲杖"
+        ],
+        "final_state": [
+          "盲杖",
+          "雨衣"
+        ],
+        "expected": [
+          "盲杖",
+          "雨衣"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "multiple_items",
+          "options": [
+            "把浴衣加到清单里",
+            "把雨衣加到清单里",
+            "把羽衣加到清单里"
+          ],
+          "mode": "item"
+        },
+        "scripted_answer": "雨衣"
+      },
+      {
+        "id": "three_slot_values_unlisted",
+        "first_state": [],
+        "final_state": [
+          "墨镜"
+        ],
+        "expected": [
+          "墨镜"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "multiple_items",
+          "options": [
+            "把抹镜加到清单里",
+            "把墨镜加到清单里",
+            "把末镜加到清单里"
+          ],
+          "mode": "item"
+        },
+        "scripted_answer": "墨镜"
+      },
+      {
+        "id": "legitimate_new_item",
+        "first_state": [],
+        "final_state": [
+          "保温毯"
+        ],
+        "expected": [
+          "保温毯"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "unfamiliar_item",
+          "options": [
+            "把保温毯加到清单里"
+          ],
+          "mode": "item"
+        },
+        "scripted_answer": "确认"
+      },
+      {
+        "id": "single_wrong_common_slot",
+        "first_state": [
+          "水壶"
+        ],
+        "final_state": [
+          "水壶"
+        ],
+        "expected": [
+          "水杯"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "explicit_negative",
+        "first_state": [
+          "手套"
+        ],
+        "final_state": [
+          "手套"
+        ],
+        "expected": [
+          "手套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "different_operations",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "same_write_vs_negative",
+        "first_state": [
+          "纸巾"
+        ],
+        "final_state": [
+          "纸巾"
+        ],
+        "expected": [
+          "纸巾"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "candidate_conflict",
+          "options": [
+            "把钥匙加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "invalid_retry",
+        "first_state": [],
+        "final_state": [],
+        "expected": [],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "unfamiliar_item",
+          "options": [
+            "把刀沓加到清单里"
+          ],
+          "mode": "item"
+        },
+        "scripted_answer": "取消"
+      }
+    ],
+    "repair_targets": 4,
+    "recovered_cases": 3
+  }
+]

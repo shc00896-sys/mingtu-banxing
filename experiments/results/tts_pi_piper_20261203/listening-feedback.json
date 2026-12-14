@@ -1,0 +1,10 @@
+{
+  "source_file": "e-piper-armhf-01-listening-feedback.txt",
+  "source_sha256": "5e53b509fc1b746d880c7cd1a092bc5d68da9fceea29b142e40207a90cf95ea6",
+  "quote": "E 岗 Piper ARM32 树莓派试听反馈\n\n在树莓派上生成的正常版和慢速版均已试听。合成语音听感自然，慢速合适。两条试听音频均未听到杂音或截断。\n\n本轮使用 piper-native-cli，正常版与慢速版均成功合成。15 条评估均成功，单条合成耗时约 2.36–12.77 秒。\n对应结果包为 pi-piper-armhf-01.tar.gz。",
+  "classification": "onsite qualitative playback of Pi-generated normal/slow files",
+  "scored_participant_count": null,
+  "mean_clarity": null,
+  "recall_accuracy": null,
+  "limits": "no numerical score or rater count supplied for this native Pi run; earlier three-person desktop-audio scores are a separate stage"
+}

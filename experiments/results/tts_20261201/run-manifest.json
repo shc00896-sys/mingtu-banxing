@@ -1,0 +1,20 @@
+{
+  "python": "3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "scope": "desktop CPU and Windows SAPI only",
+  "code_sha256_lf_normalized": {
+    "tts/backends.py": "0bd43757f3499c181dbafd80b4f60e4c090a0301609c8783fe8894334115e407",
+    "tts/build_prompts.py": "0fd61f60759b92ed452496491678fb2c569409c7e6c9013f2a5aadf5edae2c1e",
+    "tts/engine.py": "5baed3b8c8bf9e802729ae69edd9c0e7bdf7a13902e71e0ac1ae7fe59cb01210",
+    "tts/evaluate.py": "e07c507a0a94ca5f3c489e99ce3c790fd857d8af2b0fb5505a1e186e57335485",
+    "tts/probe_dialogue.py": "3b048276b4d239ad72c4f9f4fbc7926c2887bfb30885d3f72eb01929d3d6169c",
+    "tts/score_listening.py": "cc39fae4dfc2b203a244ce071d8ef94cd092afb8a7127970694b1f1aa83ca8c8",
+    "tts/tacotron.py": "1fb31e3029bf79f32ed308c1827fa3e2b49afd8f5dab7e6ff032090aae6fb944",
+    "tts/tacotron_worker.py": "f1b956f4288a33a2ba44dd513d620ab904b1c5e9e0e13acf47d6c8a8a9ef6623",
+    "tts/text.py": "f140d623c8bae240f8494bb901f8ecc16a9bfe40455694e71e3141c50e252a13",
+    "tts/__init__.py": "e6143b2e05fad4cd4a92a13f05096a0a575bf4f06357096f05ae89c01e5cfae5",
+    "tts/__main__.py": "d15d31b3a8fc12587be379643b3bd6820a258425651bb2083f0ae13431988695"
+  },
+  "unit_tests_exit_code": 0,
+  "dialogue_reference_commit": "a650dd30f5447d862228feaa97ad4293b2ac133b"
+}

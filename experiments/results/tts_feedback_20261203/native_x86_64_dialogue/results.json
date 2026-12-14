@@ -1,0 +1,374 @@
+{
+  "measured_at_utc": "2026-12-03T00:26:22.091343+00:00",
+  "scope": "actual D text engine to actual TTS WAV; no ASR, perception or device playback",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "python_pointer_bits": 64,
+  "dialogue_file_hashes_lf_normalized": {
+    "dialogue/engine.py": "c7fe966e0506a31b8981d24b51609118f74a18b42b7783a7dbacca8a3cd2c151",
+    "dialogue/faq.py": "1fbaca1544a38b630e31a7b6c7fcef00a2afef197e35cf59663b5c0bb1ddc1f8",
+    "data/faq/QA.csv": "0e994bffc94a262dc251c2285c5bfe89828488e5566e421031380ef571c09dc9"
+  },
+  "turns": [
+    {
+      "input_text": "帮我建个出门清单",
+      "dialogue": {
+        "turn_id": "d-e-01",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已创建出门清单。你想带什么？",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-01",
+        "text": "已创建出门清单。你想带什么？",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已创建出门清单。",
+            "pause_ms": 320,
+            "synthesis_ms": 18.358,
+            "audio_duration_s": 1.6138,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+            "batch_subprocess_ms": 931.844,
+            "cpu_model_reused_within_request": false,
+            "resident_across_requests": false
+          },
+          {
+            "text": "你想带什么?",
+            "pause_ms": 0,
+            "synthesis_ms": 14.506,
+            "audio_duration_s": 1.5906,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+            "batch_subprocess_ms": 0,
+            "cpu_model_reused_within_request": true,
+            "resident_across_requests": false
+          }
+        ],
+        "audio": "audio/d-e-01.wav",
+        "pcm_gain": 0.75,
+        "backend": "piper-native-cli",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 77712,
+        "duration_s": 3.5244,
+        "peak": 24575,
+        "rms": 4583.283,
+        "sha256": "a9a253a3f8944615b8e611d4c25dc12b77f7ef8ceb546e2eedce4fcda90b5d30",
+        "tts_ms": 1336.939
+      }
+    },
+    {
+      "input_text": "把水杯也加上",
+      "dialogue": {
+        "turn_id": "d-e-02",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已把水杯加到清单里。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "水杯"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-02",
+        "text": "已把水杯加到清单里。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已把水杯加到清单里。",
+            "pause_ms": 0,
+            "synthesis_ms": 15.351,
+            "audio_duration_s": 2.2175,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+            "batch_subprocess_ms": 525.404,
+            "cpu_model_reused_within_request": false,
+            "resident_across_requests": false
+          }
+        ],
+        "audio": "audio/d-e-02.wav",
+        "pcm_gain": 0.75,
+        "backend": "piper-native-cli",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 48896,
+        "duration_s": 2.2175,
+        "peak": 24575,
+        "rms": 4489.328,
+        "sha256": "92b6df275b8e9f5ba735aa9536fe563c51158d4d41b5c75d21f230cd23c90dfd",
+        "tts_ms": 674.319
+      }
+    },
+    {
+      "input_text": "把水杯换成雨伞",
+      "dialogue": {
+        "turn_id": "d-e-03",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已把水杯换成雨伞。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-03",
+        "text": "已把水杯换成雨伞。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已把水杯换成雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 12.226,
+            "audio_duration_s": 1.9389,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+            "batch_subprocess_ms": 472.653,
+            "cpu_model_reused_within_request": false,
+            "resident_across_requests": false
+          }
+        ],
+        "audio": "audio/d-e-03.wav",
+        "pcm_gain": 0.75,
+        "backend": "piper-native-cli",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 42752,
+        "duration_s": 1.9389,
+        "peak": 24575,
+        "rms": 4097.912,
+        "sha256": "2174df7eb89d2e5730684786965f9548cdb50b15625dcb2d988c91b11568c402",
+        "tts_ms": 600.218
+      }
+    },
+    {
+      "input_text": "清单里有什么",
+      "dialogue": {
+        "turn_id": "d-e-04",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "清单里有雨伞。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "normal",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-04",
+        "text": "清单里有雨伞。",
+        "speech_rate": "normal",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "清单里有雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 11.495,
+            "audio_duration_s": 1.3468,
+            "voice": "local-piper-model",
+            "length_scale": 1.0,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+            "batch_subprocess_ms": 413.219,
+            "cpu_model_reused_within_request": false,
+            "resident_across_requests": false
+          }
+        ],
+        "audio": "audio/d-e-04.wav",
+        "pcm_gain": 0.75,
+        "backend": "piper-native-cli",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 29696,
+        "duration_s": 1.3468,
+        "peak": 24575,
+        "rms": 4211.849,
+        "sha256": "fd658cc515ef2e97be121023b13cd4dfe226a8c836ccc007c3c2107d551eecd9",
+        "tts_ms": 541.708
+      }
+    },
+    {
+      "input_text": "慢一点，再读一遍",
+      "dialogue": {
+        "turn_id": "d-e-05",
+        "route": "playback",
+        "status": "ok",
+        "reply_text": null,
+        "action": "repeat",
+        "repeat_text": "清单里有雨伞。",
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-05",
+        "text": "清单里有雨伞。",
+        "speech_rate": "slow",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "清单里有雨伞。",
+            "pause_ms": 0,
+            "synthesis_ms": 16.738,
+            "audio_duration_s": 1.9969,
+            "voice": "local-piper-model",
+            "length_scale": 2.0,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+            "batch_subprocess_ms": 574.729,
+            "cpu_model_reused_within_request": false,
+            "resident_across_requests": false
+          }
+        ],
+        "audio": "audio/d-e-05.wav",
+        "pcm_gain": 0.75,
+        "backend": "piper-native-cli",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 44032,
+        "duration_s": 1.9969,
+        "peak": 24575,
+        "rms": 4207.103,
+        "sha256": "b4d50471fd802def3045e1c1cf4d341a4775732828e865ecb91454c4b658a3cd",
+        "tts_ms": 732.776
+      }
+    },
+    {
+      "input_text": "停止播报",
+      "dialogue": {
+        "turn_id": "d-e-06",
+        "route": "playback",
+        "status": "ok",
+        "reply_text": null,
+        "action": "stop",
+        "repeat_text": null,
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": [
+          "雨伞"
+        ],
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "status": "control",
+        "action": "stop",
+        "audio": null,
+        "speech_rate": "slow",
+        "turn_id": "d-e-06"
+      }
+    },
+    {
+      "input_text": "结束清单",
+      "dialogue": {
+        "turn_id": "d-e-07",
+        "route": "task",
+        "status": "ok",
+        "reply_text": "已结束出门清单。",
+        "action": null,
+        "repeat_text": null,
+        "speech_rate": "slow",
+        "reply_style": "neutral",
+        "speaker_status": "unknown",
+        "checklist": null,
+        "faq": null,
+        "faq_score": null
+      },
+      "tts": {
+        "turn_id": "d-e-07",
+        "text": "已结束出门清单。",
+        "speech_rate": "slow",
+        "optimized": true,
+        "segments": [
+          {
+            "text": "已结束出门清单。",
+            "pause_ms": 0,
+            "synthesis_ms": 94.372,
+            "audio_duration_s": 2.1595,
+            "voice": "local-piper-model",
+            "length_scale": 2.0,
+            "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+            "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+            "executable_sha256": "12672a94ca6716e5a8f335cfa68bf43bd9a33284960e3f9d16b85090bf7aab6b",
+            "batch_subprocess_ms": 500.662,
+            "cpu_model_reused_within_request": false,
+            "resident_across_requests": false
+          }
+        ],
+        "audio": "audio/d-e-07.wav",
+        "pcm_gain": 0.75,
+        "backend": "piper-native-cli",
+        "status": "ok",
+        "sample_rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "frames": 47616,
+        "duration_s": 2.1595,
+        "peak": 24575,
+        "rms": 4867.322,
+        "sha256": "12f71b861bf85c2fa1be3f42e4d271fd6db90f995517f2f73b85fd53adc5e21c",
+        "tts_ms": 730.468
+      }
+    }
+  ]
+}

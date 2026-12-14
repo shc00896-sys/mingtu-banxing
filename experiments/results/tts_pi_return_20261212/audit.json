@@ -1,0 +1,212 @@
+{
+  "source_zip_sha256": "f60dcb1c0b11bff9f47d9926203608a08c9db134971fdcee722efb0aa6421417",
+  "scope": "returned Pi files and scripted controller logs; not human or physical microphone validation",
+  "version_attribution": "leader note names 22559eb; no complete device git dump",
+  "human_participants": 0,
+  "human_clarity": null,
+  "physical_microphone_tested": false,
+  "E_generation": {
+    "device": {
+      "platform": "Linux-6.18.60+rpt-rpi-v8-aarch64-with-glibc2.41",
+      "python": "3.13.5",
+      "python_pointer_bits": 32,
+      "scope": "file generation only"
+    },
+    "valid_wavs": 4,
+    "control_only": 1,
+    "partial_replay": [
+      {
+        "turn_id": "task-02",
+        "text": "水杯、",
+        "total_task_ms": 51.826,
+        "duration_s": 1.1262,
+        "source_pcm_slice_identical": true
+      },
+      {
+        "turn_id": "task-04",
+        "text": "八零零零。",
+        "total_task_ms": 61.719,
+        "duration_s": 1.3235,
+        "source_pcm_slice_identical": true
+      }
+    ]
+  },
+  "scripted_D_playback": {
+    "turns": 9,
+    "completed": 9,
+    "state_checks_matched": 9,
+    "dialogue_commit_reported": "462c8f6",
+    "input": "scripted text",
+    "nine_wav_bytes_returned": false
+  },
+  "A_stop": {
+    "runs": [
+      {
+        "run": "stop-results",
+        "early_control_return": false,
+        "player_exit_ms": 102.6,
+        "player_exit_origin": "control_input",
+        "stop_requested_to_exit_ms": 102.0,
+        "control_result_ms": 3383.0
+      },
+      {
+        "run": "old-2",
+        "early_control_return": false,
+        "player_exit_ms": 102.7,
+        "player_exit_origin": "control_input",
+        "stop_requested_to_exit_ms": 102.1,
+        "control_result_ms": 3005.9
+      },
+      {
+        "run": "old-3",
+        "early_control_return": false,
+        "player_exit_ms": 102.6,
+        "player_exit_origin": "control_input",
+        "stop_requested_to_exit_ms": 102.0,
+        "control_result_ms": 3054.7
+      },
+      {
+        "run": "new-1",
+        "early_control_return": true,
+        "player_exit_ms": 102.9,
+        "player_exit_origin": "control_input",
+        "stop_requested_to_exit_ms": 102.1,
+        "control_result_ms": 111.0
+      },
+      {
+        "run": "new-2",
+        "early_control_return": true,
+        "player_exit_ms": 102.7,
+        "player_exit_origin": "control_input",
+        "stop_requested_to_exit_ms": 102.1,
+        "control_result_ms": 110.9
+      },
+      {
+        "run": "new-3",
+        "early_control_return": true,
+        "player_exit_ms": 102.8,
+        "player_exit_origin": "control_input",
+        "stop_requested_to_exit_ms": 102.2,
+        "control_result_ms": 111.0
+      }
+    ],
+    "n_per_condition": 3,
+    "metric": "process exit and controller return, not acoustic latency",
+    "queued": {
+      "median_player_exit_ms": 102.6,
+      "median_control_result_ms": 3054.7
+    },
+    "early_return": {
+      "median_player_exit_ms": 102.8,
+      "median_control_result_ms": 111.0
+    }
+  },
+  "A_first_play_producer_table": {
+    "scope": "CSV only; per-trial underlying events/audio not returned",
+    "kept_original_pause_ms_reported_in_note": 320,
+    "n_per_condition": 3,
+    "whole": {
+      "median_first_play_ms": 4891.9,
+      "median_complete_ms": 9403.9,
+      "max_sampled_pss_kib": 143428
+    },
+    "segmented": {
+      "median_first_play_ms": 3805.9,
+      "median_complete_ms": 8703.5,
+      "max_sampled_pss_kib": 151144
+    }
+  },
+  "jsonl_events_total": 202,
+  "original_members": [
+    {
+      "path": "给E岗.txt",
+      "bytes": 815,
+      "sha256": "d9ddf709bef1b4a8d00b082de57e35a6e7f3ac74dd7938f496588e93498715cb"
+    },
+    {
+      "path": "E-results/device.json",
+      "bytes": 144,
+      "sha256": "b35d5837db4c8a950fd7df9c5dfdaa8aba08ef5b810d62855c17ae7c5c944275"
+    },
+    {
+      "path": "E-results/run.log",
+      "bytes": 106,
+      "sha256": "9ce3deea593ed28d34b9e9bcb3ce5127cf6b6a2a1434a2293d60538dfd91700b"
+    },
+    {
+      "path": "E-results/run/events.jsonl",
+      "bytes": 18918,
+      "sha256": "6ee626062bd2240b38c630712fb63539455ccdc1f2d7935470e31a985b1eaeaa"
+    },
+    {
+      "path": "E-results/run/audio/c8801399b01545bb966a10d52a423daf.wav",
+      "bytes": 58412,
+      "sha256": "91ac18e62e4c8a2e7f2befa39934d6f60f45add1c11a95ac7e144132344e891d"
+    },
+    {
+      "path": "E-results/run/audio/ccc50c0007ad4c0eae494fe74d40d094.wav",
+      "bytes": 229626,
+      "sha256": "6117fe03e784ad19bbf6992d26215863298d26b60f95deb89180d6a5fddaa87e"
+    },
+    {
+      "path": "E-results/run/audio/9e1d903a4a1246039915814b38b08473.wav",
+      "bytes": 280370,
+      "sha256": "28283638cac01c57713cbf5b2b59c49e414b37be14374d1dcf5f787c46e6a405"
+    },
+    {
+      "path": "E-results/run/audio/84fda95731e94b7b97219184e1cd38cd.wav",
+      "bytes": 49708,
+      "sha256": "854d1fa13cd829f1392df3d47fdbabb175ffa86532115d36a3568446daebbf3f"
+    },
+    {
+      "path": "主控播放/D-events.jsonl",
+      "bytes": 32706,
+      "sha256": "6b5ef10d04d2a8e94f577eaec167233782a3ef16c166e8946f14da181ad3a3d9"
+    },
+    {
+      "path": "主控打断/schedule/stop-results/events.jsonl",
+      "bytes": 10882,
+      "sha256": "9556ad6f3956a0a8ea05d1cafb8a2393d656c3589e3d6633f92af8a4c4a6a8ed"
+    },
+    {
+      "path": "主控打断/schedule/old-2/events.jsonl",
+      "bytes": 10894,
+      "sha256": "2b3aeb6a970e0dae1b588cfdf623d568534e00e3c5d45cb3c10f8cd47948ccd3"
+    },
+    {
+      "path": "主控打断/schedule/old-3/events.jsonl",
+      "bytes": 10884,
+      "sha256": "fb71b74b1933dce79b4fd93e1456268499cf440afadd8b5df5a89a747368ec65"
+    },
+    {
+      "path": "主控打断/stop-test/new-1/events.jsonl",
+      "bytes": 10891,
+      "sha256": "beb0eb5af23a846021b010265d27488dbc1f313d305a609c934c1cde108cbaaa"
+    },
+    {
+      "path": "主控打断/stop-test/new-2/events.jsonl",
+      "bytes": 10894,
+      "sha256": "d904e7e40835618d21fb586f6b2fa1a0a43001fe2319cf1a6f82c2d0df861feb"
+    },
+    {
+      "path": "主控打断/stop-test/new-3/events.jsonl",
+      "bytes": 10893,
+      "sha256": "d07bbac2dee94f57dc62c306bec9575e6c6305b7de0c27427b274b6575c0becf"
+    },
+    {
+      "path": "A_播放打断.csv",
+      "bytes": 301,
+      "sha256": "4f3c03239d3d2c01861099e018a78cc006187598cc1d7f3898a13fdf59978bef"
+    },
+    {
+      "path": "A_分段首播.csv",
+      "bytes": 326,
+      "sha256": "1d0f750549c15d8452d237b819176984884a8a1fd85cd12a813074131674c585"
+    },
+    {
+      "path": "E_局部重读.csv",
+      "bytes": 287,
+      "sha256": "bcfd1bb9949e91b8dd60ecc3a569977c5f0cadbb6ea072cd3658f8fce830cc7c"
+    }
+  ]
+}

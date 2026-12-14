@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "2294b159d0546f96e36ba0c6892ad85d73b4e38e31e8f3f5de019360256652e1",
+  "zip_members_sha256": {
+    "播放说明.txt": "ac68a8de071b8dd94746056c8bd2d5d32ca10ce4ef5082eed6f9234da6719c4b",
+    "pi-keyword-01.tar.gz": "3bf7636670ec93724bb42078ae18c599b40be06bc394ce5c7bcf09d818861d69",
+    "play.jsonl": "b773ee53cdd1a8caa91d2a7a2028073b2354440381e56623bda9deed33d8b708",
+    "合成明细.csv": "3af85c59e0f71155dbebaa4410de4cd8eb83eaec5e0bf19494eb012df03e0b9d",
+    "SHA256SUMS": "827141c5353e630c7ddc72b40c763b0344f8d69ffbe5ab90137b687c08420196"
+  },
+  "platform": "Linux-6.18.60+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "python": "3.13.5",
+  "python_pointer_bits": 32,
+  "validated_wav": 34,
+  "cold_warm_identical_pairs": 15,
+  "piece_pcm_source_matches": 4,
+  "playback_log_successes": 8,
+  "playback_log_device": "plughw:CARD=Headphones,DEV=0",
+  "speaker_setup_source": "leader reported Pi 4B 3.5mm out to USB-powered speaker; USB is power only",
+  "audible_complete_no_noise_no_truncation": "leader subjective report, 8 played samples, not all 34 played",
+  "tone_issue": "leader reports 9/九、三、点、分、步、单、置; exact timestamps not supplied",
+  "clarity_listening_note": "prior 24-clip P01 headphone scores belong to a separate study; this return has no new scores",
+  "checklist_same_text_medians_ms": {
+    "budget_cold": 7488.936,
+    "keyword_cold": 4858.801,
+    "budget_warm": 220.666,
+    "keyword_warm": 909.407
+  },
+  "limits": [
+    "No acoustic recording or character-level tone ground truth in return",
+    "Process exit success does not independently prove sound quality",
+    "Cache-empty is not OS-cache-flushed; n=3 trials per condition for one checklist text",
+    "No new human recall accuracy or naturalness scores"
+  ]
+}

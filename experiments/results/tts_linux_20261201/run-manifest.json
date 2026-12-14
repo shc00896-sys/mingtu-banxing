@@ -1,0 +1,128 @@
+{
+  "measured_at_utc": "2026-12-01T06:43:27.787162+00:00",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "scope": "Ubuntu 22.04 x86_64 WSL2 desktop; not Raspberry Pi or audio device testing",
+  "runtime_location": "temporary native Linux filesystem; repository/output on Windows mounted filesystem",
+  "engine_version": "eSpeak NG text-to-speech: 1.50  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data",
+  "packages": [
+    {
+      "file": "espeak-ng-data_1.50+dfsg-10ubuntu0.1_amd64.deb",
+      "sha256": "e085dd8c733d577209fc9d249ffe135848e7bef8a23722c1b563ca32a132adad"
+    },
+    {
+      "file": "espeak-ng_1.50+dfsg-10ubuntu0.1_amd64.deb",
+      "sha256": "6c3c533195ef5ee0bee5e741e45d8df04615b8aac5942442fe81c47e2c7bf7a0"
+    },
+    {
+      "file": "libespeak-ng1_1.50+dfsg-10ubuntu0.1_amd64.deb",
+      "sha256": "33e0b161cd68f1c4169c662bc0f8c5fd61da1a8e5c21b9270bd56d34399f2617"
+    },
+    {
+      "file": "libpcaudio0_1.1-6build2_amd64.deb",
+      "sha256": "6b758977fd9a8e8620ad8f7e775bb54f0d39256eee7f575805206d99024b902d"
+    },
+    {
+      "file": "libsonic0_0.2.0-11build1_amd64.deb",
+      "sha256": "465ac4f8054520f20032510b7ca8c240fb28f578b17345e1bb805ca84887370d"
+    }
+  ],
+  "source_sha256_lf_normalized": {
+    "tts/backends.py": "0bd43757f3499c181dbafd80b4f60e4c090a0301609c8783fe8894334115e407",
+    "tts/build_prompts.py": "0fd61f60759b92ed452496491678fb2c569409c7e6c9013f2a5aadf5edae2c1e",
+    "tts/doctor.py": "9c21b901d370f04a5c2336985b9c70b71ba9f01e9fde6f3fe32969cced36622a",
+    "tts/engine.py": "5baed3b8c8bf9e802729ae69edd9c0e7bdf7a13902e71e0ac1ae7fe59cb01210",
+    "tts/evaluate.py": "99be968c6a6b5d25417cfdba86b584f0e4fc6d9c829a231e540217c4cddad9f2",
+    "tts/prepare_listening.py": "ee0688b4a89499f860e33cdfde964e0031f0df9b147a7d69887bd7e0ba360084",
+    "tts/probe_dialogue.py": "3b048276b4d239ad72c4f9f4fbc7926c2887bfb30885d3f72eb01929d3d6169c",
+    "tts/score_listening.py": "2dc4f0fbc0d9784d812082eb340d9e567835bb502d0bf800efaffefd52b76f45",
+    "tts/tacotron.py": "1fb31e3029bf79f32ed308c1827fa3e2b49afd8f5dab7e6ff032090aae6fb944",
+    "tts/tacotron_worker.py": "f1b956f4288a33a2ba44dd513d620ab904b1c5e9e0e13acf47d6c8a8a9ef6623",
+    "tts/text.py": "a6692bf595855950aa7b5dff0ea61e23e9ec9d8721ec82e5d02e925b0581a8b1",
+    "tts/__init__.py": "e6143b2e05fad4cd4a92a13f05096a0a575bf4f06357096f05ae89c01e5cfae5",
+    "tts/__main__.py": "d15d31b3a8fc12587be379643b3bd6820a258425651bb2083f0ae13431988695"
+  },
+  "runs": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "unit-tests-linux.txt"
+    },
+    {
+      "command": [
+        "sh",
+        "scripts/run_tts_pi.sh",
+        "--check",
+        "--output",
+        "experiments/results/tts_linux_20261201/check"
+      ],
+      "exit_code": 0,
+      "output": "check-console.txt"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "tts.evaluate",
+        "--backend",
+        "espeak-ng",
+        "--output",
+        "experiments/results/tts_linux_20261201/evaluation"
+      ],
+      "exit_code": 0,
+      "output": "evaluation-console.txt"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "tts.build_prompts",
+        "--backend",
+        "espeak-ng",
+        "--output",
+        "experiments/results/tts_linux_20261201/prompts"
+      ],
+      "exit_code": 0,
+      "output": "prompts-console.txt"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "tts.probe_dialogue",
+        "--backend",
+        "espeak-ng",
+        "--dialogue-root",
+        "tmp/d-reference",
+        "--output",
+        "experiments/results/tts_linux_20261201/dialogue"
+      ],
+      "exit_code": 0,
+      "output": "dialogue-console.txt"
+    },
+    {
+      "command": [
+        "sh",
+        "scripts/run_tts_pi.sh",
+        "tts/data/demo.jsonl",
+        "--output-dir",
+        "output/linux-pi-entry"
+      ],
+      "exit_code": 0,
+      "output": "startup-smoke.jsonl"
+    }
+  ]
+}

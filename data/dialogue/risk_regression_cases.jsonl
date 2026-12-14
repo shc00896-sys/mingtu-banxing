@@ -1,0 +1,2 @@
+{"id":"wrong_slot_no_alternative","initial":[],"text":"添加冒者","candidates":[],"expected":["帽子"],"answer":"把帽子加到清单里","repair_text":"帽子"}
+{"id":"too_many_interpretations","initial":[],"text":"添加帽子","candidates":["添加帽包","添加帽套"],"expected":["帽套"],"answer":"把帽套加到清单里","repair_text":"帽套"}

@@ -1,0 +1,10 @@
+﻿task,audio,unit_id,text,target_chars,start_s,end_content_s,stretch_ratio,status
+phone,audio/phone-1-keyword-cold.wav,number-1,一五九,九,1.8634,3.3681,1.35,待定位候选片段，非自动判定读音错误
+phone,audio/phone-1-keyword-cold.wav,number-2,七三八四,三,3.5481,5.3819,1.35,待定位候选片段，非自动判定读音错误
+phone,audio/phone-1-keyword-cold.wav,number-3,零一二三。,三,5.5619,7.3957,1.35,待定位候选片段，非自动判定读音错误
+checklist,audio/checklist-1-keyword-cold.wav,intro,清单里有,单,0.0,0.9636,1.0,待定位候选片段，非自动判定读音错误
+time,audio/time-1-keyword-cold.wav,time-1,九点零五分,九点分,1.7706,3.5573,1.35,待定位候选片段，非自动判定读音错误
+steps,audio/steps-1-keyword-cold.wav,step-1-marker,"第一步,",步,0.0,0.6502,1.0,待定位候选片段，非自动判定读音错误
+steps,audio/steps-1-keyword-cold.wav,step-1,打开语音菜单。,单,0.8302,2.9304,1.35,待定位候选片段，非自动判定读音错误
+steps,audio/steps-1-keyword-cold.wav,step-2-marker,"第二步,",步,3.2904,4.1379,1.0,待定位候选片段，非自动判定读音错误
+steps,audio/steps-1-keyword-cold.wav,step-2,保存设置。,置,4.3179,5.9479,1.35,待定位候选片段，非自动判定读音错误

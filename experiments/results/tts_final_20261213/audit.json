@@ -1,0 +1,19 @@
+{
+  "status": "verified",
+  "test_texts": 24,
+  "primary_wavs": 96,
+  "paired_ablation_wavs": 24,
+  "same_text_warm_wavs": 24,
+  "partial_replay_wavs": 4,
+  "result_wavs_verified_here": 148,
+  "result_wavs_not_in_archive": 0,
+  "base_unit_wavs_verified_here": 108,
+  "base_unit_wavs_not_in_archive": 0,
+  "single_native_group_keyword_cases": 24,
+  "paired_ablation_base_pcm_match": 24,
+  "warm_output_hash_match": 24,
+  "scope": "file and timing evidence; no human comprehension inference",
+  "human_participants": 0,
+  "human_accuracy": null,
+  "new_keyword_policy_pi_tested": false
+}

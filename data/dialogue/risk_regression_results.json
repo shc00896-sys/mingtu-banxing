@@ -1,0 +1,207 @@
+[
+  {
+    "policy": "direct",
+    "cases": 2,
+    "correct_final_state": 0,
+    "wrong_writes": 2,
+    "confirmation_turns": 0,
+    "trials": [
+      {
+        "id": "wrong_slot_no_alternative",
+        "first_state": [
+          "冒者"
+        ],
+        "final_state": [
+          "冒者"
+        ],
+        "expected": [
+          "帽子"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "too_many_interpretations",
+        "first_state": [
+          "帽子"
+        ],
+        "final_state": [
+          "帽子"
+        ],
+        "expected": [
+          "帽套"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      }
+    ],
+    "repair_targets": 2,
+    "recovered_cases": 0
+  },
+  {
+    "policy": "always",
+    "cases": 2,
+    "correct_final_state": 0,
+    "wrong_writes": 0,
+    "confirmation_turns": 1,
+    "trials": [
+      {
+        "id": "wrong_slot_no_alternative",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "帽子"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "all_writes",
+          "options": [
+            "把冒者加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "too_many_interpretations",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "帽套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      }
+    ],
+    "repair_targets": 2,
+    "recovered_cases": 0
+  },
+  {
+    "policy": "selective",
+    "cases": 2,
+    "correct_final_state": 0,
+    "wrong_writes": 1,
+    "confirmation_turns": 0,
+    "trials": [
+      {
+        "id": "wrong_slot_no_alternative",
+        "first_state": [
+          "冒者"
+        ],
+        "final_state": [
+          "冒者"
+        ],
+        "expected": [
+          "帽子"
+        ],
+        "wrong_writes": 1,
+        "confirmation": null,
+        "scripted_answer": null
+      },
+      {
+        "id": "too_many_interpretations",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "帽套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      }
+    ],
+    "repair_targets": 2,
+    "recovered_cases": 0
+  },
+  {
+    "policy": "risk_no_slot",
+    "cases": 2,
+    "correct_final_state": 0,
+    "wrong_writes": 0,
+    "confirmation_turns": 1,
+    "trials": [
+      {
+        "id": "wrong_slot_no_alternative",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "帽子"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "unfamiliar_item",
+          "options": [
+            "把冒者加到清单里"
+          ]
+        },
+        "scripted_answer": "取消"
+      },
+      {
+        "id": "too_many_interpretations",
+        "first_state": [],
+        "final_state": [],
+        "expected": [
+          "帽套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": null,
+        "scripted_answer": null
+      }
+    ],
+    "repair_targets": 2,
+    "recovered_cases": 0
+  },
+  {
+    "policy": "risk",
+    "cases": 2,
+    "correct_final_state": 2,
+    "wrong_writes": 0,
+    "confirmation_turns": 2,
+    "trials": [
+      {
+        "id": "wrong_slot_no_alternative",
+        "first_state": [],
+        "final_state": [
+          "帽子"
+        ],
+        "expected": [
+          "帽子"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "unfamiliar_item",
+          "options": [
+            "把冒者加到清单里"
+          ],
+          "mode": "item"
+        },
+        "scripted_answer": "帽子"
+      },
+      {
+        "id": "too_many_interpretations",
+        "first_state": [],
+        "final_state": [
+          "帽套"
+        ],
+        "expected": [
+          "帽套"
+        ],
+        "wrong_writes": 0,
+        "confirmation": {
+          "reason": "multiple_items",
+          "options": [
+            "把帽子加到清单里",
+            "把帽包加到清单里",
+            "把帽套加到清单里"
+          ],
+          "mode": "item"
+        },
+        "scripted_answer": "帽套"
+      }
+    ],
+    "repair_targets": 2,
+    "recovered_cases": 2
+  }
+]

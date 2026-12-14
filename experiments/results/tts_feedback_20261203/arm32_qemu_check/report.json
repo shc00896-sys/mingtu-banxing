@@ -1,0 +1,87 @@
+{
+  "measured_at_utc": "2026-12-03T00:23:43.326554+00:00",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "python_pointer_bits": 64,
+  "scope": "file synthesis only; no microphone, speaker, human or end-to-end test",
+  "requested_backend": "piper-cli",
+  "runs": [
+    {
+      "turn_id": "check-normal",
+      "text": "请带上钥匙和手机。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙和手机。",
+          "pause_ms": 0,
+          "synthesis_ms": 15.564,
+          "audio_duration_s": 2.0085,
+          "voice": "local-piper-model",
+          "length_scale": 1.0,
+          "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+          "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+          "executable_sha256": "96cf66cf4f021b11d33c9a1eadcd79f63ee7ba95517bfda32b49aa913bdd7c16",
+          "batch_subprocess_ms": 21691.574,
+          "cpu_model_reused_within_request": false,
+          "resident_across_requests": false
+        }
+      ],
+      "audio": "audio/normal.wav",
+      "pcm_gain": 0.75,
+      "backend": "piper-native-cli",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 44288,
+      "duration_s": 2.0085,
+      "peak": 24575,
+      "rms": 4381.681,
+      "sha256": "971d20f7153a50ab1a6033f017a67f8fd03ff1b0ae8df5978f00bfc12479f1e9",
+      "tts_ms": 23038.001
+    },
+    {
+      "turn_id": "check-slow",
+      "text": "请带上钥匙和手机。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "请带上钥匙和手机。",
+          "pause_ms": 0,
+          "synthesis_ms": 19.614,
+          "audio_duration_s": 2.7632,
+          "voice": "local-piper-model",
+          "length_scale": 2.0,
+          "model_sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+          "config_sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b",
+          "executable_sha256": "96cf66cf4f021b11d33c9a1eadcd79f63ee7ba95517bfda32b49aa913bdd7c16",
+          "batch_subprocess_ms": 20046.964,
+          "cpu_model_reused_within_request": false,
+          "resident_across_requests": false
+        }
+      ],
+      "audio": "audio/slow.wav",
+      "pcm_gain": 0.75,
+      "backend": "piper-native-cli",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 60928,
+      "duration_s": 2.7632,
+      "peak": 24575,
+      "rms": 4070.957,
+      "sha256": "c3e882eba7ecf0bb04e572600b320090719539ab85081ca86224e94fdc2ae568",
+      "tts_ms": 20217.201
+    }
+  ],
+  "actual_backend": "piper-native-cli",
+  "checks": {
+    "both_rates_synthesized": true,
+    "slow_is_longer": true
+  },
+  "status": "ok"
+}

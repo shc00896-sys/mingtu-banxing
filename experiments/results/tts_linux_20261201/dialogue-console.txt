@@ -1,0 +1,7 @@
+d-e-01 task ok
+d-e-02 task ok
+d-e-03 task ok
+d-e-04 task ok
+d-e-05 playback ok
+d-e-06 playback control
+d-e-07 task ok

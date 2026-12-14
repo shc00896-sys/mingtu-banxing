@@ -1,0 +1,70 @@
+{
+  "conditions": {
+    "legacy-normal": {
+      "mean_audio_s": 5.613886666666667,
+      "mean_processing_ms": 1510.9342333333334,
+      "median_processing_ms": 1825.649
+    },
+    "legacy-slow": {
+      "mean_audio_s": 8.18936,
+      "mean_processing_ms": 1813.6114333333333,
+      "median_processing_ms": 2211.6875
+    },
+    "semantic-normal": {
+      "mean_audio_s": 6.50871,
+      "mean_processing_ms": 2194.3114,
+      "median_processing_ms": 2459.1955
+    },
+    "budget-neural": {
+      "mean_audio_s": 7.71692,
+      "mean_processing_ms": 2929.9171333333334,
+      "median_processing_ms": 2438.068
+    }
+  },
+  "cases": 30,
+  "generated_comparison_wavs": 120,
+  "partial_replay_cases": 5,
+  "human_participants": 0,
+  "human_comprehension_improvement": null,
+  "pi_new_optimization_tested": false,
+  "predicted_budget_feasible": 30,
+  "actual_within_budget": 30,
+  "predicted_budget_is_hard_guarantee": false,
+  "partial_replay": [
+    {
+      "case_id": "Q001",
+      "whole_s": 9.8222,
+      "piece_s": 1.7995,
+      "piece_processing_ms": 146.438,
+      "cache_misses": 0
+    },
+    {
+      "case_id": "Q007",
+      "whole_s": 8.2704,
+      "piece_s": 1.2655,
+      "piece_processing_ms": 131.446,
+      "cache_misses": 0
+    },
+    {
+      "case_id": "Q013",
+      "whole_s": 7.9066,
+      "piece_s": 2.2988,
+      "piece_processing_ms": 143.629,
+      "cache_misses": 0
+    },
+    {
+      "case_id": "Q019",
+      "whole_s": 5.5884,
+      "piece_s": 1.2655,
+      "piece_processing_ms": 117.024,
+      "cache_misses": 0
+    },
+    {
+      "case_id": "Q025",
+      "whole_s": 7.1983,
+      "piece_s": 5.2245,
+      "piece_processing_ms": 179.072,
+      "cache_misses": 0
+    }
+  ]
+}

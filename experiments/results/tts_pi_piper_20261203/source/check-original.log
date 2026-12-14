@@ -1,0 +1,1 @@
+{"status": "ok", "actual_backend": "piper-native-cli", "machine": "aarch64", "checks": {"both_rates_synthesized": true, "slow_is_longer": true}}

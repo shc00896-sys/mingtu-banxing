@@ -1,0 +1,4 @@
+* -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.wav binary
+*.pptx binary
+*.svg -text -whitespace

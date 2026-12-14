@@ -1,0 +1,137 @@
+{
+  "measured_at_utc": "2026-12-01T06:50:56.565129+00:00",
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "scope": "desktop file synthesis; no playback or human listening scores",
+  "cases_sha256": "0d26eb9d425ab301bca718f8dd4d4c0f8eb3f7629d85cedc5f12a5ad49ce06bd",
+  "runs": [
+    {
+      "case_id": "long",
+      "condition": "raw-normal",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "normal",
+      "optimized": false,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 278.042,
+          "audio_duration_s": 16.7674,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/long-raw-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 369721,
+      "duration_s": 16.7674,
+      "peak": 31200,
+      "rms": 3778.222,
+      "sha256": "31ed9fa500d5245f57e77d819bad9f82352c5eb84930a9404039bc5b9c7d17b4",
+      "tts_ms": 395.494,
+      "rtf_including_request_setup": 0.0236
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-normal",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "normal",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机,再检查水杯和纸巾。",
+          "pause_ms": 320,
+          "synthesis_ms": 101.555,
+          "audio_duration_s": 6.0337,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "如果今天需要乘坐公交车,请带上公交卡。",
+          "pause_ms": 320,
+          "synthesis_ms": 84.914,
+          "audio_duration_s": 5.268,
+          "voice": "cmn",
+          "rate_parameter": 175
+        },
+        {
+          "text": "你可以说慢一点,再读一遍,让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 70.634,
+          "audio_duration_s": 4.6632,
+          "voice": "cmn",
+          "rate_parameter": 175
+        }
+      ],
+      "audio": "audio/long-optimized-normal.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 366139,
+      "duration_s": 16.6049,
+      "peak": 30890,
+      "rms": 3782.919,
+      "sha256": "83f69fa6f23048cfd6ed45e061663093a34a722834d6808bbc121c5b1dc9f760",
+      "tts_ms": 349.027,
+      "rtf_including_request_setup": 0.021
+    },
+    {
+      "case_id": "long",
+      "condition": "optimized-slow",
+      "turn_id": "long",
+      "text": "出门前可以先检查钥匙和手机，再检查水杯和纸巾。如果今天需要乘坐公交车，请带上公交卡。你可以说慢一点，再读一遍，让我重新播报。",
+      "speech_rate": "slow",
+      "optimized": true,
+      "segments": [
+        {
+          "text": "出门前可以先检查钥匙和手机,再检查水杯和纸巾。",
+          "pause_ms": 320,
+          "synthesis_ms": 105.119,
+          "audio_duration_s": 8.778,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "如果今天需要乘坐公交车,请带上公交卡。",
+          "pause_ms": 320,
+          "synthesis_ms": 101.146,
+          "audio_duration_s": 7.7907,
+          "voice": "cmn",
+          "rate_parameter": 125
+        },
+        {
+          "text": "你可以说慢一点,再读一遍,让我重新播报。",
+          "pause_ms": 0,
+          "synthesis_ms": 99.931,
+          "audio_duration_s": 7.0127,
+          "voice": "cmn",
+          "rate_parameter": 125
+        }
+      ],
+      "audio": "audio/long-optimized-slow.wav",
+      "backend": "espeak-ng",
+      "status": "ok",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 534082,
+      "duration_s": 24.2214,
+      "peak": 31309,
+      "rms": 4013.348,
+      "sha256": "c93cd6b9371714730a5a7571c9f513a66dfba2c4a08bffca5aced3d1515e8057",
+      "tts_ms": 438.302,
+      "rtf_including_request_setup": 0.0181
+    }
+  ],
+  "packages": {},
+  "storage_scope": "Native Linux temporary output; post-run archive copy to Windows is excluded from tts_ms",
+  "control_scope": "Same long text, eSpeak rate settings and preparation as mounted-output evaluation; single runs, not a repeated benchmark"
+}
